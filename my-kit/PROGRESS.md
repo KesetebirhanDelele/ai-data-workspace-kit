@@ -4,6 +4,7 @@
 | 1 Starting point | done | 2026-12-24 | Mode: job description. Role: data analyst, secondary BI developer. Stack: DuckDB, SQL, Python, Power BI. |
 | 2 Set up the stack | done | 2026-12-24 | All layers on the local route. PASS: DuckDB, notebook, Excel files, Git, Power BI tools (example model, read-only). |
 | 3 Primer, playbook, metric dictionary | done | 2026-12-24 | 15 metrics defined. Figures stay as placeholders until stage 7. |
+| 4 Practice data | in progress | 2026-12-24 | Data plan agreed; generator being built. |
 
 ## Decisions
 - 2026-12-24: student accepted all four defaults: lead as data analyst; Power BI for the dashboard; DuckDB on this computer; client mix of 6 government, 4 non-profit, 4 commercial.
