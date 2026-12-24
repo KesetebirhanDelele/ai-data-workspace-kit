@@ -19,7 +19,28 @@
   const planted = (id, name, rule, n) => ({ id, name, run: () => { const x = E.runRules().find((r) => r.id === rule).failed; return { pass: x === n, detail: `${x} rows, expected ${n}` }; } });
   const spendByInvoiceKey = (D) => { const m = new Map(); for (const a of D.tables.fact_ad_daily) if (a.load_no === 1) { const k = `${a.month}|${a.client_id}|${a.channel}`; m.set(k, (m.get(k) || 0) + a.spend); } return m; };
 
+  // ---------- live text helpers: every figure in the text is calculated from the data, never typed ----------
+  const num = (x) => `<b class="livev" title="Live value from the generator">${x}</b>`;
+  /** One metric for one or more months, with an optional filter. */
+  const fig = (id, months, filter) => num(E.metricFmt(id, E.metric(id, Object.assign({ months: [].concat(months) }, filter || {}))));
+  const tbl = (head, rows) => `<div class="tw"><table><thead><tr>${head.map((h, i) => `<th class="${i ? 'num' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  let paceMemo = null;
+  /** Campaigns that finished below 90% or above 110% of budget. */
+  const offPace = () => {
+    if (paceMemo) return paceMemo;
+    const D = E.load(), s = {};
+    for (const a of D.tables.fact_ad_daily) if (a.load_no === 1) s[a.campaign_id] = (s[a.campaign_id] || 0) + a.spend;
+    paceMemo = D.tables.dim_campaign.map((c) => ({ c, spend: s[c.campaign_id], pace: s[c.campaign_id] / c.budget })).filter((x) => x.pace < 0.9 || x.pace > 1.1).sort((a, b) => b.pace - a.pace);
+    return paceMemo;
+  };
+  const failed = (id) => E.runRules().find((r) => r.id === id).failed;
+  // The Website page shows all nine traffic channels; every other page shows the four paid ones.
+  const onWebPage = () => typeof location !== 'undefined' && /^#\/web([/?]|$)/.test(location.hash);
+  const ALL_CHANNELS = [...PAID, 'Organic search', 'Organic social', 'Email', 'Direct', 'Unassigned'];
+  const MAIN = ['media_spend', 'budget_pacing', 'impressions', 'cpm', 'clicks', 'ctr', 'cpc', 'conversions', 'conversion_rate', 'cost_per_conversion', 'roas', 'web_sessions', 'web_engagement_rate', 'social_engagement_rate', 'video_completion_rate'];
+
   globalThis.KIT = {
+    fig, tbl, num, offPace, failed,
     meta: {
       product: 'Larkfield Campaign Analytics', company: 'Larkfield Communications Group', brandLetter: 'L',
       industry: 'marketing and communications agency (government, non-profit and commercial clients)',
@@ -31,7 +52,7 @@
 
     dims: {
       client_type: { label: 'Client type', values: TYPES },
-      channel: { label: 'Channel', values: [...PAID, 'Organic search', 'Organic social', 'Email', 'Direct', 'Unassigned'] },
+      channel: { label: 'Channel', get values() { return onWebPage() ? ALL_CHANNELS : PAID; } },
       objective: { label: 'Campaign goal', values: ['Conversion', 'Awareness'] },
       region: { label: 'Region', values: ['Mid-Atlantic', 'Northeast', 'South', 'Midwest', 'West'] },
       age_band: { label: 'Age band', values: ['18-34', '35-54', '55+'] },
@@ -57,6 +78,24 @@
       web_engagement_rate: { label: 'Website engagement rate', fmt: 'pct', good: 'up', owner: 'Web lead', definition: 'The share of visits where the person did something meaningful.', formula: 'SUM(engaged sessions) ÷ SUM(sessions)', basis: 'Date of the visit. GA4, all traffic.', trap: 'The time limit for an engaged visit can be changed in the settings, so sites may not be comparable.', calc: noAge((V) => E.div(E.sum(V.fact_web_daily, 'engaged_sessions'), E.sum(V.fact_web_daily, 'sessions'))) },
       social_engagement_rate: { label: 'Social engagement rate', fmt: 'pct', good: 'up', owner: 'Social media manager', definition: 'How often people reacted to unpaid posts and videos, compared with how often these were shown.', formula: 'SUM(reactions + comments + shares + saves) ÷ SUM(impressions)', basis: 'Date the post was published. Organic only.', trap: 'Many tools divide by followers or reach. Posts from the last few days are still collecting activity.', calc: (V) => E.div(E.sum(V.fact_social_post, (r) => r.reactions + r.comments + r.shares + r.saves), E.sum(V.fact_social_post, 'impressions')) },
       video_completion_rate: { label: 'Video completion rate', fmt: 'pct', good: 'up', owner: 'Media director', definition: 'The share of paid video ads that played to the end after they started.', formula: 'SUM(video completions) ÷ SUM(video starts)', basis: 'Date the ad ran. Paid video only.', trap: 'Shorter videos almost always score higher. A view is not a completion.', calc: (V) => { const a = ad(V); return E.div(E.sum(a, 'video_completions'), E.sum(a, 'video_starts')); } },
+
+      // Supporting measures: used to check or explain the 15 main metrics
+      planned_spend: { label: 'Planned spend', fmt: 'money', good: 'up', owner: 'Media director', definition: 'The agreed media budget for the period.', formula: 'SUM(planned_spend)', basis: 'Month of the plan.', calc: noAge((V) => E.sum(V.fact_media_plan, 'planned_spend')) },
+      spend_with_repeats: { label: 'Spend with repeated rows (wrong)', fmt: 'money', good: 'down', owner: 'Director of analytics', definition: 'What media spend would show if the file loaded twice were not cleaned. For teaching only.', formula: 'SUM(spend), nothing removed', basis: 'Date the ad ran.', calc: (V) => E.sum(V.fact_ad_daily, 'spend') },
+      platform_conversions: { label: 'Platform-reported conversions', fmt: 'num', good: 'up', owner: 'Media team', definition: 'Conversions the ad platforms claim, added together. Not the official count.', formula: 'SUM(platform_conversions)', basis: "Each platform's own rules.", trap: 'Two platforms can claim the same action.', calc: (V) => E.sum(ad(V), 'platform_conversions') },
+      overall_cost_per_conversion: { label: 'All spend ÷ all conversions', fmt: 'usd2', good: 'down', owner: 'Director of analytics', definition: 'Includes awareness campaigns, so it is higher than the official cost per conversion.', formula: 'SUM(spend) ÷ SUM(GA4 paid conversions)', basis: 'All paid campaigns.', calc: noAge((V) => E.div(E.sum(ad(V), 'spend'), E.sum(paidWeb(V), 'conversions'))) },
+      social_posts: { label: 'Posts published', fmt: 'num', good: 'up', owner: 'Social media manager', definition: 'Unpaid posts and YouTube videos published in the period.', formula: 'COUNT(post_id)', basis: 'Date published.', calc: (V) => V.fact_social_post.length },
+      social_impressions: { label: 'Organic impressions', fmt: 'num', good: 'up', owner: 'Social media manager', definition: 'Times unpaid posts and videos were shown.', formula: 'SUM(impressions)', basis: 'Date the post was published.', calc: (V) => E.sum(V.fact_social_post, 'impressions') },
+      social_engagements: { label: 'Social engagements', fmt: 'num', good: 'up', owner: 'Social media manager', definition: 'Reactions, comments, shares and saves, added together.', formula: 'SUM(reactions + comments + shares + saves)', basis: 'Date the post was published.', calc: (V) => E.sum(V.fact_social_post, (r) => r.reactions + r.comments + r.shares + r.saves) },
+    },
+
+    // Extra items for the "Needs attention" list
+    attention: () => {
+      const off = offPace(), m = (x) => E.metricFmt('cost_per_conversion', E.metric('cost_per_conversion', { months: [x], channel: 'Paid social' }));
+      return [
+        ['warn', 'Paid social costs more per conversion each month', `${m('2026-03')} in March 2026, ${m('2026-09')} in September 2026. Owner: Media director.`, '#/campaigns?channel=Paid%20social'],
+        ['info', `${off.length} campaigns finished well off budget`, 'Below 90% or above 110% of the approved budget over the 24 months. Owner: Media director.', '#/campaigns'],
+      ];
     },
 
     rules: [
@@ -76,7 +115,7 @@
       planted('C03', 'Planted: ads after the end date', 'DQ-03', 12),
       planted('C04', 'Planted: agency fee in the invoice', 'DQ-04', 3),
       { id: 'C05', name: 'Repeated ad rows are exact copies, and ids are unique otherwise', run: (D) => { const first = new Map(); let bad = 0; for (const r of D.tables.fact_ad_daily) { if (r.load_no === 1) { if (first.has(r.ad_row_id)) bad++; first.set(r.ad_row_id, r); } else { const o = first.get(r.ad_row_id); if (!o || o.spend !== r.spend || o.date !== r.date) bad++; } } return { pass: bad === 0, detail: `${bad} rows` }; } },
-      { id: 'C06', name: 'Ids are unique in every other table', run: (D) => { const keys = { dim_client: 'client_id', dim_campaign: 'campaign_id', dim_date: 'date', fact_media_plan: 'plan_id', fact_media_invoice: 'invoice_id', fact_web_daily: 'web_row_id', fact_social_post: 'post_id', fact_lead: 'lead_id' }; const bad = Object.entries(keys).filter(([t, k]) => new Set(D.tables[t].map((r) => r[k])).size !== D.tables[t].length).map(([t]) => t); return { pass: !bad.length, detail: bad.join(', ') || '8 tables' }; } },
+      { id: 'C06', name: 'Ids are unique in every other table', run: (D) => { const keys = { dim_client: 'client_id', dim_campaign: 'campaign_id', dim_date: 'date', dim_channel: 'channel', fact_media_plan: 'plan_id', fact_media_invoice: 'invoice_id', fact_web_daily: 'web_row_id', fact_social_post: 'post_id', fact_lead: 'lead_id' }; const bad = Object.entries(keys).filter(([t, k]) => new Set(D.tables[t].map((r) => r[k])).size !== D.tables[t].length).map(([t]) => t); return { pass: !bad.length, detail: bad.join(', ') || '9 tables' }; } },
       { id: 'C07', name: 'One row per day, website, channel and campaign in web data', run: (D) => { const s = new Set(); let n = 0; for (const r of D.tables.fact_web_daily) { const k = `${r.date}|${r.client_id}|${r.channel}|${r.campaign_id}`; if (s.has(k)) n++; s.add(k); } return { pass: n === 0, detail: `${n} repeats` }; } },
       { id: 'C08', name: 'Every client and campaign id exists, and they belong together', run: (D) => { const c = new Map(D.tables.dim_client.map((x) => [x.client_id, x.client_type])), p = new Map(D.tables.dim_campaign.map((x) => [x.campaign_id, x.client_id])); let n = 0; for (const t of Object.keys(D.tables)) for (const r of D.tables[t]) { if ('client_id' in r && c.get(r.client_id) !== r.client_type) n++; if (r.campaign_id && p.get(r.campaign_id) !== r.client_id) n++; } return { pass: n === 0, detail: `${n} rows` }; } },
       { id: 'C09', name: 'Spend by paid channel adds up to the total', run: () => { const t = E.metric('media_spend', L12()); const s = PAID.reduce((a, c) => a + E.metric('media_spend', Object.assign(L12(), { channel: c })), 0); return { pass: Math.abs(t - s) < 1, detail: `difference $${Math.abs(t - s).toFixed(2)}` }; } },
@@ -126,6 +165,7 @@
       dim_client: { desc: 'The 14 clients. All names are invented.', grain: 'client', columns: { client_id: 'Client number', client_name: 'Invented name', client_type: 'Government, Non-profit or Commercial', service_area: 'Subject area', fiscal_year_end: "Last month of the client's fiscal year" } },
       dim_campaign: { desc: 'The 72 campaigns.', grain: 'campaign', columns: { campaign_id: 'Campaign number', campaign_name: 'Name used in link tags', client_id: 'Client', client_type: 'Client type', objective: 'Awareness or Conversion', region: 'Main target region', start_date: 'First day ads should run', end_date: 'Last day ads should run', budget: 'Approved media budget', video_length_sec: 'Length of the video ad in seconds; blank if none' } },
       dim_date: { desc: 'One row per day.', grain: 'day', columns: { date: 'Day', month: 'Month (YYYY-MM)', quarter: 'Calendar quarter', federal_fiscal_year: 'Runs from 1 October to 30 September' } },
+      dim_channel: { desc: 'The nine channels.', grain: 'channel', columns: { channel: 'Channel name', channel_type: 'Paid, Not paid or Unknown' } },
       fact_ad_daily: { desc: 'Ad platform exports. Contains some rows loaded twice.', grain: 'day, campaign, paid channel and age band', columns: { ad_row_id: 'Row number from the platform', date: 'Day the ad ran', month: 'Month', campaign_id: 'Campaign', client_id: 'Client', client_type: 'Client type', objective: 'Campaign goal', region: 'Target region', channel: 'Paid channel', age_band: 'Age group', spend: 'Media cost without agency fees', impressions: 'Times shown', clicks: 'Link clicks', video_starts: 'Video ads started', video_completions: 'Video ads played to the end', platform_conversions: 'Conversions the platform claims; not the official count', load_no: '1 for the first load, 2 for a repeat' } },
       fact_media_plan: { desc: 'Agreed media budget.', grain: 'month, campaign and paid channel', columns: { plan_id: 'Plan row number', month: 'Month', campaign_id: 'Campaign', client_id: 'Client', client_type: 'Client type', objective: 'Campaign goal', region: 'Target region', channel: 'Paid channel', planned_spend: 'Agreed budget' } },
       fact_media_invoice: { desc: 'What the ad platforms billed.', grain: 'month, client and paid channel', columns: { invoice_id: 'Invoice number', month: 'Month', client_id: 'Client', client_type: 'Client type', channel: 'Paid channel', invoiced_amount: 'Amount billed' } },
@@ -134,11 +174,114 @@
       fact_lead: { desc: 'Sales leads for commercial clients. No names or contact details.', grain: 'lead', columns: { lead_id: 'Lead number', created_date: 'Day the lead arrived', month: 'Month', client_id: 'Client', client_type: 'Client type', campaign_id: 'Campaign', channel: 'Paid channel', company_size: 'Small, Medium or Large', form_type: 'Form the person filled in', pages_viewed: 'Pages seen before the form', returning_visitor: 'Yes or No', sales_calls: 'Calls made after the lead arrived: do not use in a model', qualified: 'Yes, No or Pending (first 60 days)' } },
     },
 
-    // Temporary pages so the data can be inspected. Stage 5 replaces this list.
+    // The Power BI model built in stage 6. The formulas are a design until they are tested there.
+    semantic: {
+      tool: 'Power BI semantic model', language: 'DAX',
+      desc: 'The design for your stage 6 build. Repeated ad rows are removed in SQL before the data reaches Power BI. These formulas have not been run in Power BI yet.',
+      tables: [
+        { name: 'fact_ad_daily', role: 'fact', grain: 'day, campaign, paid channel and age band', key: 'ad_row_id', desc: 'What the ads cost and what people did with them.' },
+        { name: 'fact_web_daily', role: 'fact', grain: 'day, website, channel and campaign', key: 'web_row_id', desc: 'Website visits and official conversions. Has no age band.' },
+        { name: 'fact_media_plan', role: 'fact', grain: 'month, campaign and paid channel', key: 'plan_id', desc: 'The agreed budget. Joined to the calendar on the first day of the month.' },
+        { name: 'fact_media_invoice', role: 'fact', grain: 'month, client and paid channel', key: 'invoice_id', desc: 'What was billed. Used to check spend.' },
+        { name: 'fact_social_post', role: 'fact', grain: 'post', key: 'post_id', desc: 'Unpaid posts and YouTube videos.' },
+        { name: 'fact_lead', role: 'fact', grain: 'lead', key: 'lead_id', desc: 'Sales leads for commercial clients.' },
+        { name: 'dim_client', role: 'dimension', grain: 'client', key: 'client_id', desc: 'The 14 clients.' },
+        { name: 'dim_date', role: 'dimension', grain: 'day', key: 'date', desc: 'The calendar, with the federal fiscal year.' },
+        { name: 'dim_campaign', role: 'dimension', grain: 'campaign', key: 'campaign_id', desc: 'Campaign goal, dates, region and budget.' },
+        { name: 'dim_channel', role: 'dimension', grain: 'channel', key: 'channel', desc: 'One channel list shared by ads and website visits.' },
+      ],
+      relationships: [
+        ...['fact_ad_daily', 'fact_web_daily', 'fact_media_plan', 'fact_media_invoice', 'fact_social_post', 'fact_lead'].map((from) => ({ from, fromCol: 'client_id', to: 'dim_client', toCol: 'client_id', card: 'many-to-one', active: true, note: 'Facts join to the client directly. Do not also join dim_campaign to dim_client: two paths would confuse the model.' })),
+        ...[['fact_ad_daily', 'date'], ['fact_web_daily', 'date'], ['fact_media_plan', 'month_start'], ['fact_media_invoice', 'month_start'], ['fact_social_post', 'publish_date'], ['fact_lead', 'created_date']].map(([from, fromCol]) => ({ from, fromCol, to: 'dim_date', toCol: 'date', card: 'many-to-one', active: true, note: fromCol === 'month_start' ? 'month_start is the first day of the month, added in SQL' : 'Day of the event' })),
+        ...['fact_ad_daily', 'fact_web_daily', 'fact_media_plan', 'fact_lead'].map((from) => ({ from, fromCol: 'campaign_id', to: 'dim_campaign', toCol: 'campaign_id', card: 'many-to-one', active: true, note: from === 'fact_web_daily' ? 'Blank for visits that were not paid for' : 'Campaign details' })),
+        ...['fact_ad_daily', 'fact_web_daily', 'fact_media_plan', 'fact_media_invoice', 'fact_lead'].map((from) => ({ from, fromCol: 'channel', to: 'dim_channel', toCol: 'channel', card: 'many-to-one', active: true, note: 'One filter works on ads and website visits together' })),
+      ],
+      measures: [
+        { metric: 'media_spend', folder: 'Media', expression: 'SUM ( fact_ad_daily[spend] )' },
+        { metric: 'planned_spend', folder: 'Media', expression: 'SUM ( fact_media_plan[planned_spend] )' },
+        { metric: 'budget_pacing', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Planned spend] )' },
+        { metric: 'impressions', folder: 'Media', name: 'Ad impressions', expression: 'SUM ( fact_ad_daily[impressions] )' },
+        { metric: 'clicks', folder: 'Media', name: 'Ad clicks', expression: 'SUM ( fact_ad_daily[clicks] )' },
+        { metric: 'cpm', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Ad impressions] ) * 1000' },
+        { metric: 'ctr', folder: 'Media', expression: 'DIVIDE ( [Ad clicks], [Ad impressions] )' },
+        { metric: 'cpc', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Ad clicks] )' },
+        { metric: 'video_completion_rate', folder: 'Media', expression: 'DIVIDE ( SUM ( fact_ad_daily[video_completions] ), SUM ( fact_ad_daily[video_starts] ) )' },
+        { metric: 'conversions', folder: 'Results', name: 'Paid conversions', expression: 'CALCULATE (\n  SUM ( fact_web_daily[conversions] ),\n  NOT ISBLANK ( fact_web_daily[campaign_id] )\n)' },
+        { metric: 'conversion_rate', folder: 'Results', expression: 'DIVIDE (\n  [Paid conversions],\n  CALCULATE ( SUM ( fact_web_daily[sessions] ), NOT ISBLANK ( fact_web_daily[campaign_id] ) )\n)' },
+        { metric: 'cost_per_conversion', folder: 'Results', expression: 'CALCULATE (\n  DIVIDE ( [Media spend], [Paid conversions] ),\n  KEEPFILTERS ( dim_campaign[objective] = "Conversion" )\n)' },
+        { metric: 'roas', folder: 'Results', expression: 'CALCULATE (\n  DIVIDE ( SUM ( fact_web_daily[conversion_value] ), [Media spend] ),\n  KEEPFILTERS ( dim_campaign[objective] = "Conversion" ),\n  KEEPFILTERS ( dim_client[client_type] = "Commercial" )\n)' },
+        { metric: 'web_sessions', folder: 'Website', expression: 'SUM ( fact_web_daily[sessions] )' },
+        { metric: 'web_engagement_rate', folder: 'Website', expression: 'DIVIDE ( SUM ( fact_web_daily[engaged_sessions] ), [Website sessions] )' },
+        { metric: 'social_engagements', folder: 'Social', expression: 'SUMX (\n  fact_social_post,\n  fact_social_post[reactions] + fact_social_post[comments]\n    + fact_social_post[shares] + fact_social_post[saves]\n)' },
+        { metric: 'social_impressions', folder: 'Social', expression: 'SUM ( fact_social_post[impressions] )' },
+        { metric: 'social_engagement_rate', folder: 'Social', expression: 'DIVIDE ( [Social engagements], [Organic impressions] )' },
+        { metric: 'platform_conversions', folder: 'Checking', expression: 'SUM ( fact_ad_daily[platform_conversions] )' },
+        { metric: 'overall_cost_per_conversion', folder: 'Checking', expression: 'DIVIDE ( [Media spend], [Paid conversions] )' },
+      ],
+    },
+
+    tour: {
+      title: 'Larkfield preview tour',
+      intro: 'You are the new Data Analyst at Larkfield Communications Group, an invented marketing agency. This preview shows the reports you will build and the problems you will meet, on made-up data. Client media spend over the last 12 months: {{metric:media_spend}}.',
+      steps: [
+        { page: 'overview', sel: '.big-status', title: 'Start here each morning', body: 'Is the data loaded, and are any data quality warnings open? Check this before you trust any number.' },
+        { page: 'overview', sel: '.grid.g4', title: 'Four headline numbers', body: 'Spend, pacing, conversions and cost per conversion, compared with the 12 months before. Click a card for its definition.' },
+        { page: 'overview', sel: '.card', text: 'Needs attention', title: 'What needs a person', body: 'Each item has an owner. Four data problems were planted on purpose, so you can practise finding them.' },
+        { page: 'campaigns', sel: '.filters', title: 'The campaign dashboard', body: 'In the real job you build this in Power BI. Change the filters, or click a bar to filter the page.' },
+        { page: 'campaigns', q: { channel: 'Paid social' }, sel: '.card', text: 'Cost per conversion by month', title: 'Find the story', body: 'The page now shows paid social only. Cost per conversion climbs through the summer. Remove the filter and choose Paid search to compare.' },
+        { page: 'campaigns', sel: '.card', text: 'Campaigns well off budget', title: 'Totals hide problems', body: 'Total pacing is {{metric:budget_pacing}}, which looks fine. These campaigns were far over or under.' },
+        { page: 'web', sel: '.card', text: 'Website sessions by channel', title: 'Where visits come from', body: 'Paid ads are only part of the traffic. This page shows all nine channels.' },
+        { page: 'web', sel: '.card', text: 'What happened in June 2026', title: 'A tracking problem', body: 'Missing link tags sent paid visits to "Unassigned". The campaign lost credit for its results.' },
+        { page: 'social', sel: '.card', text: 'Social engagement rate by topic', title: 'Unpaid content', body: 'Which topics and formats do people react to? This is advice the creative team can use straight away.' },
+        { page: 'client', sel: '.card', text: 'Every client this month', title: 'The monthly client report', body: 'One row per client for the latest month. Choose one client in the filter to see what goes in its report.' },
+        { page: 'findings', sel: '.card', title: 'From numbers to advice', body: 'The part clients pay for: what we found, how sure we are, and what to do next.' },
+        { page: 'quality', q: { d: 'rule:DQ-01' }, sel: '.drawer', title: 'Look at the failing rows', body: 'Part of one ad file was loaded twice. Added up without cleaning, August paid social spend would be too high.' },
+        { page: 'semantic', sel: '.lineage-wrap', title: 'The model you will build', body: 'The tables and joins for Power BI. The Measures tab lists every formula.' },
+        { page: 'metrics', sel: '.card', title: 'One definition per number', body: 'Definition, formula, date basis and trap for each of the 15 metrics.' },
+        { page: 'verify', sel: '.card', text: 'Answer key', title: 'Your answer key', body: 'Your real build must reproduce these figures. That is how you prove it is right.' },
+        { page: 'business', sel: '.card', title: 'Now read', body: 'The Learn pages explain the agency, your role and why numbers disagree. Then try the glossary and the quiz.' },
+      ],
+    },
+
     pages: [
-      { id: 'metrics', group: 'Reference', icon: '▤', title: 'Metric dictionary', type: 'metrics', intro: 'What each number means.' },
-      { id: 'explorer', group: 'Reference', icon: '▦', title: 'Data explorer', type: 'explorer', intro: 'Look at the rows.' },
-      { id: 'checks', group: 'Reference', icon: '✓', title: 'Verification', type: 'checks', intro: 'Checks and answer key.' },
+      { id: 'overview', group: 'Dashboards', icon: '◎', title: 'Overview', type: 'overview', intro: 'All clients, last 12 months: what was spent, what it achieved, and what needs attention.', kpis: ['media_spend', 'budget_pacing', 'conversions', 'cost_per_conversion'], charts: [
+        { kind: 'trend', title: 'Media spend and plan', metrics: ['media_spend', 'planned_spend'] },
+        { kind: 'trend', title: 'Conversions by month', metrics: ['conversions'] },
+        { kind: 'bars', metric: 'media_spend', by: 'client_type', title: 'Media spend by client type' }] },
+      { id: 'campaigns', group: 'Dashboards', icon: '▤', title: 'Campaign performance', type: 'dashboard', look: 'Power BI', intro: 'For the Monday pacing review and budget decisions. Click a bar to filter.', filters: ['client_type', 'channel', 'objective', 'region'], kpis: ['media_spend', 'budget_pacing', 'ctr', 'cpc', 'cost_per_conversion'], charts: [
+        { kind: 'trend', title: 'Cost per conversion by month', sub: 'Campaigns with a conversion goal. Choose one channel to see its own trend', metrics: ['cost_per_conversion'], wide: true },
+        { kind: 'table', by: 'channel', title: 'Channel comparison', metrics: ['media_spend', 'impressions', 'cpm', 'ctr', 'cpc', 'conversions', 'conversion_rate', 'cost_per_conversion'], wide: true },
+        { kind: 'bars', metric: 'cost_per_conversion', by: 'channel', title: 'Cost per conversion by channel' },
+        { kind: 'bars', metric: 'media_spend', by: 'channel', title: 'Media spend by channel' },
+        { kind: 'note', title: 'Campaigns well off budget', get html() { return `<p>Below 90% or above 110% of the approved budget. Covers whole campaigns, so the filters above do not change this list.</p>${tbl(['Campaign', 'Budget', 'Spent', 'Pacing'], offPace().map((x) => [x.c.campaign_name, E.fmt.money(x.c.budget), E.fmt.money(x.spend), E.fmt.pct(x.pace)]))}`; } },
+        { kind: 'note', title: 'How to read this page', html: '<ul><li><b>Display and online video look expensive per conversion.</b> They are mostly bought so that people see the message, not for actions. Judge them on cost per 1,000 impressions and video completion rate ({{metric:video_completion_rate}}).</li><li><b>Click-through rate falls when the mix changes.</b> Compare inside one channel.</li><li><b>Choosing Awareness makes cost per conversion blank.</b> That is correct: those campaigns have no conversion goal.</li></ul>' }] },
+      { id: 'web', group: 'Dashboards', icon: '⌂', title: 'Website', type: 'dashboard', look: 'Power BI', intro: 'What visitors do on client websites. Source: GA4 (Google Analytics 4), simulated.', filters: ['client_type', 'channel'], kpis: ['web_sessions', 'web_engagement_rate', 'conversions', 'conversion_rate'], charts: [
+        { kind: 'trend', title: 'Website sessions by month', metrics: ['web_sessions'], wide: true },
+        { kind: 'bars', metric: 'web_sessions', by: 'channel', title: 'Website sessions by channel' },
+        { kind: 'bars', metric: 'web_engagement_rate', by: 'channel', title: 'Website engagement rate by channel' },
+        { kind: 'note', title: 'What happened in June 2026', get html() { const bad = E.load().tables.fact_web_daily.filter((r) => r.channel === 'Unassigned' && r.sessions > 500); return `<p>For ${num(bad.length)} days, one campaign's paid social links had no tags. GA4 could not tell where those visitors came from.</p><ul><li>${num(E.fmt.num(E.sum(bad, 'sessions')))} visits and ${num(E.fmt.num(E.sum(bad, 'conversions')))} conversions landed in "Unassigned".</li><li>The spend stayed with the campaign, so its cost per conversion looks worse than it was.</li></ul><p><b>What to do:</b> tell the media team, test links before each launch, and add a note to the June report.</p>`; } },
+        { kind: 'note', title: 'Two rates that are easy to mix up', html: '<p>Conversions on this page count <b>paid</b> campaigns only, so choosing an unpaid channel shows none. Those visitors do convert, but the media budget did not bring them.</p><p>Conversion rate divides by paid visits, not by all {{metric:web_sessions}} sessions.</p>' }] },
+      { id: 'social', group: 'Dashboards', icon: '◈', title: 'Social and YouTube', type: 'dashboard', look: 'Power BI', intro: 'Unpaid posts and videos: what people react to.', filters: ['client_type', 'platform', 'format', 'topic'], kpis: ['social_posts', 'social_impressions', 'social_engagements', 'social_engagement_rate'], charts: [
+        { kind: 'trend', title: 'Social engagement rate by month', sub: 'Posts from the last week are still collecting activity', metrics: ['social_engagement_rate'], wide: true },
+        { kind: 'bars', metric: 'social_engagement_rate', by: 'topic', title: 'Social engagement rate by topic' },
+        { kind: 'bars', metric: 'social_engagement_rate', by: 'format', title: 'Social engagement rate by format' },
+        { kind: 'bars', metric: 'social_engagement_rate', by: 'platform', title: 'Social engagement rate by platform' },
+        { kind: 'note', title: 'Before you compare platforms', html: '<p>Each platform counts "impressions" and "views" by its own rules. Compare topics and formats <b>inside</b> one platform first. Also, this rate divides by times shown. Many tools divide by followers, which gives a different number.</p>' }] },
+      { id: 'client', group: 'Dashboards', icon: '☰', title: 'Monthly client report', type: 'dashboard', look: 'Power BI', period: 'M', intro: 'The numbers behind each monthly deliverable. Choose one client for its own report.', filters: ['client_type', 'client_id'], kpis: ['media_spend', 'budget_pacing', 'conversions', 'cost_per_conversion', 'web_sessions'], charts: [
+        { kind: 'table', by: 'client_id', title: 'Every client this month', metrics: ['media_spend', 'planned_spend', 'budget_pacing', 'conversions', 'cost_per_conversion', 'roas', 'web_sessions', 'web_engagement_rate'], wide: true },
+        { kind: 'note', title: 'Who is who', get html() { return tbl(['Client', 'Name', 'Type', 'Fiscal year ends'], E.load().tables.dim_client.map((c) => [c.client_id, c.client_name, c.client_type, c.fiscal_year_end])); } },
+        { kind: 'note', title: 'Write the report in this order', html: '<ol><li><b>Answer:</b> did we meet the goal?</li><li><b>Evidence:</b> two or three numbers, each with its period and comparison</li><li><b>Reason:</b> why it happened, and how sure you are</li><li><b>Advice:</b> what to do, who does it and by when</li></ol><p>A dash means the number does not apply. Return on ad spend is blank for government and non-profit clients, because their conversions have no dollar value. Cost per conversion is blank when a client ran no conversion campaign that month.</p>' }] },
+      { id: 'findings', group: 'Dashboards', icon: '✦', title: 'Findings and advice', type: 'learn', intro: 'Three findings from this data, written the way you would present them to a media director.', sections: ['find_social', 'find_pacing', 'find_content', 'find_limits'] },
+      { id: 'quality', group: 'Data', icon: '✓', title: 'Data quality', type: 'quality', intro: 'Checks to run before any report goes out. Four of these warnings were planted for you to find.' },
+      { id: 'semantic', group: 'Data', icon: '⧉', title: 'Semantic model', type: 'semantic', intro: 'The Power BI model behind the dashboards: tables, joins and every measure with its formula.' },
+      { id: 'explorer', group: 'Data', icon: '⊞', title: 'Data explorer', type: 'explorer', intro: 'The tables your real build loads, with a column dictionary. Use it for quick questions.' },
+      { id: 'metrics', group: 'Data', icon: '∑', title: 'Metric dictionary', type: 'metrics', metrics: MAIN, intro: 'The 15 main metrics: definition, formula, basis and trap. Click one for its history.' },
+      { id: 'verify', group: 'Data', icon: '⚑', title: 'Verification', type: 'checks', intro: 'Checks on the practice data, and the answer key your real build must match.' },
+      { id: 'business', group: 'Learn', icon: '◧', title: 'How Larkfield makes money', type: 'learn', sections: ['money', 'success', 'calendar', 'stakeholders'] },
+      { id: 'role', group: 'Learn', icon: '◨', title: 'Your role', type: 'learn', sections: ['day', 'month', 'first90'] },
+      { id: 'confused', group: 'Learn', icon: '?', title: 'When numbers disagree', type: 'learn', sections: ['method', 'ga4', 'spend', 'cpa'] },
+      { id: 'glossary', group: 'Learn', icon: 'Aa', title: 'Glossary', type: 'glossary' },
+      { id: 'quiz', group: 'Learn', icon: '✎', title: 'Quiz', type: 'quiz', intro: 'Check that you can explain the numbers, not just find them.' },
     ],
   };
 })();

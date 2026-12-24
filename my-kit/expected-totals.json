@@ -11,6 +11,7 @@
     "dim_client": 14,
     "dim_campaign": 72,
     "dim_date": 730,
+    "dim_channel": 9,
     "fact_ad_daily": 107553,
     "fact_media_plan": 1264,
     "fact_media_invoice": 1076,

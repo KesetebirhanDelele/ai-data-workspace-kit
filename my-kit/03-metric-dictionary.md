@@ -195,6 +195,20 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Trap:** Shorter videos and videos that cannot be skipped almost always score higher. That does not make them better. A "view" is also not a completion: platforms count a view after different lengths of time.
 - **How to check it:** Completions can never exceed starts. Split the results by video length and by skippable or not, where the data allows.
 
+## Supporting measures
+
+These help to check or explain the 15 main metrics. They are not headline figures.
+
+| Id | Measure | Used for |
+|---|---|---|
+| `planned_spend` | Planned spend | The bottom number in budget pacing |
+| `spend_with_repeats` | Spend with repeated rows | Showing the error when a file is loaded twice; never report it |
+| `platform_conversions` | Platform-reported conversions | Comparing with GA4 |
+| `overall_cost_per_conversion` | All spend divided by all conversions | Explaining why it differs from `cost_per_conversion` |
+| `social_posts` | Posts published | Social activity |
+| `social_impressions` | Organic impressions | The bottom number in social engagement rate |
+| `social_engagements` | Social engagements | The top number in social engagement rate |
+
 ## Pairs that are often confused
 
 | Pair | Why both can be right | When to use which |

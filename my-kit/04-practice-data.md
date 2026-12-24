@@ -216,6 +216,7 @@ Run on 2026-12-24 with `node tools/export-kit.js`. **All checks passed.** The fo
 | `dim_client` | 14 |
 | `dim_campaign` | 72 |
 | `dim_date` | 730 |
+| `dim_channel` | 9 |
 | `fact_ad_daily` | 107,553 |
 | `fact_media_plan` | 1,264 |
 | `fact_media_invoice` | 1,076 |
@@ -247,5 +248,6 @@ Run on 2026-12-24 with `node tools/export-kit.js`. **All checks passed.** The fo
 
 - There are more ad rows and more leads than the rough estimates in the Tables section. The counts here are the real ones.
 - Campaign names start with the client number, for example "CL01 Screening Drive", so that every name is unique.
+- A small table, `dim_channel`, was added in stage 5. It lists the nine channels and their type (Paid, Not paid or Unknown), so that one channel filter works on ads and website visits together. No figure changed.
 - Three checks were added after a review of the first export: unique campaign names, the government year-end rise, and spend shares close to the plan.
 - The missing link tags also hide some June 2026 conversions, so paid social looks a little worse in June than it really was. The rising cost trend is still real in the months after it.

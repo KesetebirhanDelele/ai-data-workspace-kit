@@ -5,6 +5,7 @@
 | 2 Set up the stack | done | 2026-12-24 | All layers on the local route. PASS: DuckDB, notebook, Excel files, Git, Power BI tools (example model, read-only). |
 | 3 Primer, playbook, metric dictionary | done | 2026-12-24 | 15 metrics defined. Figures stay as placeholders until stage 7. |
 | 4 Practice data | done | 2026-12-24 | Nine tables exported. All checks pass; planted issues at exact counts; 15 of 15 figures matched in DuckDB. |
+| 5 Interactive preview | wave 1 done, wave 2 in progress | 2026-12-24 | 16 pages, 16-step tour. All pages and data checks pass. Not published. |
 
 ## Decisions
 - 2026-12-24: student accepted all four defaults: lead as data analyst; Power BI for the dashboard; DuckDB on this computer; client mix of 6 government, 4 non-profit, 4 commercial.

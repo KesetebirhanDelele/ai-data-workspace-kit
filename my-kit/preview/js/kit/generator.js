@@ -50,13 +50,22 @@
     const dates = [];
     for (const m of months) for (let d = 1; d <= E.daysIn(m); d++) dates.push({ date: E.day(m, d), month: m, quarter: `${m.slice(0, 4)}-Q${Math.ceil(cal(m) / 3)}`, federal_fiscal_year: `FY${fy(m)}` });
 
+    // ---------- dim_channel: one list shared by ads, plan, invoices and website visits ----------
+    const channels = [...PAID.map((channel) => ({ channel, channel_type: 'Paid' })), ...['Organic search', 'Organic social', 'Email', 'Direct', 'Unassigned'].map((channel) => ({ channel, channel_type: channel === 'Unassigned' ? 'Unknown' : 'Not paid' }))];
+
     // ---------- dim_campaign: 72 campaigns ----------
     const THEME = {
       Health: ['Screening Drive', 'Know Your Numbers', 'Vaccine Reminder', 'Healthy Habits', 'Care Close to Home', 'Ask Your Doctor'],
       Environment: ['Clean Water Pledge', 'Save Energy at Home', 'Protect the River', 'Recycle Right', 'Plant for Tomorrow', 'Cut Your Bill'],
       Transportation: ['Slow Down', 'Ride With Us', 'Eyes on the Road', 'New Routes', 'Fleet Check', 'Share the Road'],
-      Technology: ['Get Connected', 'Skills Online', 'Book a Demo', 'Work Smarter', 'Safe Online', 'Free Trial'],
+      Technology: ['Get Connected', 'Skills Online', 'Internet for All', 'Safe Online', 'Help Desk Near You', 'Digital Basics'],
       Community: ['Join In', 'Read Together', 'Help Is Here', 'Give an Hour', 'Back to School', 'Family Support'],
+    };
+    const THEME_COMMERCIAL = {
+      Technology: ['Book a Demo', 'Save an Hour a Day', 'Free Trial', 'Easy Scheduling', 'Switch Today'],
+      Health: ['Smoother Clinics', 'See It in Action', 'Less Paperwork', 'Ready for Growth', 'Talk to an Expert'],
+      Transportation: ['Fleet Check', 'Keep Moving', 'Get a Quote', 'Fewer Breakdowns', 'Plan Ahead'],
+      Environment: ['Cut Your Bill', 'Free Energy Review', 'Solar Made Simple', 'Get a Quote', 'Lower Costs'],
     };
     const REGIONS = [['Mid-Atlantic', 0.36], ['Northeast', 0.17], ['South', 0.2], ['Midwest', 0.15], ['West', 0.12]];
     const SEASON_NAME = (m) => (m === 12 || m <= 2 ? 'Winter' : m <= 5 ? 'Spring' : m <= 8 ? 'Summer' : 'Fall');
@@ -76,7 +85,7 @@
         const channels = PAID.filter((ch) => ch === 'Paid social' || (ch === 'Paid search' ? r.chance(objective === 'Conversion' ? 0.95 : 0.7) : ch === 'Display' ? r.chance(0.85) : r.chance(objective === 'Awareness' ? 0.95 : 0.75)));
         camps.push({
           client: c, objective, channels, start_date, end_date, region: r.weighted(REGIONS), size: CL[ci][4] * noise(0.35), quality: noise(0.1), price: noise(0.05), clickq: noise(0.07),
-          name: `${c.client_id} ${THEME[c.service_area][k]} ${SEASON_NAME(cal(sm))} ${sm.slice(0, 4)}`, ageShare: [0.34 * noise(0.2), 0.38 * noise(0.15), 0.28 * noise(0.2)],
+          name: `${c.client_id} ${(c.client_type === 'Commercial' ? THEME_COMMERCIAL : THEME)[c.service_area][k]} ${SEASON_NAME(cal(sm))} ${sm.slice(0, 4)}`, ageShare: [0.34 * noise(0.2), 0.38 * noise(0.15), 0.28 * noise(0.2)],
           video: channels.includes('Online video') ? r.pick([15, 30]) : '',
         });
       }
@@ -226,7 +235,7 @@
     }
 
     return {
-      tables: { dim_client: clients, dim_campaign: campaigns, dim_date: dates, fact_ad_daily: ads, fact_media_plan: plan, fact_media_invoice: invoices, fact_web_daily: webRows, fact_social_post: posts, fact_lead: leads },
+      tables: { dim_client: clients, dim_campaign: campaigns, dim_date: dates, dim_channel: channels, fact_ad_daily: ads, fact_media_plan: plan, fact_media_invoice: invoices, fact_web_daily: webRows, fact_social_post: posts, fact_lead: leads },
       ops: {},
     };
   };
