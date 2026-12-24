@@ -3,10 +3,12 @@
 |---|---|---|---|
 | 1 Starting point | done | 2026-12-24 | Mode: job description. Role: data analyst, secondary BI developer. Stack: DuckDB, SQL, Python, Power BI. |
 | 2 Set up the stack | done | 2026-12-24 | All layers on the local route. PASS: DuckDB, notebook, Excel files, Git, Power BI tools (example model, read-only). |
+| 3 Primer, playbook, metric dictionary | done | 2026-12-24 | 15 metrics defined. Figures stay as placeholders until stage 7. |
 
 ## Decisions
 - 2026-12-24: student accepted all four defaults: lead as data analyst; Power BI for the dashboard; DuckDB on this computer; client mix of 6 government, 4 non-profit, 4 commercial.
 - 2026-12-24: `.gitignore` changed, with the student's agreement, so `my-kit/build/` is saved to Git.
+- 2026-12-24: student accepted three definitions: GA4 is the official source for conversions; cost per conversion uses only campaigns with a conversion goal; social engagement rate is divided by impressions.
 
 ## Open items
 - Workspace check: no FAIL. Node.js 20 works for the kit, but some tool connections (for example Tableau) need 22 or later. Python 3.14 works for the kit; dbt may need 3.12.
