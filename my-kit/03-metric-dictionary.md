@@ -205,6 +205,11 @@ These help to check or explain the 15 main metrics. They are not headline figure
 | `spend_with_repeats` | Spend with repeated rows | Showing the error when a file is loaded twice; never report it |
 | `platform_conversions` | Platform-reported conversions | Comparing with GA4 |
 | `overall_cost_per_conversion` | All spend divided by all conversions | Explaining why it differs from `cost_per_conversion` |
+| `commercial_spend` | Commercial spend, conversion campaigns | The bottom number in return on ad spend |
+| `conversion_value` | Conversion value | The top number in return on ad spend |
+| `sales_leads` | Sales leads in the CRM | Commercial clients' leads |
+| `qualified_share` | Qualified share of leads | Leads with a final answer only; Pending leads are left out |
+| `cost_per_qualified_lead` | Cost per qualified lead | Conversion campaigns only, up to July 2026, because later leads are still Pending |
 | `social_posts` | Posts published | Social activity |
 | `social_impressions` | Organic impressions | The bottom number in social engagement rate |
 | `social_engagements` | Social engagements | The top number in social engagement rate |

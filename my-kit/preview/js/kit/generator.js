@@ -234,9 +234,67 @@
       }
     }
 
+    // ---------- lead model: logistic regression trained here on older leads, tested on later ones ----------
+    const FEATURES = [
+      ['Form type', (l) => [l.form_type === 'Demo request' ? 1 : 0, l.form_type === 'Quote request' ? 1 : 0]],
+      ['Company size', (l) => [l.company_size === 'Medium' ? 1 : 0, l.company_size === 'Large' ? 1 : 0]],
+      ['Pages viewed', (l) => [l.pages_viewed]],
+      ['Returning visitor', (l) => [l.returning_visitor === 'Yes' ? 1 : 0]],
+      ['Channel', (l) => [l.channel === 'Paid search' ? 1 : 0, l.channel === 'Paid social' ? 1 : 0, l.channel === 'Display' ? 1 : 0]],
+    ];
+    const LEAK = ['Sales calls', (l) => [l.sales_calls]];
+    const finished = leads.filter((l) => l.qualified !== 'Pending');
+    const train = finished.filter((l) => l.created_date < '2026-04-01'), test = finished.filter((l) => l.created_date >= '2026-04-01');
+    const yOf = (l) => (l.qualified === 'Yes' ? 1 : 0);
+    function solve(A, b) { // Gaussian elimination
+      const n = b.length, M = A.map((row, i) => [...row, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+        [M[i], M[p]] = [M[p], M[i]];
+        for (let k = i + 1; k < n; k++) { const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; }
+      }
+      const x = Array(n).fill(0);
+      for (let i = n - 1; i >= 0; i--) { let v = M[i][n]; for (let j = i + 1; j < n; j++) v -= M[i][j] * x[j]; x[i] = v / M[i][i]; }
+      return x;
+    }
+    function fit(feats) {
+      const row = (l) => [1, ...feats.flatMap(([, fn]) => fn(l))];
+      const X = train.map(row), n = X[0].length; let w = Array(n).fill(0);
+      const score = (x) => 1 / (1 + Math.exp(-x.reduce((s, v, j) => s + v * w[j], 0)));
+      for (let it = 0; it < 8; it++) { // Newton's method
+        const g = Array(n).fill(0), H = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1e-6 : 0)));
+        X.forEach((x, k) => { const p = score(x), e = yOf(train[k]) - p, q = p * (1 - p); for (let i = 0; i < n; i++) { g[i] += e * x[i]; for (let j = 0; j < n; j++) H[i][j] += q * x[i] * x[j]; } });
+        const step = solve(H, g); w = w.map((v, i) => v + step[i]);
+      }
+      return { w, scores: test.map((l) => ({ p: Math.round(score(row(l)) * 1e4) / 1e4, y: yOf(l) })) };
+    }
+    const aucOf = (scores) => { const s = [...scores].sort((a, b) => a.p - b.p); let rank = 0, sum = 0, pos = 0; for (let i = 0; i < s.length; ) { let j = i, y = 0; while (j < s.length && s[j].p === s[i].p) { y += s[j].y; j++; } sum += y * ((rank + 1 + j) / 2); pos += y; rank = j; i = j; } return (sum - (pos * (pos + 1)) / 2) / (pos * (s.length - pos)); };
+    const model = fit(FEATURES), leaky = fit([...FEATURES, LEAK]);
+    // Importance: how much each input moves the score across leads (standard deviation of its contribution)
+    let at = 1;
+    const moves = FEATURES.map(([name, fn]) => { const k = fn(train[0]).length, w = model.w.slice(at, at + k); at += k; const c = train.map((l) => fn(l).reduce((s, v, i) => s + v * w[i], 0)), m = c.reduce((a, b) => a + b, 0) / c.length; return [name, Math.sqrt(c.reduce((s, v) => s + (v - m) ** 2, 0) / c.length)]; });
+    const moveSum = moves.reduce((s, [, v]) => s + v, 0);
+    const pctYes = (fn) => { const x = finished.filter(fn); return E.fmt.pct(x.filter(yOf).length / x.length, 0); };
+    const NOTE = {
+      'Form type': `Demo requests qualify ${pctYes((l) => l.form_type === 'Demo request')} of the time, downloads ${pctYes((l) => l.form_type === 'Download')}`,
+      'Company size': `Large companies qualify ${pctYes((l) => l.company_size === 'Large')} of the time, small ones ${pctYes((l) => l.company_size === 'Small')}`,
+      'Pages viewed': 'More pages seen before the form means more interest',
+      'Returning visitor': `Returning visitors qualify ${pctYes((l) => l.returning_visitor === 'Yes')} of the time, new ones ${pctYes((l) => l.returning_visitor === 'No')}`,
+      Channel: 'People who searched for the topic qualify more often',
+    };
+    const models = {
+      lead_score: {
+        name: 'Lead score', target: 'Share of tested leads that qualified', threshold: 0.4,
+        desc: `Scores each new sales lead on how likely sales is to accept it. Trained on ${E.fmt.num(train.length)} leads from before April 2026. Tested on ${E.fmt.num(test.length)} later leads that it had never seen.`,
+        features: moves.map(([name, v]) => ({ name, importance: v / moveSum, note: NOTE[name] })).sort((a, b) => b.importance - a.importance),
+        scores: model.scores, auc: aucOf(model.scores), leakAuc: aucOf(leaky.scores), nTrain: train.length, nTest: test.length,
+        notes: `<ul><li><b>The trap: sales calls.</b> Adding the number of sales calls lifts the AUC from ${aucOf(model.scores).toFixed(3)} to ${aucOf(leaky.scores).toFixed(3)}. It looks wonderful and is useless: sales calls people <b>because</b> they look promising, after the lead arrives. This is called a data leak.</li><li><b>Recent leads are left out.</b> Leads from the last 60 days are still Pending. Treating them as "No" would teach the model something false.</li><li><b>Commercial clients only.</b> Do not use this score for government or non-profit work.</li><li><b>A score is not a verdict.</b> It helps sales decide whom to call first. Every lead still gets an answer.</li></ul>`,
+      },
+    };
+
     return {
       tables: { dim_client: clients, dim_campaign: campaigns, dim_date: dates, dim_channel: channels, fact_ad_daily: ads, fact_media_plan: plan, fact_media_invoice: invoices, fact_web_daily: webRows, fact_social_post: posts, fact_lead: leads },
-      ops: {},
+      ops: { models },
     };
   };
 })();

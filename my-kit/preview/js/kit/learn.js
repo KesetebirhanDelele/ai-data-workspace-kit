@@ -28,6 +28,12 @@
         <p><b>Evidence:</b> video reached {{metric:social_engagement_rate:L12:format=Video}}, compared with {{metric:social_engagement_rate:L12:format=Link}} for link posts. The average for all posts was {{metric:social_engagement_rate}}.</p>
         <p><b>Reason:</b> we see a pattern, not proof. Stories may also be posted on better days or by clients with keener audiences. Every YouTube post is a video, which lifts the video figure, so compare formats inside one platform.</p>
         <p><b>Advice:</b> the social media manager swaps some promotional posts for short story videos next month, then compares results on the same platforms.</p>` },
+      find_leads: { title: '4. Some leads are far more likely to qualify. Call those first.', get html() {
+        const M = E.load().ops.models.lead_score, s = [...M.scores].sort((a, b) => b.p - a.p), top = s.slice(0, Math.floor(s.length / 5)), rate = (x) => x.filter((r) => r.y).length / x.length;
+        return `<p><b>Answer:</b> over the last 12 months, ${fig('qualified_share', L12(), { form_type: 'Demo request' })} of demo requests qualified, compared with ${fig('qualified_share', L12(), { form_type: 'Download' })} of downloads.</p>
+        <p><b>Evidence:</b> a simple model scored later leads that it had never seen. In the top fifth by score, ${num(E.fmt.pct(rate(top)))} qualified. Across all tested leads it was ${num(E.fmt.pct(rate(s)))}.</p>
+        <p><b>Reason:</b> asking for a demo, seeing more pages and coming back are signs of interest. The model shows a link, not a cause.</p>
+        <p><b>Advice:</b> commercial clients' sales teams call the top fifth first for one month. Compare the results with the month before. Keep answering the other leads.</p>`; } },
       find_limits: { title: 'What this data cannot tell you', html: `
         <ul><li><b>Conversions by age.</b> Ad data has age bands; official website conversions do not. You can compare clicks by age, not conversions.</li>
         <li><b>How many different people were reached.</b> Impressions count showings, not people.</li>
@@ -77,6 +83,7 @@
     glossary: [
       { term: 'Ad platform', def: 'A company or tool that sells ad space, such as a search engine or social network.', area: 'Media' },
       { term: 'Attribution', def: 'The rule that decides which ad gets credit for a conversion.', area: 'Measurement' },
+      { term: 'AUC', def: 'A score for a yes/no model. 0.5 is guessing and 1.0 is perfect.', area: 'Modeling' },
       { term: 'Awareness campaign', def: 'A campaign that aims for people to see and remember a message, not to act at once.', area: 'Media' },
       { term: 'Budget pacing', def: 'Spend so far compared with planned spend so far.', area: 'Media' },
       { term: 'Click-through rate (CTR)', def: 'The share of ad showings that led to a click.', area: 'Media' },
@@ -87,6 +94,7 @@
       { term: 'Creative', def: 'The ad itself: the image, video or words.', area: 'Media' },
       { term: 'CRM', def: 'Customer relationship management system: where contacts and sales leads are kept.', area: 'Tools' },
       { term: 'DAX', def: 'The formula language used for measures in Power BI.', area: 'Tools' },
+      { term: 'Data leak', def: 'Using information in a model that is only known after the event you want to predict.', area: 'Modeling' },
       { term: 'Deliverable', def: 'Something the contract says you must hand over, such as a monthly report.', area: 'Clients' },
       { term: 'Dimension table', def: 'A table that describes things, such as clients or campaigns.', area: 'Data' },
       { term: 'Display ad', def: 'An image ad shown on websites and apps.', area: 'Media' },
@@ -103,6 +111,7 @@
       { term: 'Lead', def: 'A person or company that has shown interest in buying.', area: 'Clients' },
       { term: 'Lift', def: 'The extra result caused by a campaign, beyond what would have happened anyway.', area: 'Measurement' },
       { term: 'Organic', def: 'Not paid for, such as a normal social post or an unpaid search result.', area: 'Media' },
+      { term: 'Precision and recall', def: 'Precision: of the cases flagged, how many were right. Recall: of the real cases, how many were found.', area: 'Modeling' },
       { term: 'Reach', def: 'The number of different people who saw something.', area: 'Media' },
       { term: 'Retainer', def: 'A regular set fee a client pays for ongoing work.', area: 'Clients' },
       { term: 'Return on ad spend (ROAS)', def: 'Dollars of conversion value for each dollar of media. Not profit.', area: 'Measurement' },
@@ -123,6 +132,8 @@
       { q: 'Display ads have a much higher cost per conversion than search. What do you recommend?', options: ['Stop all display ads', 'Move all search money to display', 'Hide display from the report', 'First check whether display was bought for awareness, then judge it on fitting measures'], answer: 3, why: 'Awareness campaigns are bought to be seen. Cost per 1,000 impressions fits them better.' },
       { q: 'The client asks which age group converts best. What do you say?', options: ['We can compare clicks by age, but official conversions are not recorded by age', 'The group with the most clicks', 'The group with the most spend', 'Use the platform conversions and call them official'], answer: 0, why: 'Website data has no age band here. Say what the data can and cannot show, then suggest how to find out.' },
       { q: 'Your August paid social total is higher than the report. Which cause fits this data?', options: ['The report leaves out weekends', 'The agency fee was added to ad spend', 'Some rows were loaded twice', 'August has 31 days'], answer: 2, why: 'Part of the August file was loaded twice. Keep one row for each row number.' },
+      { q: 'Adding "sales calls" makes the lead model almost perfect. What should you do?', options: ['Use it, because accuracy is what matters', 'Leave it out, because the calls happen after the lead arrives', 'Use it only for large companies', 'Collect more data first'], answer: 1, why: 'It is a data leak. When a new lead arrives, nobody has called yet, so the model could not use that column.' },
+      { q: 'Cost per qualified lead is blank for September 2026. Why?', options: ['The clients spent nothing', 'The dashboard is broken', 'Most of those leads are still waiting for an answer from sales', 'September has too few days'], answer: 2, why: 'Sales has up to 60 days to accept or reject a lead. Showing a cost now would make September look far too expensive.' },
     ],
   };
 })();
