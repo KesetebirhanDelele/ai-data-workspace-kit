@@ -1,0 +1,73 @@
+/// Campaign goal, dates, region and budget. One row per campaign.
+table dim_campaign
+	lineageTag: 6329bdf4-2027-4dcc-8d23-6ac80a2910cf
+
+	/// Campaign number
+	column campaign_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: ac1c3ba2-dd54-44cc-a5c4-ef55832f57d5
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	/// Name used in link tags
+	column campaign_name
+		dataType: string
+		lineageTag: 588e8006-42d6-4364-abfd-22bcc2b21987
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+	/// Awareness or Conversion
+	column objective
+		dataType: string
+		lineageTag: 54e54a36-3fa7-4972-a1ae-9ec96ba1144c
+		summarizeBy: none
+		sourceColumn: objective
+
+	/// Main target region
+	column region
+		dataType: string
+		lineageTag: 6a95a8ac-31d7-4e69-aaf9-896bdb15348b
+		summarizeBy: none
+		sourceColumn: region
+
+	/// First day ads should run
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4fd6aaf2-14d1-48ef-9bae-7c523fab0886
+		summarizeBy: none
+		sourceColumn: start_date
+
+	/// Last day ads should run
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fc9a263c-db4f-49fa-b506-2572f6437bd8
+		summarizeBy: none
+		sourceColumn: end_date
+
+	/// Approved media budget
+	column budget
+		dataType: decimal
+		lineageTag: 6bc0ce4a-6723-4e71-900a-3373a74cf183
+		summarizeBy: none
+		sourceColumn: budget
+
+	/// Length of the video ad in seconds; blank if none
+	column video_length_sec
+		dataType: int64
+		lineageTag: 2e2b5989-46b9-434e-b871-aa15998b80ae
+		summarizeBy: none
+		sourceColumn: video_length_sec
+
+	partition dim_campaign = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_campaign.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"campaign_id", type text}, {"campaign_name", type text}, {"objective", type text}, {"region", type text}, {"start_date", type date}, {"end_date", type date}, {"budget", Currency.Type}, {"video_length_sec", Int64.Type}})
+				in
+				    Typed
+

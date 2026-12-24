@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Larkfield"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7aa0cc35-1bf0-5d48-9d75-fb923ac17235"
+  }
+}

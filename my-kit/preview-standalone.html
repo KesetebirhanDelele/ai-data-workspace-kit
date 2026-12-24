@@ -524,7 +524,7 @@ button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } bu
     // The Power BI model built in stage 6. The formulas are a design until they are tested there.
     semantic: {
       tool: 'Power BI semantic model', language: 'DAX',
-      desc: 'The design for your stage 6 build. Repeated ad rows are removed in SQL before the data reaches Power BI. These formulas have not been run in Power BI yet.',
+      desc: 'The design for your stage 6 build. Repeated ad rows are removed in SQL before the data reaches Power BI. These formulas were run in Power BI on 2026-12-24 and match the answer key. In the Power BI file, every measure that uses a table without ages also goes blank when you filter by age band.',
       tables: [
         { name: 'fact_ad_daily', role: 'fact', grain: 'day, campaign, paid channel and age band', key: 'ad_row_id', desc: 'What the ads cost and what people did with them.' },
         { name: 'fact_web_daily', role: 'fact', grain: 'day, website, channel and campaign', key: 'web_row_id', desc: 'Website visits and official conversions. Has no age band.' },
@@ -549,7 +549,7 @@ button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } bu
         { metric: 'budget_pacing', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Planned spend] )' },
         { metric: 'impressions', folder: 'Media', name: 'Ad impressions', expression: 'SUM ( fact_ad_daily[impressions] )' },
         { metric: 'clicks', folder: 'Media', name: 'Ad clicks', expression: 'SUM ( fact_ad_daily[clicks] )' },
-        { metric: 'cpm', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Ad impressions] ) * 1000' },
+        { metric: 'cpm', folder: 'Media', expression: 'DIVIDE ( [Media spend] * 1000, [Ad impressions] )' },
         { metric: 'ctr', folder: 'Media', expression: 'DIVIDE ( [Ad clicks], [Ad impressions] )' },
         { metric: 'cpc', folder: 'Media', expression: 'DIVIDE ( [Media spend], [Ad clicks] )' },
         { metric: 'video_completion_rate', folder: 'Media', expression: 'DIVIDE ( SUM ( fact_ad_daily[video_completions] ), SUM ( fact_ad_daily[video_starts] ) )' },

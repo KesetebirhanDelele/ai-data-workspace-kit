@@ -1,0 +1,44 @@
+/// The calendar, with the federal fiscal year. One row per day.
+table dim_date
+	lineageTag: 5963b69a-6384-4216-b393-cd783fb9a063
+	dataCategory: Time
+
+	/// Day
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 2d41a031-7778-4755-bc5b-a3f7de993db3
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Month (YYYY-MM)
+	column month
+		dataType: string
+		lineageTag: f43772b6-4b5c-4b79-a850-d2e242e14849
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Calendar quarter
+	column quarter
+		dataType: string
+		lineageTag: dd3a94d2-adca-4afc-ba9f-26f90e6de18e
+		summarizeBy: none
+		sourceColumn: quarter
+
+	/// Runs from 1 October to 30 September
+	column federal_fiscal_year
+		dataType: string
+		lineageTag: 161dab78-574d-4de5-98a2-b6aa9cbe75f5
+		summarizeBy: none
+		sourceColumn: federal_fiscal_year
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"month", type text}, {"quarter", type text}, {"federal_fiscal_year", type text}})
+				in
+				    Typed
+

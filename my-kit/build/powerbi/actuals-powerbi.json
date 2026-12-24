@@ -1,0 +1,103 @@
+{
+  "source": "Power BI Desktop, Larkfield model, queried 2026-12-24",
+  "figures": [
+    {
+      "label": "Media spend",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 11792238.85
+    },
+    {
+      "label": "Media spend, repeated rows removed",
+      "period": "Aug 2026",
+      "filter": {
+        "channel": "Paid social"
+      },
+      "value": 340152.47
+    },
+    {
+      "label": "Budget pacing",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.9827
+    },
+    {
+      "label": "Impressions",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 966573755
+    },
+    {
+      "label": "Cost per 1,000 impressions",
+      "period": "Oct 25 to Sep 26",
+      "filter": {
+        "channel": "Online video"
+      },
+      "value": 15.8892
+    },
+    {
+      "label": "Clicks",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 7134519
+    },
+    {
+      "label": "Click-through rate",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.0074
+    },
+    {
+      "label": "Conversions",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 79533
+    },
+    {
+      "label": "Conversion rate",
+      "period": "Oct 25 to Sep 26",
+      "filter": {
+        "channel": "Paid search"
+      },
+      "value": 0.052
+    },
+    {
+      "label": "Cost per conversion",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 94.8944
+    },
+    {
+      "label": "Return on ad spend",
+      "period": "Oct 25 to Sep 26",
+      "filter": {
+        "client_type": "Commercial"
+      },
+      "value": 3.8705
+    },
+    {
+      "label": "Website sessions",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 11483084
+    },
+    {
+      "label": "Website engagement rate",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.5686
+    },
+    {
+      "label": "Social engagement rate",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.0321
+    },
+    {
+      "label": "Video completion rate",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.5418
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/// Folder with the exported tables. Change it if the kit moves to another computer.
+expression DataFolder = "C:\Users\keset\ai-data-workspace-kit\my-kit\data\marts" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d5e5b7d4-f699-4cd1-8f59-d5e8ae34caf4
+
+	annotation PBI_ResultType = Text
+
