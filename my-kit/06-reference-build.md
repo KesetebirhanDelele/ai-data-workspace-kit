@@ -1,0 +1,114 @@
+# Reference build
+
+**Status:** database, findings memo, lead model and Excel check are built and pass. **The Power BI model and report are not built yet.**
+
+**Route per layer:** everything runs on this computer, at no cost.
+
+| Layer | Tool | Route |
+|---|---|---|
+| Database | DuckDB (a database in one file) and SQL | local |
+| Analysis and model | Python | local |
+| Check | Excel | local |
+| Dashboard | Power BI Desktop | local, **still to do** |
+
+## What was built
+
+| Component | Tool | File in `my-kit/build/` | Built by |
+|---|---|---|---|
+| Database in three layers, with 11 tests | SQL | `sql/01_raw.sql` to `sql/04_tests.sql`, run by `build.py` | AI assistant |
+| Queries for five stakeholder questions | SQL | `sql/05_questions.sql` | AI assistant |
+| Findings memo with three charts | Python | `findings.py` writes `findings-memo.md` and `charts/` | AI assistant |
+| Lead score model | Python notebook | `lead_model.ipynb` writes `model-card.md` | AI assistant |
+| Second check of every figure | Excel | `excel_tieout.py` writes `tie-out.xlsx` | AI assistant |
+| One command to run it all, with a log | Python | `run_all.py` writes `run.log` | AI assistant |
+| Semantic model and report pages | Power BI | not built | |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[CSV files<br/>my-kit/data] --> B[raw<br/>text, unchanged]
+  B --> C[staging<br/>types fixed, repeats removed]
+  C --> D[marts<br/>tables for reports]
+  D --> E[Findings memo]
+  D --> F[Lead model]
+  D --> G[actuals.json]
+  A --> H[Excel tie-out]
+  G --> H
+  D -.to do.-> I[Power BI]
+```
+
+The Excel check adds up the CSV files itself. It does not use the database, so a mistake in the SQL would show as a difference.
+
+## How to run it from scratch
+
+Run these from the repository folder, in PowerShell.
+
+1. Create the practice data: `node tools/export-kit.js`
+2. Run everything: `.venv\Scripts\python my-kit\build\run_all.py` (about 15 seconds)
+3. Read `my-kit/build/findings-memo.md` and `my-kit/build/model-card.md`.
+4. Open `my-kit/build/tie-out.xlsx` in Excel. Cell A3 should say "15 of 15 figures agree".
+
+If a step fails, the run stops. The reason is in `my-kit/build/run.log`. If the message says the database file is in use, close any other program that has `warehouse.duckdb` open.
+
+## Checks along the way
+
+| Step | Check | Expected | Result |
+|---|---|---|---|
+| Load | Row count of 10 tables | Same as `expected-totals.json` | PASS, 10 of 10 |
+| Transform | Four planted issues | 240, 21, 12 and 3 rows | PASS, exact |
+| Transform | Seven other data tests | 0 rows each | PASS |
+| Output | `compare-totals.js` | All figures match | PASS, 15 of 15 |
+| Output | Same figures to 4 decimals, in `build.py` | All match | PASS |
+| Output | Excel formulas, recalculated in Excel | 15 of 15 agree | PASS |
+| Output | Return on ad spend for government clients | Blank, not zero | PASS |
+| Model | Beats the simple rule on later leads | Yes | PASS, 0.744 against 0.658 |
+
+The model score is AUC (area under the curve): 0.5 is guessing and 1.0 is perfect.
+
+## Answer key comparison
+
+```
+Answer key: my-kit/expected-totals.json
+Your build: my-kit/build/actuals.json  (DuckDB marts, my-kit/build/build.py)
+
+PASS  Media spend · Oct 25 to Sep 26  expected 11792238.85  got 11792238.85
+PASS  Media spend, repeated rows removed · Aug 2026 · channel=Paid social  expected 340152.47  got 340152.47
+PASS  Budget pacing · Oct 25 to Sep 26  expected 0.9827  got 0.9827
+PASS  Impressions · Oct 25 to Sep 26  expected 966573755  got 966573755
+PASS  Cost per 1,000 impressions · Oct 25 to Sep 26 · channel=Online video  expected 15.8892  got 15.8892
+PASS  Clicks · Oct 25 to Sep 26  expected 7134519  got 7134519
+PASS  Click-through rate · Oct 25 to Sep 26  expected 0.0074  got 0.0074
+PASS  Conversions · Oct 25 to Sep 26  expected 79533  got 79533
+PASS  Conversion rate · Oct 25 to Sep 26 · channel=Paid search  expected 0.052  got 0.052
+PASS  Cost per conversion · Oct 25 to Sep 26  expected 94.8944  got 94.8944
+PASS  Return on ad spend · Oct 25 to Sep 26 · client_type=Commercial  expected 3.8705  got 3.8705
+PASS  Website sessions · Oct 25 to Sep 26  expected 11483084  got 11483084
+PASS  Website engagement rate · Oct 25 to Sep 26  expected 0.5686  got 0.5686
+PASS  Social engagement rate · Oct 25 to Sep 26  expected 0.0321  got 0.0321
+PASS  Video completion rate · Oct 25 to Sep 26  expected 0.5418  got 0.5418
+
+15 of 15 figures match; 0 differ; 0 not reported.
+```
+
+`compare-totals.js` allows a gap of up to 1 on small dollar figures and on return on ad spend. That is too loose for a figure such as 3.87, so `build.py` also checks every figure to 4 decimals.
+
+## Decisions and differences from the preview
+
+- **The five questions** come from the stakeholder table in the business primer: media director, account director, finance, creative and social team, web team.
+- **Finished campaigns only** in the budget question. A running campaign cannot be judged against its full budget.
+- **Posts from the last 7 days are left out** when posts are compared. They are still collecting activity.
+- **Spend and conversions are added up before they are joined.** Joining daily rows directly would repeat rows and inflate both.
+- **The memo protects its own wording.** If new data breaks a claim, such as "paid search is steady", the script stops instead of writing a wrong sentence. The recommendations are still a person's judgement.
+- **The notebook run ignores personal Jupyter settings.** Old settings on this computer name an add-on that is not installed here.
+
+## Cloud resources created
+
+None.
+
+## Untested or incomplete
+
+- **Power BI model and report: not built.** The design is on the preview's Semantic model page. Its formulas have never been run in Power BI.
+- **Known gap in that design:** website and budget-plan measures must show blank when someone filters by age band, because those tables have no ages. The formulas do not do this yet.
+- **The step-by-step instructions were run on one computer only.** Installing from nothing on a second computer is untested.
+- **Memo recommendations** rest on invented data and general knowledge. Confirm with your manager how your team would act on them.
