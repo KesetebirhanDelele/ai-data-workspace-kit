@@ -245,3 +245,6 @@ service-account*.json
 # Local warehouses built by reference builds
 *.duckdb
 *.duckdb.wal
+
+# The general "build/" rule above must not hide the stage 6 reference build
+!my-kit/build/
