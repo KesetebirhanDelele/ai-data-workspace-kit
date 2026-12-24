@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkfield Campaign Analytics · Larkfield Communications Group (preview)</title>
+<style>
+/* Preview engine styles. Based on the Claims360 Health console (examples/health-insurance). Do not edit per kit; brand colours can be changed in the :root block. */
+:root {
+  color-scheme: light;
+  --page: #f4f4f1; --surface: #fcfcfb; --surface-2: #f4f4f0; --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, .10); --accent: #0f7f8c; --accent-ink: #0a5a64; --accent-wash: #e1f3f5;
+  --s1: #0f7f8c; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948;
+  --good: #0ca30c; --good-ink: #006300; --warn: #fab219; --warn-ink: #8a5a00; --serious: #ec835a; --crit: #d03b3b; --crit-ink: #a52626;
+  --good-wash: #e5f4e5; --warn-wash: #fdf1d6; --crit-wash: #fae5e5; --info-wash: #e1f3f5;
+  --side: #14171c; --side-ink: #c9ccd2; --side-dim: #7d828c; --shadow: 0 1px 2px rgba(11, 11, 11, .06), 0 4px 14px rgba(11, 11, 11, .05);
+  --seq-1: #cdeef1; --seq-2: #98d8de; --seq-3: #4fb5c0; --seq-4: #1a8896; --seq-5: #0b5560;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --ink: #fff; --ink-2: #c3c2b7; --ink-3: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, .10); --accent: #35b6c3; --accent-ink: #8fdbe4; --accent-wash: #12303a; --s1: #35b6c3; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s7: #9085e9; --s8: #e66767; --good-ink: #0ca30c; --warn-ink: #fab219; --crit-ink: #ec6b6b; --good-wash: #14291a; --warn-wash: #2e2610; --crit-wash: #331818; --info-wash: #12303a; --side: #0a0b0d; --shadow: none; --seq-1: #0a5a64; --seq-2: #1a8896; --seq-3: #35b6c3; --seq-4: #6fcbd5; --seq-5: #b8e6eb; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --ink: #fff; --ink-2: #c3c2b7; --ink-3: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, .10); --accent: #35b6c3; --accent-ink: #8fdbe4; --accent-wash: #12303a; --s1: #35b6c3; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s7: #9085e9; --s8: #e66767; --good-ink: #0ca30c; --warn-ink: #fab219; --crit-ink: #ec6b6b; --good-wash: #14291a; --warn-wash: #2e2610; --crit-wash: #331818; --info-wash: #12303a; --side: #0a0b0d; --shadow: none; --seq-1: #0a5a64; --seq-2: #1a8896; --seq-3: #35b6c3; --seq-4: #6fcbd5; --seq-5: #b8e6eb; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--ink); }
+a { color: var(--accent-ink); text-decoration: none; } a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
+.app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+.side { background: var(--side); color: var(--side-ink); padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow: auto; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; color: #fff; font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.brand i { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #0f7f8c, #7bc043); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.brand small { display: block; font-weight: 400; font-size: 11px; color: var(--side-dim); letter-spacing: 0; }
+.navgrp { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--side-dim); padding: 14px 10px 6px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--side-ink); font-size: 13.5px; }
+.nav a:hover { background: rgba(255, 255, 255, .06); text-decoration: none; }
+.nav a.on { background: rgba(53, 182, 195, .2); color: #fff; }
+.nav a .ico { width: 18px; text-align: center; opacity: .9; }
+.nav a .dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+.sidefoot { margin-top: auto; padding: 14px 8px 0; font-size: 11.5px; color: var(--side-dim); }
+.main { min-width: 0; }
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; padding: 12px 28px; border-bottom: 1px solid var(--border); }
+.crumbs { font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.crumbs b { color: var(--ink); font-weight: 600; } .crumbs a { color: var(--ink-2); }
+.top .sp { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--surface); white-space: nowrap; }
+.pill.syn { background: var(--warn-wash); color: var(--warn-ink); border-color: transparent; }
+.btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow); }
+.btn:hover { background: var(--surface-2); } .btn.pri { background: var(--accent); color: #fff; border-color: transparent; } .btn.pri:hover { filter: brightness(1.08); }
+.btn.sm { padding: 3px 9px; font-size: 12px; } .btn[disabled] { opacity: .55; cursor: default; }
+.page { padding: 22px 28px 60px; max-width: 1480px; }
+.ph { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.ph h1 { font-size: 24px; } .ph p { margin: 4px 0 0; color: var(--ink-2); max-width: 760px; }
+.ph .sp { flex: 1; }
+.grid { display: grid; gap: 16px; } .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .g12 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+@media (max-width: 1100px) { .g4, .g5, .g3, .g2, .g21, .g12 { grid-template-columns: 1fr 1fr; } .app { grid-template-columns: 70px 1fr; } .side .nav span.t, .brand span, .navgrp, .sidefoot { display: none; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.card > h3 { font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.card > .sub { color: var(--ink-3); font-size: 12.5px; margin-bottom: 12px; }
+.card h3 .sp, .row .sp { flex: 1; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kpi { cursor: default; position: relative; }
+.kpi .l { font-size: 12px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+.kpi .v { font-size: 28px; font-weight: 650; letter-spacing: -.02em; margin: 4px 0 2px; }
+.kpi .d { font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.kpi[data-go]:hover { border-color: var(--accent); cursor: pointer; }
+.delta { font-weight: 600; } .delta.up-good, .delta.dn-good { color: var(--good-ink); } .delta.up-bad, .delta.dn-bad { color: var(--crit-ink); } .delta.flat { color: var(--ink-3); }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.ok, .badge.success, .badge.pass, .badge.Approved, .badge.Submitted, .badge.Healthy { background: var(--good-wash); color: var(--good-ink); }
+.badge.warn, .badge.warning, .badge.tol { background: var(--warn-wash); color: var(--warn-ink); }
+.badge.fail, .badge.failed, .badge.breach, .badge.Critical { background: var(--crit-wash); color: var(--crit-ink); }
+.badge.skipped, .badge.Superseded, .badge.Minor { background: var(--surface-2); color: var(--ink-3); } .badge.Major { background: var(--warn-wash); color: var(--warn-ink); }
+.badge.run, .badge.info { background: var(--info-wash); color: var(--accent-ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid var(--axis); white-space: nowrap; user-select: none; background: var(--surface); }
+th[data-sort] { cursor: pointer; } th[data-sort]:hover { color: var(--ink); } th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+tbody tr:hover td { background: var(--surface-2); } tr[data-go] { cursor: pointer; } tr[data-go]:hover td { background: var(--accent-wash); }
+tfoot td { font-weight: 650; border-top: 1px solid var(--axis); border-bottom: 0; }
+.tw { overflow: auto; max-height: 520px; } .tw.tall { max-height: 680px; } .tw th { position: sticky; top: 0; z-index: 1; }
+.muted { color: var(--ink-3); } td .mono { white-space: nowrap; } .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; padding-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+.search { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; color: var(--ink); min-width: 190px; }
+select.search { min-width: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--accent-wash); color: var(--accent-ink); border-radius: 99px; font-size: 12.5px; font-weight: 500; border: 0; }
+.chip b { font-weight: 700; } .chip.x { cursor: pointer; } .chip.x:hover { filter: brightness(.95); }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--axis); margin-bottom: 16px; flex-wrap: wrap; }
+.tabs a { padding: 8px 14px; color: var(--ink-2); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 13.5px; }
+.tabs a:hover { text-decoration: none; color: var(--ink); } .tabs a.on { color: var(--accent-ink); border-color: var(--accent); }
+.alert { display: flex; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); align-items: flex-start; }
+.alert[data-go]:hover { border-color: var(--accent); cursor: pointer; }
+.alert .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; margin-top: 1px; }
+.alert.warn .ic { background: var(--warn-wash); color: var(--warn-ink); } .alert.crit .ic { background: var(--crit-wash); color: var(--crit-ink); } .alert.info .ic { background: var(--info-wash); color: var(--accent-ink); } .alert.ok .ic { background: var(--good-wash); color: var(--good-ink); }
+.alert b { display: block; font-size: 13.5px; } .alert span { color: var(--ink-2); font-size: 12.5px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 6px 0 0; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg.ch { width: 100%; height: auto; display: block; overflow: visible; } svg.ch text { fill: var(--ink-3); font-size: 11px; font-family: inherit; } svg.ch .grid line { stroke: var(--grid); } svg.ch .axis { stroke: var(--axis); }
+svg.ch .hv .ln { opacity: 0; stroke: var(--axis); } svg.ch .hv:hover .ln, svg.ch .hv:hover .pt { opacity: 1; } svg.ch .hv .pt { opacity: 0; stroke: var(--surface); stroke-width: 2; }
+svg.ch .hv rect.hit { fill: transparent; } svg.ch .hv[data-go] { cursor: pointer; } svg.ch .bar { cursor: default; } svg.ch .bar[data-go] { cursor: pointer; } svg.ch .bar:hover { filter: brightness(1.12); } svg.ch text.vl { fill: var(--ink-2); font-weight: 600; } svg.ch text.cl { fill: var(--ink-2); font-size: 12px; }
+.tip { position: fixed; z-index: 100; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); max-width: 320px; display: none; }
+.tip b { display: block; margin-bottom: 3px; } .tip .r { display: flex; justify-content: space-between; gap: 18px; color: var(--ink-2); } .tip .r span:last-child { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.drawer-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); z-index: 60; }
+.drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(620px, 96vw); background: var(--surface); z-index: 61; box-shadow: -10px 0 40px rgba(0, 0, 0, .25); overflow: auto; padding: 22px 24px 40px; animation: slide .18s ease-out; }
+@keyframes slide { from { transform: translateX(30px); opacity: .4; } to { transform: none; opacity: 1; } }
+.drawer h2 { font-size: 20px; } .drawer .x { position: absolute; right: 16px; top: 14px; }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 13px; margin: 14px 0; } .kv dt { color: var(--ink-3); } .kv dd { margin: 0; }
+.stagebar { display: flex; gap: 6px; flex-wrap: wrap; } .stg { flex: 1; min-width: 86px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; } .stg b { display: block; font-size: 12px; margin-bottom: 2px; } .stg.success { border-left: 3px solid var(--good); } .stg.warning { border-left: 3px solid var(--warn); background: var(--warn-wash); } .stg.failed { border-left: 3px solid var(--crit); background: var(--crit-wash); } .stg.skipped { opacity: .55; border-left: 3px solid var(--axis); } .stg.running { border-left: 3px solid var(--accent); background: var(--info-wash); } .stg.pending { opacity: .5; }
+.stg[data-go] { cursor: pointer; } .stg[data-go]:hover { outline: 2px solid var(--accent); }
+.log { background: #0e1013; color: #cfd3da; border-radius: 10px; padding: 12px 14px; font: 12px/1.6 ui-monospace, Consolas, monospace; max-height: 300px; overflow: auto; } .log .WARN { color: #fab219; } .log .ERROR { color: #ff7b7b; } .log .t { color: #7d828c; }
+.gantt { position: relative; } .gantt .bar { fill: var(--s1); }
+.lineage-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); } .lineage-wrap svg { display: block; }
+.ln-node { cursor: pointer; } .ln-node rect.b { fill: var(--surface); stroke: var(--axis); stroke-width: 1.2; } .ln-node:hover rect.b { stroke: var(--accent); } .ln-node.sel rect.b { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-wash); } .ln-node.dim { opacity: .22; } .ln-node text { fill: var(--ink); font-size: 12px; } .ln-node text.k { fill: var(--ink-3); font-size: 10.5px; }
+.ln-edge { fill: none; stroke: var(--axis); stroke-width: 1.3; } .ln-edge.hl { stroke: var(--accent); stroke-width: 2.4; } .ln-edge.dim { opacity: .12; } .ln-edge.up { stroke: var(--s2); stroke-width: 2.4; } .ln-edge.down { stroke: var(--s1); stroke-width: 2.4; }
+pre.sql { background: #0e1013; color: #cfd3da; border-radius: 10px; padding: 12px 14px; font: 12px/1.55 ui-monospace, Consolas, monospace; overflow: auto; margin: 8px 0 0; white-space: pre; } pre.sql .k { color: #7db4ff; } pre.sql .c { color: #7d828c; }
+.steps { counter-reset: s; display: flex; flex-direction: column; gap: 0; } .steps .st { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 0 0 14px; position: relative; } .steps .st::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--axis); } .steps .st:last-child::before { display: none; } .steps .n { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-wash); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.life { display: flex; gap: 0; margin: 4px 0; } .life .ls { flex: 1; text-align: center; font-size: 12px; position: relative; padding-top: 28px; color: var(--ink-3); } .life .ls::before { content: '✓'; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--axis); color: #fff; display: grid; place-items: center; font-size: 12px; z-index: 1; } .life .ls::after { content: ''; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: var(--axis); } .life .ls:first-child::after { display: none; } .life .ls.done { color: var(--ink); } .life .ls.done::before, .life .ls.done::after { background: var(--good); } .life .ls.cur::before { background: var(--accent); content: '•'; } .life .ls b { display: block; font-weight: 600; color: var(--ink); } .life .ls.cur::after { background: var(--good); }
+.heat td.hc { padding: 8px 2px; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; cursor: pointer; border-bottom: 2px solid var(--surface); border-right: 2px solid var(--surface); } .heat td.hc:hover { outline: 2px solid var(--ink); }
+.guide { position: fixed; right: 20px; bottom: 20px; width: 360px; z-index: 50; } .guide .card { box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+.progress { height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; } .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.meter { height: 6px; border-radius: 99px; background: var(--grid); overflow: hidden; min-width: 80px; } .meter i { display: block; height: 100%; }
+.big-status { display: flex; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); flex-wrap: wrap; }
+.big-status .ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; } .big-status .ring.ok { background: var(--good); } .big-status .ring.warn { background: var(--warn); color: #3b2a00; } .big-status .ring.fail { background: var(--crit); }
+.big-status h2 { font-size: 18px; } .big-status .meta { display: flex; gap: 28px; flex-wrap: wrap; margin-left: auto; } .big-status .meta div { font-size: 12px; color: var(--ink-3); } .big-status .meta b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; }
+.notice { font-size: 12px; color: var(--ink-3); margin-top: 24px; }
+@media print { .side, .top, .guide { display: none !important; } .app { display: block; } }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--side-ink); font-size: 11.5px; text-decoration: underline; cursor: pointer; }
+/* guided tour */
+#tour .t-back { position: fixed; inset: 0; z-index: 200; }
+#tour .t-spot { position: fixed; z-index: 201; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(8, 10, 14, .58), 0 0 0 3px var(--accent); pointer-events: none; transition: all .22s ease; }
+#tour .t-pop { position: fixed; z-index: 202; width: 340px; max-width: calc(100vw - 24px); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 16px 18px 14px; box-shadow: 0 14px 50px rgba(0, 0, 0, .35); border: 1px solid var(--border); }
+#tour .t-pop h4 { margin: 0 0 4px; font-size: 15px; } #tour .t-pop p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+#tour .t-meta { font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+#tour .t-act { display: flex; gap: 8px; align-items: center; } #tour .t-act .sp { flex: 1; }
+#tour .t-dots { display: flex; gap: 4px; margin-bottom: 12px; } #tour .t-dots i { height: 4px; flex: 1; border-radius: 4px; background: var(--grid); } #tour .t-dots i.on { background: var(--accent); }
+.guide { width: 400px; } .guide .opt { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface); cursor: pointer; text-align: left; width: 100%; } .guide .opt:hover { border-color: var(--accent); background: var(--accent-wash); }
+.guide .opt .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-wash); color: var(--accent-ink); display: grid; place-items: center; font-size: 16px; flex: none; } .guide .opt b { display: block; font-size: 13.5px; } .guide .opt span { font-size: 12px; color: var(--ink-2); } .guide .opt .done { margin-left: auto; color: var(--good-ink); font-size: 12px; font-weight: 600; white-space: nowrap; align-self: center; }
+.guide h5 { margin: 12px 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 600; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 150; display: grid; place-items: center; } .modal { background: var(--surface); border-radius: 14px; padding: 24px 26px; width: min(520px, 94vw); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); } .modal h2 { font-size: 20px; margin-bottom: 4px; }
+.vis .vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 8px; } .vis .vgrid b { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; } .vis .vgrid p { margin: 4px 0 0; color: var(--ink); font-size: 13px; line-height: 1.5; }
+@media (max-width: 1100px) { .vis .vgrid { grid-template-columns: 1fr 1fr; } }
+/* ---- additions for the kit preview engine ---- */
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.fl { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--ink-3); }
+.fl select { min-width: 150px; }
+.prose { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.prose p { margin: 6px 0 10px; } .prose ul, .prose ol { margin: 6px 0 10px; padding-left: 22px; } .prose li { margin: 3px 0; }
+.prose h4 { margin: 14px 0 4px; font-size: 13.5px; } .prose table { margin: 8px 0 12px; }
+.livev { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+button.alert { font: inherit; color: inherit; cursor: pointer; } button.alert:hover:not([disabled]) { border-color: var(--accent); } button.alert[disabled] { cursor: default; }
+button.alert.ok { border-color: var(--good); background: var(--good-wash); } button.alert.crit { border-color: var(--crit); background: var(--crit-wash); }
+.alert.ok .ic, button.alert .ic { background: var(--surface-2); color: var(--ink-2); }
+button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } button.alert.crit .ic { background: var(--crit-wash); color: var(--crit-ink); }
+.badge.info { background: var(--info-wash); color: var(--accent-ink); } .badge.running { background: var(--info-wash); color: var(--accent-ink); }
+.stg.running { border-left: 3px solid var(--accent); background: var(--info-wash); }
+
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px">Loading the preview…</p></div>
+<!-- Engine core first, then the kit (config, learning content, generator), then the engine UI. Order matters. -->
+<script>
+/* js/engine/core.js */
+/* Preview engine core: seeded random numbers, months, formatting, filtering and metric evaluation.
+ * Runs in the browser and in Node (the export script loads it), so it must not touch the DOM.
+ * Do not edit per kit. Kit-specific content lives in js/kit/. */
+(function () {
+  const E = (globalThis.ENGINE = globalThis.ENGINE || {});
+
+  // ---------- seeded random numbers (mulberry32): same seed, same data, every time ----------
+  E.rng = function (seed) {
+    let a = seed >>> 0;
+    const r = function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    r.int = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    r.pick = (arr) => arr[Math.floor(r() * arr.length)];
+    r.chance = (p) => r() < p;
+    r.normal = () => { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    /** pairs: [[value, weight], ...] */
+    r.weighted = (pairs) => { const tot = pairs.reduce((s, p) => s + p[1], 0); let x = r() * tot; for (const [v, w] of pairs) { if ((x -= w) <= 0) return v; } return pairs[pairs.length - 1][0]; };
+    return r;
+  };
+
+  // ---------- months and days (strings, no time zones) ----------
+  E.addMonths = (ym, k) => { const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) + k; return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`; };
+  E.months = (start, n) => Array.from({ length: n }, (_, i) => E.addMonths(start, i));
+  E.monthsBetween = (a, b) => { const [y1, m1] = a.split('-').map(Number), [y2, m2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+  E.daysIn = (ym) => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+  E.day = (ym, d) => `${ym}-${String(d).padStart(2, '0')}`;
+  E.addDays = (iso, k) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  E.monthLabel = (ym) => { const [y, m] = ym.split('-'); return `${MN[Number(m) - 1]} ${y.slice(2)}`; };
+  E.monthLong = (ym) => { const [y, m] = ym.split('-'); return `${MN[Number(m) - 1]} ${y}`; };
+  E.dayLabel = (iso) => { const [y, m, d] = iso.split('-'); return `${Number(d)} ${MN[Number(m) - 1]} ${y}`; };
+
+  // ---------- formatting ----------
+  const F = (E.fmt = {});
+  F.money = (n, d) => { if (n == null || isNaN(n)) return '–'; const a = Math.abs(n), s = n < 0 ? '-' : ''; if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`; if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(d ?? 2)}M`; if (a >= 1e4) return `${s}$${(a / 1e3).toFixed(0)}K`; if (a >= 1e3) return `${s}$${(a / 1e3).toFixed(1)}K`; return `${s}$${Math.round(a)}`; };
+  F.usd = (n) => (n == null || isNaN(n) ? '–' : (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'));
+  F.usd2 = (n) => (n == null || isNaN(n) ? '–' : (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  F.pct = (x, d = 1) => (x == null || isNaN(x) ? '–' : (x * 100).toFixed(d) + '%');
+  F.num = (n) => (n == null || isNaN(n) ? '–' : Math.round(n).toLocaleString('en-US'));
+  F.dec = (n, d = 2) => (n == null || isNaN(n) ? '–' : Number(n).toFixed(d));
+  F.dur = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m` : s >= 60 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s` : `${Math.round(s)}s`);
+  E.format = (fmt, v) => (F[fmt] || F.num)(v);
+
+  // ---------- data loading ----------
+  /** Builds the kit's data once. KIT.build() is defined in js/kit/generator.js. */
+  E.load = function () {
+    const K = globalThis.KIT;
+    if (!K || typeof K.build !== 'function') throw new Error('KIT.build() is missing: check js/kit/generator.js');
+    if (!E.D) {
+      E.D = K.build();
+      E.D.tables = E.D.tables || {};
+      E.D.ops = E.D.ops || {};
+      const all = new Set();
+      for (const rows of Object.values(E.D.tables)) for (const r of rows) if (r.month) all.add(r.month);
+      E.allMonths = [...all].sort();
+      E.lastMonth = K.meta.asOfMonth || E.allMonths[E.allMonths.length - 1];
+    }
+    return E.D;
+  };
+
+  // ---------- periods ----------
+  /** period: 'L12' (last 12 months), 'P12' (the 12 before that), 'M' (latest month), 'MLY' (same month last year), 'ALL', or 'YYYY-MM' */
+  E.periodMonths = function (period) {
+    const last = E.lastMonth;
+    if (period === 'M') return [last];
+    if (period === 'MLY') return [E.addMonths(last, -12)];
+    if (period === 'L12') return E.months(E.addMonths(last, -11), 12);
+    if (period === 'P12') return E.months(E.addMonths(last, -23), 12);
+    if (period === 'ALL') return E.allMonths.slice();
+    if (/^\d{4}-\d{2}$/.test(period)) return [period];
+    return E.months(E.addMonths(last, -11), 12);
+  };
+  E.periodLabel = function (period) {
+    const ms = E.periodMonths(period);
+    return ms.length === 1 ? E.monthLong(ms[0]) : `${E.monthLabel(ms[0])} to ${E.monthLabel(ms[ms.length - 1])}`;
+  };
+
+  // ---------- filtering ----------
+  /** A filter is { months: [...], <column>: value, ... }. It applies to a table only if the table has that column.
+   *  Metric functions receive V: { <table>: filteredRows, __all: unfiltered tables, __f: the filter }. */
+  const memo = new Map();
+  E.view = function (f) {
+    const D = E.load();
+    const key = JSON.stringify(f, Object.keys(f).sort());
+    if (memo.has(key)) return memo.get(key);
+    const V = { __all: D.tables, __f: f };
+    const mset = f.months ? new Set(f.months) : null;
+    const dimKeys = Object.keys(f).filter((k) => k !== 'months' && f[k] != null && f[k] !== '');
+    for (const [name, rows] of Object.entries(D.tables)) {
+      if (!rows.length) { V[name] = rows; continue; }
+      const sample = rows[0];
+      const useM = mset && 'month' in sample;
+      const keys = dimKeys.filter((k) => k in sample);
+      if (!useM && !keys.length) { V[name] = rows; continue; }
+      V[name] = rows.filter((r) => (!useM || mset.has(r.month)) && keys.every((k) => String(r[k]) === String(f[k])));
+    }
+    if (memo.size > 400) memo.clear();
+    memo.set(key, V);
+    return V;
+  };
+  /** Does a row match the filter's dimension columns (ignoring months)? For metrics that need their own date basis. */
+  E.matchDims = (r, f) => Object.keys(f).every((k) => k === 'months' || f[k] == null || f[k] === '' || !(k in r) || String(r[k]) === String(f[k]));
+  E.clearCache = () => memo.clear();
+
+  // ---------- metrics ----------
+  E.metric = function (id, f) {
+    const m = globalThis.KIT.metrics[id];
+    if (!m) throw new Error('Unknown metric: ' + id);
+    const v = m.calc(E.view(f), f);
+    return v;
+  };
+  E.metricFmt = (id, v) => E.format(globalThis.KIT.metrics[id].fmt, v);
+  E.sum = (rows, f) => { let s = 0; for (const r of rows) s += typeof f === 'string' ? Number(r[f]) || 0 : f(r); return s; };
+  E.count = (rows, pred) => { if (!pred) return rows.length; let n = 0; for (const r of rows) if (pred(r)) n++; return n; };
+  E.distinct = (rows, k) => { const s = new Set(); for (const r of rows) if (r[k] != null && r[k] !== '') s.add(r[k]); return s.size; };
+  E.div = (a, b) => (b ? a / b : null);
+
+  /** Distinct values of a dimension column across all tables (for filter lists). */
+  E.dimValues = function (col) {
+    const KD = globalThis.KIT.dims[col];
+    if (KD && KD.values) return KD.values;
+    const s = new Set();
+    for (const rows of Object.values(E.load().tables)) { if (rows.length && col in rows[0]) for (const r of rows) if (r[col] != null && r[col] !== '') s.add(r[col]); }
+    return [...s].sort();
+  };
+
+  // ---------- answer key and checks (shared by the Verification page and tools/export-kit.js) ----------
+  E.answerKey = function () {
+    const K = globalThis.KIT;
+    return (K.answerKey || []).map((a) => {
+      const f = Object.assign({ months: E.periodMonths(a.period || 'L12') }, a.filter || {});
+      const v = E.metric(a.metric, f);
+      return { label: a.label || K.metrics[a.metric].label, metric: a.metric, period: E.periodLabel(a.period || 'L12'), filter: a.filter || null, value: v, shown: E.metricFmt(a.metric, v) };
+    });
+  };
+  E.runChecks = function () {
+    const K = globalThis.KIT, D = E.load();
+    return (K.checks || []).map((c) => {
+      let res;
+      try { res = c.run(D, E); } catch (err) { res = { pass: false, detail: 'Check crashed: ' + err.message }; }
+      return { id: c.id, name: c.name, why: c.why || '', pass: !!res.pass, detail: res.detail || '' };
+    });
+  };
+  E.runRules = function () {
+    const K = globalThis.KIT, D = E.load();
+    if (E._rules) return E._rules;
+    E._rules = (K.rules || []).map((rule) => {
+      const rows = D.tables[rule.table] || [];
+      const ctx = rule.setup ? rule.setup(D, E) : null;
+      const bad = [];
+      for (const r of rows) if (!rule.test(r, ctx)) bad.push(r);
+      const status = bad.length === 0 ? 'pass' : rule.severity === 'error' ? 'fail' : rule.severity === 'info' ? 'info' : 'warn';
+      return Object.assign({}, rule, { checked: rows.length, failed: bad.length, sample: bad.slice(0, 25), status });
+    });
+    return E._rules;
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = E;
+})();
+
+</script>
+<script>
+/* js/kit/kit.js */
+/* Larkfield Communications Group (invented): Data Analyst - Marketing and Communications kit.
+ * Metric definitions follow my-kit/03-metric-dictionary.md; data follows my-kit/04-practice-data.md. */
+(function () {
+  const E = globalThis.ENGINE;
+  const PAID = ['Paid search', 'Paid social', 'Display', 'Online video'];
+  const TYPES = ['Government', 'Non-profit', 'Commercial'];
+  const ASOF = '2026-09-30';
+
+  // Row filters used by the metrics
+  const ad = (V) => V.fact_ad_daily.filter((r) => r.load_no === 1);            // leaves out the file loaded twice
+  const paidWeb = (V) => V.fact_web_daily.filter((r) => r.campaign_id !== '');  // visits credited to a paid campaign
+  const goal = (r) => r.objective === 'Conversion';
+  const commercial = (r) => r.client_type === 'Commercial';
+  // Website and plan data have no age band, so these metrics cannot be split by age: return blank, not a wrong number
+  const noAge = (fn) => (V, f) => (f && f.age_band ? null : fn(V, f));
+  const L12 = () => ({ months: E.periodMonths('L12') });
+  const range = (id, name, metric, lo, hi, filter) => ({ id, name, run: () => { const v = E.metric(metric, Object.assign(L12(), filter || {})); return { pass: v >= lo && v <= hi, detail: E.metricFmt(metric, v) }; } });
+  const countBad = (rows, bad) => { const n = E.count(rows, bad); return { pass: n === 0, detail: `${n} rows` }; };
+  const planted = (id, name, rule, n) => ({ id, name, run: () => { const x = E.runRules().find((r) => r.id === rule).failed; return { pass: x === n, detail: `${x} rows, expected ${n}` }; } });
+  const spendByInvoiceKey = (D) => { const m = new Map(); for (const a of D.tables.fact_ad_daily) if (a.load_no === 1) { const k = `${a.month}|${a.client_id}|${a.channel}`; m.set(k, (m.get(k) || 0) + a.spend); } return m; };
+
+  globalThis.KIT = {
+    meta: {
+      product: 'Larkfield Campaign Analytics', company: 'Larkfield Communications Group', brandLetter: 'L',
+      industry: 'marketing and communications agency (government, non-profit and commercial clients)',
+      role: 'Data Analyst - Marketing and Communications', roleFamily: 'data-analyst',
+      stack: { Ingestion: 'CSV exports (GA4, ad platforms)', Warehouse: 'DuckDB', Transformation: 'SQL', Orchestration: 'Python', Dashboards: 'Power BI', 'Data science': 'Python notebook', 'Version control': 'GitHub' },
+      asOf: ASOF, asOfMonth: '2026-09', seed: 20260930, version: '1.0',
+      jobDescription: 'job-description/JOB_DESCRIPTION.md',
+    },
+
+    dims: {
+      client_type: { label: 'Client type', values: TYPES },
+      channel: { label: 'Channel', values: [...PAID, 'Organic search', 'Organic social', 'Email', 'Direct', 'Unassigned'] },
+      objective: { label: 'Campaign goal', values: ['Conversion', 'Awareness'] },
+      region: { label: 'Region', values: ['Mid-Atlantic', 'Northeast', 'South', 'Midwest', 'West'] },
+      age_band: { label: 'Age band', values: ['18-34', '35-54', '55+'] },
+      platform: { label: 'Social platform', values: ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'] },
+      format: { label: 'Post format', values: ['Image', 'Video', 'Link', 'Text'] },
+      topic: { label: 'Post topic', values: ['Education', 'Event', 'Story', 'Promotion'] },
+      client_id: { label: 'Client' },
+    },
+
+    metrics: {
+      media_spend: { label: 'Media spend', fmt: 'money', good: 'up', owner: 'Media director, with finance', definition: 'Money spent on ad space for clients, without agency fees or the cost of making ads.', formula: 'SUM(spend), repeated rows removed', basis: 'Date the ad ran. All paid campaigns.', trap: 'Finance may report by invoice date, and fees mixed into spend raise the total.', calc: (V) => E.sum(ad(V), 'spend') },
+      budget_pacing: { label: 'Budget pacing', fmt: 'pct', good: 'up', owner: 'Media director', definition: 'Spend compared with what the plan says should be spent by now. 100% means on plan.', formula: 'SUM(spend to date) ÷ SUM(planned spend to date)', basis: 'Both sides stop at the same date.', trap: 'Comparing with the full budget makes active campaigns look underspent. A good total can hide campaigns far over and far under.', calc: noAge((V) => E.div(E.sum(ad(V), 'spend'), E.sum(V.fact_media_plan, 'planned_spend'))) },
+      impressions: { label: 'Impressions', fmt: 'num', good: 'up', owner: 'Media director', definition: 'The number of times ads were shown.', formula: 'SUM(impressions)', basis: 'Date the ad was shown. Paid only.', trap: 'Impressions are not people: one person can see an ad many times.', calc: (V) => E.sum(ad(V), 'impressions') },
+      cpm: { label: 'Cost per 1,000 impressions', fmt: 'usd2', good: 'down', owner: 'Media director', definition: 'What it costs to show ads 1,000 times.', formula: 'SUM(spend) ÷ SUM(impressions) × 1000', basis: 'Date the ad ran. Paid only.', trap: 'A change in channel mix moves the total even when no price has changed.', calc: (V) => { const a = ad(V), x = E.div(E.sum(a, 'spend'), E.sum(a, 'impressions')); return x == null ? null : x * 1000; } },
+      clicks: { label: 'Clicks', fmt: 'num', good: 'up', owner: 'Media director', definition: "Times people clicked an ad's link to the client's website.", formula: 'SUM(clicks)', basis: 'Date of the click. Paid link clicks only.', trap: '"All clicks" on some platforms also counts likes and profile clicks.', calc: (V) => E.sum(ad(V), 'clicks') },
+      ctr: { label: 'Click-through rate', fmt: 'pct', good: 'up', owner: 'Media director', definition: 'The share of ad showings that led to a click.', formula: 'SUM(clicks) ÷ SUM(impressions)', basis: 'Ad activity date. Paid only.', trap: 'Search is far higher than display. The total falls when money moves to display or video.', calc: (V) => { const a = ad(V); return E.div(E.sum(a, 'clicks'), E.sum(a, 'impressions')); } },
+      cpc: { label: 'Cost per click', fmt: 'usd2', good: 'down', owner: 'Media director', definition: 'The average price paid for one click.', formula: 'SUM(spend) ÷ SUM(clicks)', basis: 'Ad activity date. Paid only.', trap: 'Awareness and video campaigns are not bought for clicks.', calc: (V) => { const a = ad(V); return E.div(E.sum(a, 'spend'), E.sum(a, 'clicks')); } },
+      conversions: { label: 'Conversions', fmt: 'num', good: 'up', owner: 'Director of analytics', definition: 'Actions the client asked for, completed on its website after a visit from a paid campaign.', formula: "SUM(GA4 conversions) where campaign_id <> ''", basis: 'Date of the action. GA4 (Google Analytics 4) is the official source.', trap: 'Each ad platform counts by its own rules, so adding platform numbers together double counts. Missing link tags cause the opposite problem.', calc: noAge((V) => E.sum(paidWeb(V), 'conversions')) },
+      conversion_rate: { label: 'Conversion rate', fmt: 'pct', good: 'up', owner: 'Director of analytics', definition: 'Conversions for every 100 website visits from paid campaigns.', formula: 'SUM(paid conversions) ÷ SUM(paid sessions)', basis: 'GA4 on both sides. Paid traffic only.', trap: 'Ad platforms divide by clicks. Dividing by all website visits is an error.', calc: noAge((V) => { const w = paidWeb(V); return E.div(E.sum(w, 'conversions'), E.sum(w, 'sessions')); }) },
+      cost_per_conversion: { label: 'Cost per conversion', fmt: 'usd2', good: 'down', owner: 'Director of analytics', definition: 'What the client paid in media for each wanted action.', formula: "SUM(spend) ÷ SUM(GA4 conversions), where objective = 'Conversion'", basis: 'Campaigns with a conversion goal, on both sides.', trap: 'Dividing all spend by all conversions gives a higher number, because it includes awareness campaigns.', calc: noAge((V) => E.div(E.sum(ad(V).filter(goal), 'spend'), E.sum(paidWeb(V).filter(goal), 'conversions'))) },
+      roas: { label: 'Return on ad spend', fmt: 'dec', good: 'up', owner: 'Director of analytics', definition: 'Dollars of conversion value for each dollar of media. Commercial clients only.', formula: 'SUM(conversion value) ÷ SUM(spend), commercial conversion campaigns', basis: 'GA4 value by date of the action.', trap: 'Including government or non-profit spend adds cost with no value. This is also not profit.', calc: noAge((V) => E.div(E.sum(paidWeb(V).filter((r) => goal(r) && commercial(r)), 'conversion_value'), E.sum(ad(V).filter((r) => goal(r) && commercial(r)), 'spend'))) },
+      web_sessions: { label: 'Website sessions', fmt: 'num', good: 'up', owner: 'Web lead', definition: 'Visits to client websites. One person can make several visits.', formula: 'SUM(sessions)', basis: 'Date of the visit. GA4, all traffic.', trap: 'Sessions are not people. Never add up daily users to get monthly users.', calc: noAge((V) => E.sum(V.fact_web_daily, 'sessions')) },
+      web_engagement_rate: { label: 'Website engagement rate', fmt: 'pct', good: 'up', owner: 'Web lead', definition: 'The share of visits where the person did something meaningful.', formula: 'SUM(engaged sessions) ÷ SUM(sessions)', basis: 'Date of the visit. GA4, all traffic.', trap: 'The time limit for an engaged visit can be changed in the settings, so sites may not be comparable.', calc: noAge((V) => E.div(E.sum(V.fact_web_daily, 'engaged_sessions'), E.sum(V.fact_web_daily, 'sessions'))) },
+      social_engagement_rate: { label: 'Social engagement rate', fmt: 'pct', good: 'up', owner: 'Social media manager', definition: 'How often people reacted to unpaid posts and videos, compared with how often these were shown.', formula: 'SUM(reactions + comments + shares + saves) ÷ SUM(impressions)', basis: 'Date the post was published. Organic only.', trap: 'Many tools divide by followers or reach. Posts from the last few days are still collecting activity.', calc: (V) => E.div(E.sum(V.fact_social_post, (r) => r.reactions + r.comments + r.shares + r.saves), E.sum(V.fact_social_post, 'impressions')) },
+      video_completion_rate: { label: 'Video completion rate', fmt: 'pct', good: 'up', owner: 'Media director', definition: 'The share of paid video ads that played to the end after they started.', formula: 'SUM(video completions) ÷ SUM(video starts)', basis: 'Date the ad ran. Paid video only.', trap: 'Shorter videos almost always score higher. A view is not a completion.', calc: (V) => { const a = ad(V); return E.div(E.sum(a, 'video_completions'), E.sum(a, 'video_starts')); } },
+    },
+
+    rules: [
+      { id: 'DQ-01', name: 'each ad row is loaded once', table: 'fact_ad_daily', kind: 'unique', severity: 'warn', owner: 'Marketing data specialist', why: 'Part of the August 2026 paid social file was loaded twice. Adding up every row overstates spend. Keep one row per ad_row_id.', test: (r) => r.load_no === 1, sql: 'select ad_row_id, count(*) from raw.fact_ad_daily group by 1 having count(*) > 1' },
+      { id: 'DQ-02', name: 'unassigned visits stay under 500 a day', table: 'fact_web_daily', kind: 'expression', severity: 'warn', owner: 'Media team', why: 'A jump in visits with no known source usually means link tags are missing. The campaign loses credit for its conversions.', test: (r) => r.channel !== 'Unassigned' || r.sessions <= 500, sql: "select * from fact_web_daily where channel = 'Unassigned' and sessions > 500" },
+      { id: 'DQ-03', name: 'ads stop on the campaign end date', table: 'fact_ad_daily', kind: 'expression', severity: 'warn', owner: 'Media director', why: 'The money was really spent, but the client did not approve it for those days. Tell the media director.', setup: (D) => new Map(D.tables.dim_campaign.map((c) => [c.campaign_id, c.end_date])), test: (r, m) => r.date <= m.get(r.campaign_id), sql: 'select a.* from fact_ad_daily a join dim_campaign c using (campaign_id) where a.date > c.end_date' },
+      { id: 'DQ-04', name: 'invoice is within 1% of ad spend', table: 'fact_media_invoice', kind: 'reconciliation', severity: 'warn', owner: 'Finance', why: 'An invoice well above ad spend often has an agency fee mixed in. Ask finance to split it.', setup: spendByInvoiceKey, test: (r, m) => r.invoiced_amount <= m.get(`${r.month}|${r.client_id}|${r.channel}`) * 1.01 },
+      { id: 'DQ-05', name: 'every ad row has a known campaign', table: 'fact_ad_daily', kind: 'relationships', severity: 'error', owner: 'Media team', why: 'Spend without a campaign falls out of client reports.', setup: (D) => new Set(D.tables.dim_campaign.map((c) => c.campaign_id)), test: (r, s) => s.has(r.campaign_id) },
+      { id: 'DQ-06', name: 'paid visits have a known campaign', table: 'fact_web_daily', kind: 'relationships', severity: 'error', owner: 'Web lead', why: 'A paid visit without a campaign cannot be credited.', setup: (D) => new Set(D.tables.dim_campaign.map((c) => c.campaign_id)), test: (r, s) => (PAID.includes(r.channel) ? s.has(r.campaign_id) : r.campaign_id === '') },
+      { id: 'DQ-07', name: 'clicks are not more than impressions', table: 'fact_ad_daily', kind: 'expression', severity: 'error', owner: 'Marketing data specialist', why: 'An ad cannot be clicked more often than it is shown.', test: (r) => r.clicks <= r.impressions },
+      { id: 'DQ-08', name: 'no dates after the as-of date', table: 'fact_web_daily', kind: 'expression', severity: 'error', owner: 'Marketing data specialist', why: 'Future dates mean a time zone or date format problem.', test: (r) => r.date <= ASOF },
+    ],
+
+    checks: [
+      planted('C01', 'Planted: ad file loaded twice', 'DQ-01', 240),
+      planted('C02', 'Planted: missing link tags', 'DQ-02', 21),
+      planted('C03', 'Planted: ads after the end date', 'DQ-03', 12),
+      planted('C04', 'Planted: agency fee in the invoice', 'DQ-04', 3),
+      { id: 'C05', name: 'Repeated ad rows are exact copies, and ids are unique otherwise', run: (D) => { const first = new Map(); let bad = 0; for (const r of D.tables.fact_ad_daily) { if (r.load_no === 1) { if (first.has(r.ad_row_id)) bad++; first.set(r.ad_row_id, r); } else { const o = first.get(r.ad_row_id); if (!o || o.spend !== r.spend || o.date !== r.date) bad++; } } return { pass: bad === 0, detail: `${bad} rows` }; } },
+      { id: 'C06', name: 'Ids are unique in every other table', run: (D) => { const keys = { dim_client: 'client_id', dim_campaign: 'campaign_id', dim_date: 'date', fact_media_plan: 'plan_id', fact_media_invoice: 'invoice_id', fact_web_daily: 'web_row_id', fact_social_post: 'post_id', fact_lead: 'lead_id' }; const bad = Object.entries(keys).filter(([t, k]) => new Set(D.tables[t].map((r) => r[k])).size !== D.tables[t].length).map(([t]) => t); return { pass: !bad.length, detail: bad.join(', ') || '8 tables' }; } },
+      { id: 'C07', name: 'One row per day, website, channel and campaign in web data', run: (D) => { const s = new Set(); let n = 0; for (const r of D.tables.fact_web_daily) { const k = `${r.date}|${r.client_id}|${r.channel}|${r.campaign_id}`; if (s.has(k)) n++; s.add(k); } return { pass: n === 0, detail: `${n} repeats` }; } },
+      { id: 'C08', name: 'Every client and campaign id exists, and they belong together', run: (D) => { const c = new Map(D.tables.dim_client.map((x) => [x.client_id, x.client_type])), p = new Map(D.tables.dim_campaign.map((x) => [x.campaign_id, x.client_id])); let n = 0; for (const t of Object.keys(D.tables)) for (const r of D.tables[t]) { if ('client_id' in r && c.get(r.client_id) !== r.client_type) n++; if (r.campaign_id && p.get(r.campaign_id) !== r.client_id) n++; } return { pass: n === 0, detail: `${n} rows` }; } },
+      { id: 'C09', name: 'Spend by paid channel adds up to the total', run: () => { const t = E.metric('media_spend', L12()); const s = PAID.reduce((a, c) => a + E.metric('media_spend', Object.assign(L12(), { channel: c })), 0); return { pass: Math.abs(t - s) < 1, detail: `difference $${Math.abs(t - s).toFixed(2)}` }; } },
+      { id: 'C10', name: 'Monthly conversions add up to the 12-month total', run: () => { const t = E.metric('conversions', L12()); const s = E.periodMonths('L12').reduce((a, m) => a + E.metric('conversions', { months: [m] }), 0); return { pass: t === s, detail: `difference ${t - s}` }; } },
+      { id: 'C11', name: 'Campaign budget equals its plan rows', run: (D) => { const m = {}; for (const p of D.tables.fact_media_plan) m[p.campaign_id] = (m[p.campaign_id] || 0) + p.planned_spend; return countBad(D.tables.dim_campaign, (c) => Math.abs(c.budget - m[c.campaign_id]) > 0.01); } },
+      { id: 'C12', name: 'Engaged sessions and conversions never exceed sessions', run: (D) => countBad(D.tables.fact_web_daily, (r) => r.engaged_sessions > r.sessions || r.conversions > r.sessions) },
+      { id: 'C13', name: 'Video: completions ≤ starts ≤ impressions', run: (D) => countBad(D.tables.fact_ad_daily, (r) => r.video_completions > r.video_starts || r.video_starts > r.impressions) },
+      { id: 'C14', name: 'Dates match their month, and none is after the as-of date', run: (D) => { let n = 0; for (const t of Object.keys(D.tables)) for (const r of D.tables[t]) { const d = r.date || r.publish_date || r.created_date; if (d && (d > ASOF || d.slice(0, 7) !== r.month)) n++; } return { pass: n === 0, detail: `${n} rows` }; } },
+      { id: 'C15', name: 'Only commercial clients have conversion value and leads', run: (D) => { const n = E.count(D.tables.fact_web_daily, (r) => !commercial(r) && r.conversion_value !== 0) + E.count(D.tables.fact_lead, (r) => !commercial(r)); return { pass: n === 0, detail: `${n} rows` }; } },
+      { id: 'C16', name: 'Leads from the last 60 days, and only those, are Pending', run: (D) => { const cut = E.addDays(ASOF, -60); return countBad(D.tables.fact_lead, (r) => (r.created_date > cut) !== (r.qualified === 'Pending')); } },
+      { id: 'C17', name: '6 to 10 campaigns finish below 90% or above 110% of budget', run: (D) => { const s = {}; for (const a of D.tables.fact_ad_daily) if (a.load_no === 1) s[a.campaign_id] = (s[a.campaign_id] || 0) + a.spend; const n = D.tables.dim_campaign.filter((c) => { const p = s[c.campaign_id] / c.budget; return p < 0.9 || p > 1.1; }).length; return { pass: n >= 6 && n <= 10, detail: `${n} campaigns` }; } },
+      { id: 'C18', name: 'Story: paid social cost per conversion rises every month, April to September 2026', run: () => { const v = E.months('2026-03', 7).map((m) => E.metric('cost_per_conversion', { months: [m], channel: 'Paid social' })); return { pass: v.every((x, i) => i === 0 || x > v[i - 1]), detail: v.map((x) => '$' + Math.round(x)).join(', ') }; } },
+      { id: 'C19', name: 'Story: paid search stays within 15% of its March 2026 cost', run: () => { const v = E.months('2026-03', 7).map((m) => E.metric('cost_per_conversion', { months: [m], channel: 'Paid search' })); return { pass: v.every((x) => Math.abs(x / v[0] - 1) <= 0.15), detail: v.map((x) => '$' + Math.round(x)).join(', ') }; } },
+      { id: 'C20', name: 'Platforms claim 25% to 45% more conversions than GA4', run: (D) => { const ms = new Set(E.periodMonths('L12')); const p = E.sum(D.tables.fact_ad_daily.filter((r) => r.load_no === 1 && ms.has(r.month)), 'platform_conversions'); const x = p / E.metric('conversions', L12()) - 1; return { pass: x >= 0.25 && x <= 0.45, detail: E.fmt.pct(x) }; } },
+      { id: 'C21', name: 'Qualified share of finished leads is 15% to 35%', run: (D) => { const d = D.tables.fact_lead.filter((r) => r.qualified !== 'Pending'); const x = E.count(d, (r) => r.qualified === 'Yes') / d.length; return { pass: x >= 0.15 && x <= 0.35, detail: E.fmt.pct(x) }; } },
+      { id: 'C22', name: 'Return on ad spend is blank, not zero, for government clients', run: () => { const v = E.metric('roas', Object.assign(L12(), { client_type: 'Government' })); return { pass: v === null, detail: String(v) }; } },
+      { id: 'C23', name: 'Campaign names are unique', run: (D) => { const n = new Set(D.tables.dim_campaign.map((c) => c.campaign_name)).size; return { pass: n === D.tables.dim_campaign.length, detail: `${n} names for ${D.tables.dim_campaign.length} campaigns` }; } },
+      { id: 'C24', name: 'Government spend in August and September is at least 5% above its monthly average, both years', run: () => { const x = ['P12', 'L12'].map((p) => { const ms = E.periodMonths(p), g = (months) => E.metric('media_spend', { months, client_type: 'Government' }); return g(ms.slice(10)) / 2 / (g(ms) / 12); }); return { pass: x.every((v) => v >= 1.05), detail: x.map((v) => E.fmt.pct(v, 0)).join(' and ') + ' of average' }; } },
+      { id: 'C25', name: 'Spend shares by channel and client type are within 4 points of the plan', run: () => { const t = E.metric('media_spend', L12()); const want = [['channel', 'Paid search', 0.28], ['channel', 'Paid social', 0.32], ['channel', 'Display', 0.15], ['channel', 'Online video', 0.25], ['client_type', 'Government', 0.5], ['client_type', 'Commercial', 0.3], ['client_type', 'Non-profit', 0.2], ['objective', 'Conversion', 0.6]]; const got = want.map(([d, v, w]) => [v, E.metric('media_spend', Object.assign(L12(), { [d]: v })) / t, w]); return { pass: got.every(([, a, w]) => Math.abs(a - w) <= 0.04), detail: got.map(([v, a]) => `${v} ${E.fmt.pct(a, 0)}`).join(', ') }; } },
+      range('R01', 'Media spend $11M to $13M', 'media_spend', 11e6, 13e6),
+      range('R02', 'Budget pacing 95% to 103%', 'budget_pacing', 0.95, 1.03),
+      range('R03', 'Cost per 1,000 impressions $9 to $17', 'cpm', 9, 17),
+      range('R04', 'Click-through rate 0.5% to 1.1%', 'ctr', 0.005, 0.011),
+      range('R05', 'Cost per click $1.20 to $2.40', 'cpc', 1.2, 2.4),
+      range('R06', 'Conversion rate 1.0% to 2.5%', 'conversion_rate', 0.01, 0.025),
+      range('R07', 'Cost per conversion $70 to $160', 'cost_per_conversion', 70, 160),
+      range('R08', 'Return on ad spend 2.0 to 5.0', 'roas', 2, 5),
+      range('R09', 'Website engagement rate 50% to 70%', 'web_engagement_rate', 0.5, 0.7),
+      range('R10', 'Social engagement rate 1.5% to 5%', 'social_engagement_rate', 0.015, 0.05),
+      range('R11', 'Video completion rate 35% to 65%', 'video_completion_rate', 0.35, 0.65),
+    ],
+
+    answerKey: [
+      { metric: 'media_spend', period: 'L12' },
+      { metric: 'media_spend', period: '2026-08', filter: { channel: 'Paid social' }, label: 'Media spend, repeated rows removed' },
+      { metric: 'budget_pacing', period: 'L12' }, { metric: 'impressions', period: 'L12' },
+      { metric: 'cpm', period: 'L12', filter: { channel: 'Online video' } },
+      { metric: 'clicks', period: 'L12' }, { metric: 'ctr', period: 'L12' }, { metric: 'conversions', period: 'L12' },
+      { metric: 'conversion_rate', period: 'L12', filter: { channel: 'Paid search' } },
+      { metric: 'cost_per_conversion', period: 'L12' },
+      { metric: 'roas', period: 'L12', filter: { client_type: 'Commercial' } },
+      { metric: 'web_sessions', period: 'L12' }, { metric: 'web_engagement_rate', period: 'L12' },
+      { metric: 'social_engagement_rate', period: 'L12' }, { metric: 'video_completion_rate', period: 'L12' },
+    ],
+
+    tables: {
+      dim_client: { desc: 'The 14 clients. All names are invented.', grain: 'client', columns: { client_id: 'Client number', client_name: 'Invented name', client_type: 'Government, Non-profit or Commercial', service_area: 'Subject area', fiscal_year_end: "Last month of the client's fiscal year" } },
+      dim_campaign: { desc: 'The 72 campaigns.', grain: 'campaign', columns: { campaign_id: 'Campaign number', campaign_name: 'Name used in link tags', client_id: 'Client', client_type: 'Client type', objective: 'Awareness or Conversion', region: 'Main target region', start_date: 'First day ads should run', end_date: 'Last day ads should run', budget: 'Approved media budget', video_length_sec: 'Length of the video ad in seconds; blank if none' } },
+      dim_date: { desc: 'One row per day.', grain: 'day', columns: { date: 'Day', month: 'Month (YYYY-MM)', quarter: 'Calendar quarter', federal_fiscal_year: 'Runs from 1 October to 30 September' } },
+      fact_ad_daily: { desc: 'Ad platform exports. Contains some rows loaded twice.', grain: 'day, campaign, paid channel and age band', columns: { ad_row_id: 'Row number from the platform', date: 'Day the ad ran', month: 'Month', campaign_id: 'Campaign', client_id: 'Client', client_type: 'Client type', objective: 'Campaign goal', region: 'Target region', channel: 'Paid channel', age_band: 'Age group', spend: 'Media cost without agency fees', impressions: 'Times shown', clicks: 'Link clicks', video_starts: 'Video ads started', video_completions: 'Video ads played to the end', platform_conversions: 'Conversions the platform claims; not the official count', load_no: '1 for the first load, 2 for a repeat' } },
+      fact_media_plan: { desc: 'Agreed media budget.', grain: 'month, campaign and paid channel', columns: { plan_id: 'Plan row number', month: 'Month', campaign_id: 'Campaign', client_id: 'Client', client_type: 'Client type', objective: 'Campaign goal', region: 'Target region', channel: 'Paid channel', planned_spend: 'Agreed budget' } },
+      fact_media_invoice: { desc: 'What the ad platforms billed.', grain: 'month, client and paid channel', columns: { invoice_id: 'Invoice number', month: 'Month', client_id: 'Client', client_type: 'Client type', channel: 'Paid channel', invoiced_amount: 'Amount billed' } },
+      fact_web_daily: { desc: 'Website visits, like an export from GA4 (Google Analytics 4).', grain: 'day, client website, traffic channel and campaign', columns: { web_row_id: 'Row number', date: 'Day', month: 'Month', client_id: 'Client', client_type: 'Client type', channel: 'Where the visit came from', campaign_id: 'Campaign, for paid visits only', objective: 'Campaign goal, for paid visits only', region: 'Target region, for paid visits only', sessions: 'Visits', engaged_sessions: 'Visits with meaningful activity', conversions: 'GA4 conversions (the official count)', conversion_value: 'Dollar value; commercial clients only' } },
+      fact_social_post: { desc: 'Unpaid posts and YouTube videos.', grain: 'post', columns: { post_id: 'Post number', publish_date: 'Day published', month: 'Month published', client_id: 'Client', client_type: 'Client type', platform: 'Social platform', format: 'Image, Video, Link or Text', topic: 'What the post is about', impressions: 'Times shown', reactions: 'Likes and similar', comments: 'Comments', shares: 'Shares', saves: 'Saves' } },
+      fact_lead: { desc: 'Sales leads for commercial clients. No names or contact details.', grain: 'lead', columns: { lead_id: 'Lead number', created_date: 'Day the lead arrived', month: 'Month', client_id: 'Client', client_type: 'Client type', campaign_id: 'Campaign', channel: 'Paid channel', company_size: 'Small, Medium or Large', form_type: 'Form the person filled in', pages_viewed: 'Pages seen before the form', returning_visitor: 'Yes or No', sales_calls: 'Calls made after the lead arrived: do not use in a model', qualified: 'Yes, No or Pending (first 60 days)' } },
+    },
+
+    // Temporary pages so the data can be inspected. Stage 5 replaces this list.
+    pages: [
+      { id: 'metrics', group: 'Reference', icon: '▤', title: 'Metric dictionary', type: 'metrics', intro: 'What each number means.' },
+      { id: 'explorer', group: 'Reference', icon: '▦', title: 'Data explorer', type: 'explorer', intro: 'Look at the rows.' },
+      { id: 'checks', group: 'Reference', icon: '✓', title: 'Verification', type: 'checks', intro: 'Checks and answer key.' },
+    ],
+  };
+})();
+
+</script>
+<script>
+/* js/kit/learn.js */
+/* Reading pages, glossary and quiz: written in stage 5. */
+(function () { globalThis.KIT.learn = { sections: {}, glossary: [], quiz: [] }; })();
+
+</script>
+<script>
+/* js/kit/generator.js */
+/* Larkfield Communications Group (invented marketing agency): practice data generator.
+ * The single source of numbers for the preview, the CSV export and the reference build.
+ * Specification: my-kit/04-practice-data.md. Same seed, same output. Never use Math.random() or today's date. */
+(function () {
+  const E = globalThis.ENGINE, K = globalThis.KIT;
+
+  K.build = function () {
+    const r = E.rng(K.meta.seed);
+    const ASOF = K.meta.asOf;
+    const months = E.months('2024-10', 24);
+    const round2 = (x) => Math.round(x * 100) / 100;
+    const whole = (x) => Math.floor(x + r()); // keeps the average right for small expected counts
+    const noise = (sd) => Math.exp(r.normal() * sd - (sd * sd) / 2); // average 1
+    const pad = (n, w) => String(n).padStart(w, '0');
+    const cal = (ym) => Number(ym.slice(5));
+    const fy = (ym) => (cal(ym) >= 10 ? Number(ym.slice(0, 4)) + 1 : Number(ym.slice(0, 4)));
+
+    // ---------- assumptions from the specification ----------
+    const PAID = ['Paid search', 'Paid social', 'Display', 'Online video'];
+    const AGES = ['18-34', '35-54', '55+'];
+    const SPEND_TARGET = { 2025: 11.1e6, 2026: 12e6 };                       // planned media by federal fiscal year
+    const TYPE_SHARE = { Government: 0.5, Commercial: 0.3, 'Non-profit': 0.2 };
+    const MIX = {                                                            // channel shares by campaign goal
+      Conversion: { 'Paid search': 0.38, 'Paid social': 0.33, Display: 0.13, 'Online video': 0.18 },
+      Awareness: { 'Paid search': 0.12, 'Paid social': 0.23, Display: 0.25, 'Online video': 0.4 },
+    };
+    const CH = { // cpm, click-through rate, share of clicks that become sessions, conversion rate, engaged share, platform claim vs GA4
+      'Paid search': { cpm: 181, ctr: 0.06, land: 0.85, cr: 0.06, eng: 0.68, claim: 1.1, age: [0.95, 1.05, 1] },
+      'Paid social': { cpm: 10.5, ctr: 0.011, land: 0.72, cr: 0.0165, eng: 0.5, claim: 1.5, age: [1.12, 1, 0.86] },
+      Display: { cpm: 4.3, ctr: 0.0035, land: 0.6, cr: 0.005, eng: 0.38, claim: 2.2, age: [0.85, 1, 1.15] },
+      'Online video': { cpm: 15.3, ctr: 0.004, land: 0.7, cr: 0.006, eng: 0.45, claim: 1.9, age: [1.05, 1, 0.95] },
+    };
+    const PRICE = { 10: 1.15, 11: 1.22, 12: 1.25 };                          // ads cost more from October to December
+    // The story to find: paid social converts less each month from April 2026 (conversion campaigns only)
+    const SOCIAL_DECLINE = { '2026-04': 0.93, '2026-05': 0.86, '2026-06': 0.8, '2026-07': 0.68, '2026-08': 0.61, '2026-09': 0.54 };
+
+    // ---------- dim_client ----------
+    const CL = [
+      ['Statewide Health Outreach Program', 'Government', 'Health', 'September', 1.3], ['Regional Clean Water Office', 'Government', 'Environment', 'September', 0.9],
+      ['Safe Roads Bureau', 'Government', 'Transportation', 'September', 1.1], ['City Transit Rider Program', 'Government', 'Transportation', 'June', 0.8],
+      ['County Family Services', 'Government', 'Community', 'June', 0.8], ['Digital Access Initiative', 'Government', 'Technology', 'September', 1.1],
+      ['Healthy Hearts Alliance', 'Non-profit', 'Health', 'December', 1.2], ['River Keepers Fund', 'Non-profit', 'Environment', 'June', 0.8],
+      ['Bright Start Learning Network', 'Non-profit', 'Community', 'June', 1], ['Neighbors Volunteer Corps', 'Non-profit', 'Community', 'December', 1],
+      ['Clearpath Scheduling Software', 'Commercial', 'Technology', 'December', 1.2], ['Medistream Clinic Systems', 'Commercial', 'Health', 'December', 1],
+      ['Greenline Fleet Services', 'Commercial', 'Transportation', 'December', 0.9], ['Solterra Energy Advisors', 'Commercial', 'Environment', 'December', 0.9],
+    ];
+    const clients = CL.map(([client_name, client_type, service_area, fiscal_year_end], i) => ({ client_id: `CL${pad(i + 1, 2)}`, client_name, client_type, service_area, fiscal_year_end }));
+
+    // ---------- dim_date ----------
+    const dates = [];
+    for (const m of months) for (let d = 1; d <= E.daysIn(m); d++) dates.push({ date: E.day(m, d), month: m, quarter: `${m.slice(0, 4)}-Q${Math.ceil(cal(m) / 3)}`, federal_fiscal_year: `FY${fy(m)}` });
+
+    // ---------- dim_campaign: 72 campaigns ----------
+    const THEME = {
+      Health: ['Screening Drive', 'Know Your Numbers', 'Vaccine Reminder', 'Healthy Habits', 'Care Close to Home', 'Ask Your Doctor'],
+      Environment: ['Clean Water Pledge', 'Save Energy at Home', 'Protect the River', 'Recycle Right', 'Plant for Tomorrow', 'Cut Your Bill'],
+      Transportation: ['Slow Down', 'Ride With Us', 'Eyes on the Road', 'New Routes', 'Fleet Check', 'Share the Road'],
+      Technology: ['Get Connected', 'Skills Online', 'Book a Demo', 'Work Smarter', 'Safe Online', 'Free Trial'],
+      Community: ['Join In', 'Read Together', 'Help Is Here', 'Give an Hour', 'Back to School', 'Family Support'],
+    };
+    const REGIONS = [['Mid-Atlantic', 0.36], ['Northeast', 0.17], ['South', 0.2], ['Midwest', 0.15], ['West', 0.12]];
+    const SEASON_NAME = (m) => (m === 12 || m <= 2 ? 'Winter' : m <= 5 ? 'Spring' : m <= 8 ? 'Summer' : 'Fall');
+    const camps = [];
+    clients.forEach((c, ci) => {
+      const n = ci === 0 || ci === 5 ? 6 : 5;
+      for (let k = 0; k < n; k++) {
+        const slot = 24 / n;
+        const startIdx = Math.min(21, Math.max(0, Math.round(k * slot + (k === 0 ? 0 : r.int(-1, 1)))));
+        const fyEnd = c.client_type === 'Government' && k === n - 1; // the last government campaign runs to the federal fiscal year end
+        const drawn = r.weighted([[3, 0.14], [4, 0.2], [5, 0.26], [6, 0.22], [7, 0.1], [9, 0.08]]);
+        const dur = fyEnd ? 24 - startIdx : Math.min(24 - startIdx, drawn);
+        const sm = months[startIdx], em = months[startIdx + dur - 1];
+        const start_date = E.day(sm, r.int(1, 14));
+        const end_date = E.day(em, fyEnd || r.chance(0.55) ? E.daysIn(em) : r.int(16, 26));
+        const objective = (k + ci) % 5 < 3 ? 'Conversion' : 'Awareness';
+        const channels = PAID.filter((ch) => ch === 'Paid social' || (ch === 'Paid search' ? r.chance(objective === 'Conversion' ? 0.95 : 0.7) : ch === 'Display' ? r.chance(0.85) : r.chance(objective === 'Awareness' ? 0.95 : 0.75)));
+        camps.push({
+          client: c, objective, channels, start_date, end_date, region: r.weighted(REGIONS), size: CL[ci][4] * noise(0.35), quality: noise(0.1), price: noise(0.05), clickq: noise(0.07),
+          name: `${c.client_id} ${THEME[c.service_area][k]} ${SEASON_NAME(cal(sm))} ${sm.slice(0, 4)}`, ageShare: [0.34 * noise(0.2), 0.38 * noise(0.15), 0.28 * noise(0.2)],
+          video: channels.includes('Online video') ? r.pick([15, 30]) : '',
+        });
+      }
+    });
+    camps.sort((a, b) => (a.start_date < b.start_date ? -1 : a.start_date > b.start_date ? 1 : a.client.client_id < b.client.client_id ? -1 : 1));
+    camps.forEach((c, i) => { c.id = `CP${pad(i + 1, 3)}`; const t = c.ageShare.reduce((a, b) => a + b, 0); c.ageShare = c.ageShare.map((x) => x / t); });
+
+    // Pacing: most campaigns finish near plan; eight finish well under or over
+    camps.forEach((c) => { c.pace = Math.min(1.05, Math.max(0.94, 0.99 + r.normal() * 0.025)); });
+    [[5, 0.82], [13, 1.15], [22, 0.86], [31, 0.79], [40, 1.17], [49, 0.84], [58, 1.14], [66, 0.85]].forEach(([i, p]) => { camps[i].pace = p; });
+
+    // ---------- fact_media_plan ----------
+    const raw = [];
+    for (const c of camps) {
+      const tot = c.channels.reduce((s, ch) => s + MIX[c.objective][ch], 0);
+      for (const m of E.months(c.start_date.slice(0, 7), E.monthsBetween(c.start_date.slice(0, 7), c.end_date.slice(0, 7)) + 1)) {
+        const first = m === c.start_date.slice(0, 7) ? Number(c.start_date.slice(8)) : 1;
+        const last = m === c.end_date.slice(0, 7) ? Number(c.end_date.slice(8)) : E.daysIn(m);
+        let season = 1;
+        if (c.client.client_type === 'Government' && (cal(m) === 8 || cal(m) === 9)) season *= 1.5;
+        if (c.client.service_area === 'Health' && cal(m) >= 9 && cal(m) <= 11) season *= 1.2;
+        for (const ch of c.channels) raw.push({ c, m, ch, first, last, w: c.size * (last - first + 1) * season * (MIX[c.objective][ch] / tot) });
+      }
+    }
+    const grp = {};
+    const gkey = (p) => `${p.c.client.client_type}|${fy(p.m)}`;
+    for (const p of raw) grp[gkey(p)] = (grp[gkey(p)] || 0) + p.w;
+    const plan = raw.map((p, i) => {
+      p.planned = round2((p.w / grp[gkey(p)]) * SPEND_TARGET[fy(p.m)] * TYPE_SHARE[p.c.client.client_type]);
+      p.c.budget = round2((p.c.budget || 0) + p.planned);
+      return { plan_id: `PL${pad(i + 1, 4)}`, month: p.m, campaign_id: p.c.id, client_id: p.c.client.client_id, client_type: p.c.client.client_type, objective: p.c.objective, region: p.c.region, channel: p.ch, planned_spend: p.planned };
+    });
+    const campaigns = camps.map((c) => ({ campaign_id: c.id, campaign_name: c.name, client_id: c.client.client_id, client_type: c.client.client_type, objective: c.objective, region: c.region, start_date: c.start_date, end_date: c.end_date, budget: c.budget, video_length_sec: c.video }));
+
+    // ---------- fact_ad_daily and the paid part of fact_web_daily ----------
+    const VALUE = { CL11: 330, CL12: 390, CL13: 300, CL14: 360 }; // average dollar value per conversion, commercial clients
+    const ads = [], web = [];
+    function adDay(c, ch, date, daySpend) {
+      const m = date.slice(0, 7), P = CH[ch], commercial = c.client.client_type === 'Commercial';
+      const decline = ch === 'Paid social' && c.objective === 'Conversion' ? SOCIAL_DECLINE[m] || 1 : 1;
+      const cr = P.cr * c.quality * (c.objective === 'Conversion' ? 1 : 0.3) * decline;
+      let clicksDay = 0;
+      AGES.forEach((age_band, ai) => {
+        const spend = round2(daySpend * c.ageShare[ai] * noise(0.06));
+        const cpm = P.cpm * (PRICE[cal(m)] || 1) * c.price * noise(0.06);
+        const impressions = Math.max(1, Math.round((spend / cpm) * 1000));
+        const clicks = Math.min(impressions, whole(impressions * P.ctr * P.age[ai] * c.clickq * noise(0.08)));
+        const isVideo = ch === 'Online video';
+        const starts = isVideo ? Math.round(impressions * (0.88 + r() * 0.06)) : 0;
+        const done = isVideo ? Math.round(starts * (c.video === 15 ? 0.58 : 0.41) * (0.95 + r() * 0.1)) : 0;
+        clicksDay += clicks;
+        ads.push({ ad_row_id: '', date, month: m, campaign_id: c.id, client_id: c.client.client_id, client_type: c.client.client_type, objective: c.objective, region: c.region, channel: ch, age_band, spend, impressions, clicks, video_starts: starts, video_completions: done, platform_conversions: whole(clicks * P.land * cr * P.claim), load_no: 1 });
+      });
+      const sessions = Math.min(clicksDay, Math.round(clicksDay * P.land * (0.96 + r() * 0.08)));
+      const conversions = Math.min(sessions, whole(sessions * cr * noise(0.08)));
+      web.push({ web_row_id: '', date, month: m, client_id: c.client.client_id, client_type: c.client.client_type, channel: ch, campaign_id: c.id, objective: c.objective, region: c.region, sessions, engaged_sessions: Math.min(sessions, Math.round(sessions * P.eng * (0.95 + r() * 0.1))), conversions, conversion_value: commercial ? round2(conversions * VALUE[c.client.client_id] * noise(0.12)) : 0 });
+    }
+    for (const p of raw) {
+      const w = [];
+      for (let d = p.first; d <= p.last; d++) w.push(0.85 + r() * 0.3);
+      const t = w.reduce((a, b) => a + b, 0);
+      w.forEach((x, i) => adDay(p.c, p.ch, E.day(p.m, p.first + i), (p.planned * p.c.pace * x) / t));
+    }
+
+    // Planted issue: ads kept running 4 days after a campaign ended (4 days x 3 age bands = 12 rows)
+    const late = camps.find((c) => c.end_date >= '2026-03-01' && c.end_date <= '2026-08-31' && Number(c.end_date.slice(8)) <= 26 && c.pace > 0.9 && c.pace < 1.06);
+    const lateAvg = plan.filter((p) => p.campaign_id === late.id && p.channel === 'Paid social').reduce((s, p) => s + p.planned_spend, 0) / dates.filter((d) => d.date >= late.start_date && d.date <= late.end_date).length;
+    for (let i = 1; i <= 4; i++) adDay(late, 'Paid social', E.addDays(late.end_date, i), lateAvg);
+
+    // ---------- fact_web_daily: visits that were not paid for ----------
+    const FREE = { 'Organic search': [0.48, 0.66, 0.012], Direct: [0.25, 0.58, 0.01], 'Organic social': [0.15, 0.52, 0.007], Email: [0.12, 0.7, 0.02] };
+    clients.forEach((c, ci) => {
+      const base = 1120 * (0.75 + 0.5 * r()) * (CL[ci][4] / 1);
+      const addFree = (date, m, channel, mean, eng, cr) => {
+        const sessions = Math.round(mean * noise(0.12));
+        const conversions = whole(sessions * cr);
+        web.push({ web_row_id: '', date, month: m, client_id: c.client_id, client_type: c.client_type, channel, campaign_id: '', objective: '', region: '', sessions, engaged_sessions: Math.min(sessions, Math.round(sessions * eng * (0.95 + r() * 0.1))), conversions, conversion_value: c.client_type === 'Commercial' ? round2(conversions * VALUE[c.client_id] * noise(0.12)) : 0 });
+      };
+      dates.forEach((d, di) => {
+        const growth = 1 + 0.06 * (di / 365);
+        for (const [ch, [share, eng, cr]] of Object.entries(FREE)) addFree(d.date, d.month, ch, base * share * growth, eng, cr);
+        if (r.chance(0.3)) addFree(d.date, d.month, 'Unassigned', 60 + r() * 120, 0.45, 0.004);
+      });
+    });
+
+    // Planted issue: link tags missing on one campaign's paid social ads for 21 days in June 2026
+    const FIRST = '2026-06-05', LAST = '2026-06-25';
+    const broken = camps.map((c) => ({ c, rows: web.filter((w) => w.campaign_id === c.id && w.channel === 'Paid social' && w.date >= FIRST && w.date <= LAST) }))
+      .filter((x) => x.c.objective === 'Conversion' && x.rows.length === 21 && x.rows.every((w) => w.sessions > 520))
+      .sort((a, b) => a.rows.reduce((s, w) => s + w.sessions, 0) - b.rows.reduce((s, w) => s + w.sessions, 0))[0];
+    if (!broken) throw new Error('No campaign fits the missing link tag issue; adjust the generator');
+    const brokenDates = new Set(broken.rows.map((w) => w.date));
+    const webRows = web.filter((w) => !(w.channel === 'Unassigned' && w.client_id === broken.c.client.client_id && brokenDates.has(w.date)));
+    for (const w of broken.rows) { w.channel = 'Unassigned'; w.campaign_id = ''; w.objective = ''; w.region = ''; }
+
+    const order = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    ads.sort(order); ads.forEach((a, i) => { a.ad_row_id = `AD${pad(i + 1, 7)}`; });
+    webRows.sort(order); webRows.forEach((w, i) => { w.web_row_id = `WB${pad(i + 1, 6)}`; });
+
+    // ---------- fact_media_invoice (from true spend, before the repeated file) ----------
+    const inv = new Map();
+    for (const a of ads) { const k = `${a.month}|${a.client_id}|${a.channel}`; inv.set(k, (inv.get(k) || 0) + a.spend); }
+    const typeOf = new Map(clients.map((c) => [c.client_id, c.client_type]));
+    const invoices = [...inv.keys()].sort().map((k, i) => { const [month, client_id, channel] = k.split('|'); return { invoice_id: `INV${pad(i + 1, 4)}`, month, client_id, client_type: typeOf.get(client_id), channel, invoiced_amount: round2(inv.get(k) * (0.997 + r() * 0.006)) }; });
+    // Planted issue: the agency fee was added to three invoices
+    [['2026-02', 0.12], ['2026-05', 0.1], ['2026-07', 0.15]].forEach(([m, fee]) => { const x = invoices.filter((v) => v.month === m && v.invoiced_amount > 15000); const v = x[Math.floor(x.length / 2)]; v.invoiced_amount = round2(inv.get(`${v.month}|${v.client_id}|${v.channel}`) * (1 + fee)); });
+
+    // Planted issue: part of the August 2026 paid social file was loaded twice
+    ads.push(...ads.filter((a) => a.month === '2026-08' && a.channel === 'Paid social').slice(0, 240).map((a) => Object.assign({}, a, { load_no: 2 })));
+
+    // ---------- fact_social_post ----------
+    const PLAT = { Facebook: [0.27, 3600, 0.022], Instagram: [0.27, 4200, 0.036], LinkedIn: [0.2, 2600, 0.034], X: [0.18, 2100, 0.014], YouTube: [0.08, 6200, 0.04] };
+    const FORMAT = { Image: 1, Video: 1.35, Link: 0.65, Text: 0.75 }, TOPIC = { Education: 1, Event: 0.9, Story: 1.4, Promotion: 0.65 };
+    const posts = [];
+    for (const c of clients) for (const m of months) {
+      const n = r.int(13, 19);
+      for (let i = 0; i < n; i++) {
+        const platform = r.weighted(Object.entries(PLAT).map(([k, v]) => [k, v[0]]));
+        const format = platform === 'YouTube' ? 'Video' : platform === 'Instagram' ? r.weighted([['Image', 0.6], ['Video', 0.4]]) : r.weighted([['Image', 0.4], ['Video', 0.2], ['Link', 0.27], ['Text', 0.13]]);
+        const topic = r.weighted([['Education', 0.38], ['Event', 0.2], ['Story', 0.2], ['Promotion', 0.22]]);
+        const publish_date = E.day(m, r.int(1, E.daysIn(m)));
+        const age = Math.round((Date.parse(ASOF) - Date.parse(publish_date)) / 864e5);
+        const seen = age >= 7 ? 1 : (age + 1) / 8; // recent posts are still collecting activity
+        const impressions = Math.max(40, Math.round(PLAT[platform][1] * noise(0.7) * seen));
+        const eng = impressions * Math.min(0.2, PLAT[platform][2] * FORMAT[format] * TOPIC[topic] * noise(0.3));
+        posts.push({ post_id: '', publish_date, month: m, client_id: c.client_id, client_type: c.client_type, platform, format, topic, impressions, reactions: whole(eng * 0.74), comments: whole(eng * 0.08), shares: whole(eng * 0.12), saves: whole(eng * 0.06) });
+      }
+    }
+    posts.sort((a, b) => (a.publish_date < b.publish_date ? -1 : a.publish_date > b.publish_date ? 1 : 0)); posts.forEach((p, i) => { p.post_id = `SP${pad(i + 1, 5)}`; });
+
+    // ---------- fact_lead: commercial clients only, from paid campaigns ----------
+    const leads = [];
+    const cutoff = E.addDays(ASOF, -60);
+    for (const w of webRows) {
+      if (w.client_type !== 'Commercial' || !w.campaign_id) continue;
+      for (let i = 0; i < w.conversions; i++) {
+        if (!r.chance(0.94)) continue; // some conversions never reach the CRM
+        const company_size = r.weighted([['Small', 0.55], ['Medium', 0.31], ['Large', 0.14]]);
+        const form_type = r.weighted([['Demo request', 0.3], ['Quote request', 0.25], ['Download', 0.45]]);
+        const pages_viewed = 1 + Math.min(14, Math.floor(-3.6 * Math.log(1 - r() * 0.999)));
+        const returning = r.chance(0.36);
+        const z = -2.75 + { 'Demo request': 1.45, 'Quote request': 1.2, Download: 0 }[form_type] + { Small: 0, Medium: 0.55, Large: 0.85 }[company_size] + 0.13 * pages_viewed + (returning ? 0.6 : 0) + { 'Paid search': 0.4, 'Paid social': -0.15, Display: -0.4, 'Online video': -0.2 }[w.channel];
+        const yes = r() < 1 / (1 + Math.exp(-z));
+        const pending = w.date > cutoff;
+        leads.push({ lead_id: `LD${pad(leads.length + 1, 5)}`, created_date: w.date, month: w.month, client_id: w.client_id, client_type: w.client_type, campaign_id: w.campaign_id, channel: w.channel, company_size, form_type, pages_viewed, returning_visitor: returning ? 'Yes' : 'No', sales_calls: pending ? r.int(0, 2) : yes ? r.int(2, 6) : r.int(0, 2), qualified: pending ? 'Pending' : yes ? 'Yes' : 'No' });
+      }
+    }
+
+    return {
+      tables: { dim_client: clients, dim_campaign: campaigns, dim_date: dates, fact_ad_daily: ads, fact_media_plan: plan, fact_media_invoice: invoices, fact_web_daily: webRows, fact_social_post: posts, fact_lead: leads },
+      ops: {},
+    };
+  };
+})();
+
+</script>
+<script>
+/* js/engine/ui.js */
+/* Preview engine UI toolkit: SVG charts, tables, tooltip, drawer, router, theme.
+ * Adapted from the Claims360 Health console (examples/health-insurance). Do not edit per kit. */
+(function () {
+  const E = globalThis.ENGINE;
+  const U = (globalThis.UI = {});
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  U.esc = esc;
+  Object.assign(U, E.fmt);
+
+  const ICON = { ok: '✓', success: '✓', pass: '✓', warn: '!', warning: '!', fail: '✕', failed: '✕', skipped: '–', info: 'i', running: '●' };
+  const LABEL = { ok: 'OK', success: 'Success', pass: 'Pass', warn: 'Warning', warning: 'Warning', fail: 'Fail', failed: 'Failed', skipped: 'Skipped', info: 'Info', running: 'Running' };
+  U.badge = (s, label) => `<span class="badge ${esc(s)}">${ICON[s] ? `<span aria-hidden="true">${ICON[s]}</span>` : ''}${esc(label ?? LABEL[s] ?? s)}</span>`;
+  U.delta = (cur, prev, opts = {}) => {
+    if (prev == null || cur == null || prev === 0) return '';
+    const ch = opts.pts ? cur - prev : (cur - prev) / Math.abs(prev), up = ch >= 0;
+    const good = opts.invert ? !up : up, flat = Math.abs(ch) < 0.002;
+    const txt = opts.pts ? `${up ? '+' : '−'}${Math.abs(ch * 100).toFixed(1)} pts` : `${up ? '+' : '−'}${Math.abs(ch * 100).toFixed(1)}%`;
+    return `<span class="delta ${flat ? 'flat' : (up ? 'up' : 'dn') + '-' + (good ? 'good' : 'bad')}">${flat ? '▬' : up ? '▲' : '▼'} ${txt}</span>`;
+  };
+
+  // ---------- charts ----------
+  const SC = (U.SC = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s8)']);
+  function nice(max, n = 4) {
+    if (!(max > 0)) return { max: 1, step: 0.25 };
+    const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+    return { max: Math.ceil(max / step) * step, step };
+  }
+  const tipAttr = (html) => (html ? ` data-tip="${esc(html)}"` : '');
+  U.tipRows = (title, rows) => `<b>${esc(title)}</b>` + rows.map(([c, l, v]) => `<div class="r"><span>${c ? `<i style="background:${c}"></i>` : ''}${esc(l)}</span><span>${esc(v)}</span></div>`).join('');
+
+  /** series:[{name,color,dash,pts:[y|null],fmt}] labels:[x] o:{h,yFmt,min,go:(i)=>hash} */
+  U.line = function (labels, series, o = {}) {
+    const W = 760, H = o.h || 240, m = { l: 56, r: 14, t: 12, b: 28 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const all = series.flatMap((s) => s.pts).filter((v) => v != null);
+    if (!all.length) return '<p class="muted">No data for this selection.</p>';
+    const lo = o.min ?? Math.min(0, ...all), sc = nice(Math.max(...all) - lo), hi = lo + sc.max;
+    const yf = o.yFmt || U.money;
+    const x = (i) => m.l + (labels.length === 1 ? iw / 2 : (iw * i) / (labels.length - 1)), y = (v) => m.t + ih - ((v - lo) / (hi - lo)) * ih;
+    let g = '';
+    for (let v = lo; v <= hi + 1e-9; v += sc.step) g += `<g class="grid"><line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/></g><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    const every = Math.ceil(labels.length / (o.maxTicks || 12));
+    labels.forEach((l, i) => { if (i % every === 0 || i === labels.length - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`; });
+    let paths = '';
+    series.forEach((s, si) => {
+      const pts = s.pts.map((v, i) => (v == null ? null : [x(i), y(v)]));
+      let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+      if (o.area && si === 0 && d) paths += `<path d="${d}L${x(labels.length - 1)} ${y(lo)}L${x(0)} ${y(lo)}Z" fill="${s.color}" opacity=".10"/>`;
+      paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    });
+    const slot = iw / Math.max(1, labels.length - 1);
+    let hv = '';
+    labels.forEach((l, i) => {
+      const dots = series.map((s) => (s.pts[i] == null ? '' : `<circle class="pt" cx="${x(i)}" cy="${y(s.pts[i])}" r="4.5" fill="${s.color}"/>`)).join('');
+      const tip = U.tipRows(l, series.map((s) => [s.color, s.name, (s.fmt || yf)(s.pts[i])]));
+      hv += `<g class="hv"${o.go ? ` data-go="${esc(o.go(i))}"` : ''}${tipAttr(tip)}><line class="ln" x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t + ih}"/>${dots}<rect class="hit" x="${x(i) - slot / 2}" y="${m.t}" width="${slot}" height="${ih}"/></g>`;
+    });
+    const legend = series.length > 1 ? `<div class="legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '';
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'line chart')}">${g}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${y(lo)}" y2="${y(lo)}"/>${paths}${hv}</svg>${legend}`;
+  };
+
+  /** items:[{label,value,color,tip,go}] */
+  U.cols = function (items, o = {}) {
+    if (!items.length) return '<p class="muted">No data for this selection.</p>';
+    const W = 760, H = o.h || 200, m = { l: 52, r: 10, t: 10, b: 26 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const sc = nice(Math.max(...items.map((d) => d.value || 0), 0.0001)), y = (v) => m.t + ih - (v / sc.max) * ih;
+    const yf = o.yFmt || U.num;
+    let g = ''; for (let v = 0; v <= sc.max + 1e-9; v += sc.step) g += `<g class="grid"><line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/></g><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    const bw = iw / items.length, w = Math.min(28, bw * 0.62), every = Math.ceil(items.length / (o.maxTicks || 15));
+    items.forEach((d, i) => {
+      const cx = m.l + bw * i + bw / 2, h = Math.max(1, ((d.value || 0) / sc.max) * ih);
+      g += `<rect class="bar"${d.go ? ` data-go="${esc(d.go)}"` : ''}${tipAttr(d.tip)} x="${cx - w / 2}" y="${y(d.value || 0)}" width="${w}" height="${h}" rx="3" fill="${d.color || 'var(--s1)'}"/>`;
+      if (i % every === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`;
+    });
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'column chart')}">${g}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/></svg>`;
+  };
+
+  /** items:[{label,value,color,tip,go,text}] */
+  U.hbars = function (items, o = {}) {
+    if (!items.length) return '<p class="muted">No data for this selection.</p>';
+    const rowH = o.rowH || 28, W = o.W || 420, lw = o.labelW || 150, vw = 64, H = items.length * rowH + 6, max = Math.max(...items.map((d) => Math.abs(d.value || 0)), 0.0001);
+    let g = '';
+    items.forEach((d, i) => {
+      const yy = i * rowH + 3, bw = Math.max(2, (Math.abs(d.value || 0) / max) * (W - lw - vw));
+      g += `<g class="bar"${d.go ? ` data-go="${esc(d.go)}"` : ''}${tipAttr(d.tip)}><rect x="0" y="${yy}" width="${W}" height="${rowH - 2}" fill="transparent"/><text class="cl" x="0" y="${yy + rowH / 2 + 3}">${esc(d.label.length > 22 ? d.label.slice(0, 21) + '…' : d.label)}</text><rect x="${lw}" y="${yy + 5}" width="${bw}" height="${rowH - 12}" rx="3" fill="${d.color || 'var(--s1)'}"/><text class="vl" x="${lw + bw + 6}" y="${yy + rowH / 2 + 3}">${esc(d.text ?? (o.fmt || U.money)(d.value))}</text></g>`;
+    });
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'bar chart')}">${g}</svg>`;
+  };
+
+  U.spark = function (vals, color = 'var(--s1)', w = 96, h = 26) {
+    const v = vals.filter((x) => x != null); if (v.length < 2) return '';
+    const lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+    const pts = v.map((x, i) => `${((i / (v.length - 1)) * (w - 4) + 2).toFixed(1)},${(h - 3 - ((x - lo) / r) * (h - 6)).toFixed(1)}`);
+    const [lx, ly] = pts[pts.length - 1].split(',');
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="2.5" fill="${color}"/></svg>`;
+  };
+  U.meter = (v, color) => `<div class="meter"><i style="width:${Math.max(0, Math.min(1, v || 0)) * 100}%;background:${color || 'var(--s1)'}"></i></div>`;
+
+  // ---------- table ----------
+  const T = (U.tstate = {});
+  U._csv = {};
+  /** cols:[{k,label,num,fmt(row)->html,sort(row),csv(row)}] rows:[obj] o:{id,pageSize,go(row),search:[keys],foot,csv,tall} */
+  U.table = function (cols, rows, o) {
+    const st = (T[o.id] = T[o.id] || { sort: o.sort || null, dir: o.dir || -1, page: 0, q: '' });
+    let data = rows;
+    if (o.search && st.q) { const q = st.q.toLowerCase(); data = data.filter((r) => o.search.some((k) => String(r[k] ?? '').toLowerCase().includes(q))); }
+    if (st.sort) { const c = cols.find((c) => c.k === st.sort); if (c) { const g = c.sort || ((r) => r[c.k]); data = [...data].sort((a, b) => { const x = g(a), y = g(b); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; }); } }
+    const ps = o.pageSize || 15, pages = Math.max(1, Math.ceil(data.length / ps)); if (st.page >= pages) st.page = 0;
+    const slice = data.slice(st.page * ps, (st.page + 1) * ps);
+    const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}" data-sort="${esc(c.k)}" data-t="${o.id}" title="Sort">${esc(c.label)}${st.sort === c.k ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+    const body = slice.map((r) => `<tr${o.go ? ` data-go="${esc(o.go(r))}"` : ''}>${cols.map((c) => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}">${c.fmt ? c.fmt(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="muted" style="padding:20px;text-align:center">No rows match.</td></tr>`;
+    const tools = `${o.search ? `<input class="search" id="q-${o.id}" data-tq="${o.id}" placeholder="Search…" value="${esc(st.q)}">` : ''}<span class="muted" style="font-size:12.5px">${U.num(data.length)} rows</span><span class="sp"></span>${o.csv ? `<button class="btn sm" data-csv="${o.id}">⬇ Export CSV</button>` : ''}`;
+    U._csv[o.id] = { cols, rows: data };
+    return `${o.search || o.csv ? `<div class="row" style="margin-bottom:10px">${tools}</div>` : ''}<div class="tw ${o.tall ? 'tall' : ''}"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${o.foot ? `<tfoot>${o.foot}</tfoot>` : ''}</table></div>${pages > 1 ? `<div class="pager"><span>Page ${st.page + 1} of ${pages}</span><button class="btn sm" data-pg="${o.id}:-1" ${st.page === 0 ? 'disabled' : ''}>‹ Prev</button><button class="btn sm" data-pg="${o.id}:1" ${st.page >= pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : ''}`;
+  };
+  U.downloadCSV = function (name, cols, rows) {
+    const q = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const txt = [cols.map((c) => q(c.label)).join(',')].concat(rows.map((r) => cols.map((c) => q(c.csv ? c.csv(r) : r[c.k])).join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  // ---------- router ----------
+  const App = (U.App = { types: {}, drawers: {}, sim: null });
+  App.parse = function () {
+    const K = globalThis.KIT;
+    const h = location.hash.replace(/^#\/?/, '') || K.pages[0].id;
+    const [path, qs] = h.split('?'); const [view, ...sub] = path.split('/');
+    const q = {}; (qs || '').split('&').filter(Boolean).forEach((p) => { const [k, v] = p.split('='); q[k] = decodeURIComponent(v || ''); });
+    return { view, sub: sub.join('/'), q, hash: '#/' + h };
+  };
+  App.hash = (view, sub, q) => { const qq = Object.entries(q || {}).filter(([, v]) => v != null && v !== ''); return `#/${view}${sub ? '/' + sub : ''}${qq.length ? '?' + qq.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&') : ''}`; };
+  App.go = (h) => { if (location.hash === h) App.render(); else location.hash = h; };
+  App.withQ = (ctx, patch) => App.hash(ctx.view, ctx.sub, Object.assign({}, ctx.q, patch));
+  App.page = (id) => globalThis.KIT.pages.find((p) => p.id === id);
+
+  App.render = function () {
+    const K = globalThis.KIT, M = K.meta;
+    const ctx = App.parse(); const page = App.page(ctx.view);
+    if (!page) { location.hash = '#/' + K.pages[0].id; return; }
+    const type = App.types[page.type];
+    App.ctx = ctx; ctx.page = page;
+    const groups = [];
+    for (const p of K.pages) { if (p.hidden) continue; let g = groups.find((x) => x[0] === (p.group || '')); if (!g) groups.push((g = [p.group || '', []])); g[1].push(p); }
+    const warnDot = (p) => p.type === 'quality' && E.runRules().some((r) => r.status === 'warn' || r.status === 'fail');
+    const nav = groups.map(([g, items]) => (g ? `<div class="navgrp">${esc(g)}</div>` : '') + items.map((p) => `<a href="#/${p.id}" class="${ctx.view === p.id ? 'on' : ''}"><span class="ico">${p.icon || '•'}</span><span class="t">${esc(p.title)}</span>${warnDot(p) ? '<span class="dot" title="Warnings open"></span>' : ''}</a>`).join('')).join('');
+    let body;
+    try { body = type ? type.render(page, ctx) : `<div class="card">Unknown page type "${esc(page.type)}".</div>`; }
+    catch (err) { body = `<div class="alert crit"><div class="ic">✕</div><div><b>This page failed to render</b><span>${esc(err.message)}</span></div></div>`; console.error(err); }
+    const hasRun = K.pages.some((p) => p.type === 'pipeline');
+    document.getElementById('app').innerHTML = `
+      <div class="app">
+        <aside class="side"><div class="brand"><i>${esc(M.brandLetter || M.company[0])}</i><span>${esc(M.product)}<small>${esc(M.company)}</small></span></div><nav class="nav">${nav}</nav>
+          <div class="sidefoot"><button class="linkbtn" data-about>About this preview</button><br>${esc(M.role)} · v${esc(M.version || '1.0')}</div></aside>
+        <div class="main"><header class="top"><div class="crumbs"><span>${esc(page.group || '')}</span>${page.group ? '<span>›</span>' : ''}<b>${esc(page.title)}</b>${ctx.sub ? `<span>›</span><b>${esc(ctx.sub)}</b>` : ''}</div><span class="sp"></span>
+          <span class="pill syn" title="All data is synthetic">Preview · synthetic data</span>
+          <button class="btn" id="b-tour" title="A step-by-step walk through this preview">▶ Guided tour</button>
+          ${hasRun ? `<button class="btn pri" id="b-run" ${App.sim ? 'disabled' : ''}>${App.sim ? 'Pipeline running…' : '⟳ Run pipeline'}</button>` : ''}
+          <button class="btn" id="b-theme" title="Toggle light / dark">◐</button></header>
+          <div class="page">${body}</div></div></div>
+      <div id="drawer"></div><div id="modal"></div>`;
+    if (ctx.q.d) drawer(ctx);
+    if (App.showAbout) about();
+    document.title = `${page.title} · ${M.product}`;
+    if (type && type.after) type.after(page, ctx);
+    if (App.afterRender) App.afterRender();
+    if (App._focus) { const el = document.getElementById(App._focus.id); if (el) { el.focus(); el.setSelectionRange(App._focus.pos, App._focus.pos); } App._focus = null; }
+  };
+  function drawer(ctx) {
+    const [kind, ...rest] = ctx.q.d.split(':'); const fn = App.drawers[kind]; if (!fn) return;
+    const close = App.withQ(ctx, { d: null });
+    document.getElementById('drawer').innerHTML = `<div class="drawer-bg" data-go="${close}"></div><aside class="drawer" role="dialog" aria-modal="true"><button class="btn sm x" data-go="${close}">✕ Close</button>${fn(rest.join(':'), ctx)}</aside>`;
+  }
+  function about() {
+    const K = globalThis.KIT, M = K.meta;
+    const st = M.stack || {};
+    document.getElementById('modal').innerHTML = `<div class="modal-bg" data-about-x><div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <h2>About this preview</h2>
+      <p class="muted" style="margin:0 0 12px">${esc(M.product)} for ${esc(M.company)}, a fictional ${esc(M.industry)} organisation.</p>
+      <p>This is <b>part 5 of your kit: the interactive preview</b>. It shows what the finished ${esc(M.role)} work looks like before you build it. The real build (part 6) runs in your own tools; it must produce the same numbers shown here.</p>
+      <dl class="kv">${Object.entries(st).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Data as of</dt><dd>${esc(E.dayLabel(M.asOf))}</dd><dt>Seed</dt><dd class="mono">${esc(M.seed)}</dd></dl>
+      <p class="muted" style="font-size:12.5px">All names, figures and records are synthetic, generated from the seed above. Nothing here describes a real company.</p>
+      <div class="row"><span class="sp"></span><button class="btn pri" data-about-x>Close</button></div></div></div>`;
+  }
+
+  // ---------- global events ----------
+  const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
+  document.addEventListener('mousemove', (e) => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
+    const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('#b-theme')) { const d = document.documentElement; const cur = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', nx); try { localStorage.setItem('kit-theme', nx); } catch (_) {} return; }
+    if (t.closest('#b-run')) { App.runPipeline && App.runPipeline(); return; }
+    if (t.closest('[data-about-x]')) { App.showAbout = false; document.getElementById('modal').innerHTML = ''; return; }
+    if (t.closest('[data-about]')) { App.showAbout = true; about(); return; }
+    const act = t.closest('[data-act]'); if (act && App.actions[act.dataset.act]) { App.actions[act.dataset.act](act); return; }
+    const sort = t.closest('th[data-sort]'); const pg = t.closest('[data-pg]'); const csv = t.closest('[data-csv]'); const go = t.closest('[data-go]');
+    if (sort) { const s = (T[sort.dataset.t] = T[sort.dataset.t] || { dir: -1, page: 0, q: '' }); if (s.sort === sort.dataset.sort) s.dir *= -1; else { s.sort = sort.dataset.sort; s.dir = -1; } App.render(); return; }
+    if (pg) { const [id, d] = pg.dataset.pg.split(':'); T[id].page += +d; App.render(); return; }
+    if (csv) { const x = U._csv[csv.dataset.csv]; U.downloadCSV(`${csv.dataset.csv}.csv`, x.cols.filter((c) => !c.nocsv), x.rows); return; }
+    if (go) { e.preventDefault(); App.go(go.dataset.go); }
+  });
+  App.actions = {};
+  let qt; document.addEventListener('input', (e) => {
+    const i = e.target.closest && e.target.closest('[data-tq]'); if (!i) return;
+    clearTimeout(qt); qt = setTimeout(() => { T[i.dataset.tq] = T[i.dataset.tq] || { dir: -1, page: 0, q: '' }; T[i.dataset.tq].q = i.value; T[i.dataset.tq].page = 0; App._focus = { id: i.id, pos: i.selectionStart }; App.render(); }, 180);
+  });
+  document.addEventListener('change', (e) => { const s = e.target.closest && e.target.closest('[data-sel]'); if (s) App.go(s.value); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && App.ctx && App.ctx.q.d) App.go(App.withQ(App.ctx, { d: null })); });
+  window.addEventListener('hashchange', () => App.render());
+
+  U.start = function () {
+    try { const t = localStorage.getItem('kit-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (_) {}
+    try { E.load(); } catch (err) { document.getElementById('app').innerHTML = `<div style="padding:40px"><h2>The preview could not load its data</h2><p>${esc(err.message)}</p><p>Check js/kit/generator.js and js/kit/kit.js.</p></div>`; throw err; }
+    App.render();
+    if (App.maybeWelcome) App.maybeWelcome();
+  };
+})();
+
+</script>
+<script>
+/* js/engine/pages.js */
+/* Preview engine page types. A kit's pages (js/kit/kit.js, KIT.pages) pick one of these types by name.
+ * Types: overview, dashboard, pipeline, quality, lineage, model, explorer, metrics, checks, learn, glossary, quiz.
+ * Do not edit per kit; add a new type here only if no existing type fits, and document it in preview-template/README.md. */
+(function () {
+  const E = globalThis.ENGINE, U = globalThis.UI, App = U.App, esc = U.esc;
+  const K = () => globalThis.KIT;
+  const T = App.types;
+
+  // ---------- shared helpers ----------
+  const PERIODS = [['L12', 'Last 12 months'], ['M', 'Latest month'], ['ALL', 'All months']];
+  function filterOf(page, ctx) {
+    const f = { months: E.periodMonths(ctx.q.period || page.period || 'L12') };
+    for (const d of page.filters || []) if (ctx.q[d]) f[d] = ctx.q[d];
+    return f;
+  }
+  function priorOf(page, ctx) {
+    const p = ctx.q.period || page.period || 'L12';
+    const prev = p === 'M' ? 'MLY' : p === 'L12' ? 'P12' : null;
+    if (!prev) return null;
+    const f = filterOf(page, ctx); f.months = E.periodMonths(prev); return f;
+  }
+  function filterBar(page, ctx) {
+    const per = ctx.q.period || page.period || 'L12';
+    const sel = (key, label, opts, cur) => `<label class="fl"><span>${esc(label)}</span><select class="search" data-sel>${opts.map(([v, t]) => `<option value="${esc(App.withQ(ctx, { [key]: v }))}" ${String(cur || '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    let h = sel('period', 'Period', PERIODS, per);
+    for (const d of page.filters || []) {
+      const dim = K().dims[d] || { label: d };
+      h += sel(d, dim.label, [['', 'All']].concat(E.dimValues(d).map((v) => [v, v])), ctx.q[d]);
+    }
+    const chips = (page.filters || []).filter((d) => ctx.q[d]).map((d) => `<button class="chip x" data-go="${esc(App.withQ(ctx, { [d]: null }))}">${esc((K().dims[d] || {}).label || d)}: <b>${esc(ctx.q[d])}</b> ✕</button>`).join('');
+    return `<div class="filters">${h}</div>${chips ? `<div class="chips">${chips}<span class="muted" style="font-size:12px">Click a chip to remove the filter.</span></div>` : ''}`;
+  }
+  function head(page, extra) {
+    return `<div class="ph"><div><h1>${esc(page.title)}</h1>${page.intro ? `<p>${page.intro}</p>` : ''}</div><span class="sp"></span>${extra || ''}</div>`;
+  }
+  function kpiCard(id, f, prior) {
+    const m = K().metrics[id]; const v = E.metric(id, f);
+    const pv = prior ? E.metric(id, prior) : null;
+    const d = pv != null ? U.delta(v, pv, { pts: m.fmt === 'pct', invert: m.good === 'down' }) : '';
+    return `<div class="card kpi" data-go="${esc(metricLink(id))}" title="Open in the metric dictionary"><div class="l">${esc(m.label)}</div><div class="v">${E.metricFmt(id, v)}</div><div class="d">${d}${d ? `<span>vs ${prior.months.length === 1 ? 'same month last year' : 'prior 12 months'}</span>` : ''}</div></div>`;
+  }
+  function metricLink(id) { const p = K().pages.find((x) => x.type === 'metrics'); return p ? `#/${p.id}?d=metric:${id}` : '#/'; }
+  /** Replace {{metric:id}}, {{metric:id:PERIOD}}, {{metric:id:PERIOD:col=value}} in kit-written HTML with live values. */
+  function live(html) {
+    return String(html || '').replace(/\{\{metric:(\w+)(?::(\w+))?(?::([^}]+))?\}\}/g, (_, id, per, flt) => {
+      const f = { months: E.periodMonths(per || 'L12') };
+      if (flt) flt.split(',').forEach((kv) => { const [k, v] = kv.split('='); f[k] = v; });
+      try { return `<b class="livev" title="Live value from the generator">${E.metricFmt(id, E.metric(id, f))}</b>`; } catch (err) { return `[unknown metric ${esc(id)}]`; }
+    });
+  }
+  App.live = live;
+  const kgrid = (n) => (n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'g3' : 'g2');
+
+  function chart(c, page, ctx, f) {
+    const M = K().metrics;
+    if (c.kind === 'trend') {
+      const months = E.allMonths.slice(-(c.months || 24));
+      const base = Object.assign({}, f); delete base.months;
+      const series = c.metrics.map((id, i) => ({ name: M[id].label, color: U.SC[i], fmt: (v) => E.metricFmt(id, v), pts: months.map((m) => E.metric(id, Object.assign({}, base, { months: [m] }))) }));
+      const fmt = M[c.metrics[0]].fmt;
+      return `<div class="card"><h3>${esc(c.title || 'Trend')}</h3><div class="sub">${esc(c.sub || 'Monthly, ' + E.monthLabel(months[0]) + ' to ' + E.monthLabel(months[months.length - 1]))}</div>${U.line(months.map(E.monthLabel), series, { yFmt: (v) => E.format(fmt, v), area: series.length === 1, min: c.min })}</div>`;
+    }
+    if (c.kind === 'bars') {
+      const vals = E.dimValues(c.by).map((v) => ({ label: String(v), value: E.metric(c.metric, Object.assign({}, f, { [c.by]: v })) }));
+      if (c.sort !== false) vals.sort((a, b) => (b.value || 0) - (a.value || 0));
+      const items = vals.map((d, i) => ({ ...d, color: c.color || U.SC[c.colorBy ? i % 8 : 0], text: E.metricFmt(c.metric, d.value), tip: U.tipRows(d.label, [[null, M[c.metric].label, E.metricFmt(c.metric, d.value)]]) + '<div class="muted">Click to filter</div>', go: (page.filters || []).includes(c.by) ? App.withQ(ctx, { [c.by]: d.label }) : null }));
+      return `<div class="card"><h3>${esc(c.title || M[c.metric].label + ' by ' + ((K().dims[c.by] || {}).label || c.by))}</h3><div class="sub">${esc(c.sub || E.periodLabel(ctx.q.period || page.period || 'L12'))}</div>${U.hbars(items, { fmt: (v) => E.metricFmt(c.metric, v) })}</div>`;
+    }
+    if (c.kind === 'table') {
+      const vals = E.dimValues(c.by);
+      const rows = vals.map((v) => { const r = { k: v }; for (const id of c.metrics) r[id] = E.metric(id, Object.assign({}, f, { [c.by]: v })); return r; });
+      const tot = { k: 'Total' }; for (const id of c.metrics) tot[id] = E.metric(id, f);
+      const cols = [{ k: 'k', label: (K().dims[c.by] || {}).label || c.by }].concat(c.metrics.map((id) => ({ k: id, label: M[id].label, num: true, fmt: (r) => E.metricFmt(id, r[id]), csv: (r) => r[id] })));
+      const foot = `<tr>${cols.map((col, i) => `<td class="${i ? 'num' : ''}">${i ? E.metricFmt(col.k, tot[col.k]) : 'Total'}</td>`).join('')}</tr>`;
+      return `<div class="card"><h3>${esc(c.title || 'Breakdown')}</h3><div class="sub">${esc(c.sub || E.periodLabel(ctx.q.period || page.period || 'L12'))}</div>${U.table(cols, rows, { id: page.id + '-' + c.by, pageSize: 20, csv: true, sort: c.metrics[0], foot, go: (page.filters || []).includes(c.by) ? (r) => App.withQ(ctx, { [c.by]: r.k }) : null })}</div>`;
+    }
+    if (c.kind === 'note') return `<div class="card"><h3>${esc(c.title || 'Note')}</h3><div class="prose">${live(c.html)}</div></div>`;
+    return `<div class="card">Unknown chart kind "${esc(c.kind)}"</div>`;
+  }
+  function layout(cards, cols) { return `<div class="grid ${cols === 1 ? '' : 'g2'}" style="margin-top:16px">${cards.join('')}</div>`; }
+
+  // ---------- overview ----------
+  T.overview = {
+    render(page, ctx) {
+      const D = E.load(), runs = D.ops.runs || [], last = runs[0];
+      const rules = E.runRules(), warn = rules.filter((r) => r.status === 'warn').length, fail = rules.filter((r) => r.status === 'fail').length;
+      const f = filterOf(page, ctx), pr = priorOf(page, ctx);
+      const ring = last ? (last.status === 'failed' ? 'fail' : last.status === 'warning' || warn ? 'warn' : 'ok') : warn ? 'warn' : 'ok';
+      const pipePage = K().pages.find((p) => p.type === 'pipeline'), dqPage = K().pages.find((p) => p.type === 'quality');
+      const status = `<div class="big-status"><div class="ring ${ring}">${ring === 'ok' ? '✓' : ring === 'warn' ? '!' : '✕'}</div><div><h2>${last ? (last.status === 'failed' ? 'Last run failed' : 'Data is ready, ' + (warn ? warn + ' warning' + (warn > 1 ? 's' : '') + ' open' : 'no open warnings')) : 'Data loaded'}</h2><span class="muted">Data as of ${esc(E.dayLabel(K().meta.asOf))}</span></div>
+        <div class="meta">${last ? `<div>Last run<b>${esc(last.start.replace('T', ' ').slice(0, 16))} UTC</b></div><div>Duration<b>${E.fmt.dur(last.durationSec)}</b></div>` : ''}<div>Data quality<b>${rules.length - warn - fail} of ${rules.length} rules pass</b></div></div></div>`;
+      const kpis = `<div class="grid ${kgrid((page.kpis || []).length)}" style="margin-top:16px">${(page.kpis || []).map((id) => kpiCard(id, f, pr)).join('')}</div>`;
+      const att = [];
+      if (last && last.status === 'failed') att.push(['crit', 'Last pipeline run failed', last.stages.find((s) => s.status === 'failed')?.msg || 'See the run log', pipePage ? `#/${pipePage.id}?d=run:${last.id}` : null]);
+      for (const r of rules.filter((x) => x.status === 'warn' || x.status === 'fail')) att.push([r.status === 'fail' ? 'crit' : 'warn', `${r.id}: ${r.name}`, `${E.fmt.num(r.failed)} of ${E.fmt.num(r.checked)} rows. ${r.owner ? 'Owner: ' + r.owner + '.' : ''}`, dqPage ? `#/${dqPage.id}?d=rule:${r.id}` : null]);
+      for (const a of K().attention ? K().attention(E) : []) att.push(a);
+      const attention = `<div class="card"><h3>Needs attention</h3><div class="sub">Open items a person must look at</div><div class="stack">${att.length ? att.map(([lv, t, s, go]) => `<div class="alert ${lv}"${go ? ` data-go="${esc(go)}"` : ''}><div class="ic">${lv === 'crit' ? '✕' : lv === 'warn' ? '!' : 'i'}</div><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('') : '<div class="alert ok"><div class="ic">✓</div><div><b>Nothing open</b><span>All rules pass.</span></div></div>'}</div></div>`;
+      const charts = (page.charts || []).map((c) => chart(c, page, ctx, f));
+      return head(page) + status + kpis + `<div class="grid g21" style="margin-top:16px">${charts[0] || ''}${attention}</div>` + (charts.length > 1 ? layout(charts.slice(1)) : '');
+    },
+  };
+
+  // ---------- dashboard ----------
+  T.dashboard = {
+    render(page, ctx) {
+      const f = filterOf(page, ctx), pr = priorOf(page, ctx);
+      const look = page.look ? `<span class="pill" title="In your real build this page is made in ${esc(page.look)}">Built in ${esc(page.look)}</span>` : '';
+      const kpis = (page.kpis || []).length ? `<div class="grid ${kgrid(page.kpis.length)}">${page.kpis.map((id) => kpiCard(id, f, pr)).join('')}</div>` : '';
+      const charts = (page.charts || []).map((c) => chart(c, page, ctx, f));
+      const full = charts.filter((_, i) => (page.charts[i].wide)), half = charts.filter((_, i) => !page.charts[i].wide);
+      return head(page, look) + filterBar(page, ctx) + kpis + full.map((c) => `<div style="margin-top:16px">${c}</div>`).join('') + (half.length ? layout(half) : '');
+    },
+  };
+
+  // ---------- pipeline ----------
+  const stageBar = (stages, run, go) => `<div class="stagebar">${stages.map((s) => { const rs = run.stages.find((x) => x.id === s.id) || { status: 'pending' }; return `<div class="stg ${rs.status}"${go ? ` data-go="${esc(go)}"` : ''} title="${esc(s.desc || '')}"><b>${esc(s.name)}</b>${esc(s.tool || '')}<br><span class="muted">${rs.sec != null ? E.fmt.dur(rs.sec) : rs.status}</span>${rs.rows != null ? ` · ${E.fmt.num(rs.rows)} rows` : ''}</div>`; }).join('')}</div>`;
+  T.pipeline = {
+    render(page, ctx) {
+      const D = E.load(), stages = D.ops.stages || [], runs = D.ops.runs || [];
+      if (!runs.length) return head(page) + '<div class="card">No pipeline runs in this kit.</div>';
+      const cur = App.sim ? App.sim.run : runs[0];
+      const ok = runs.filter((r) => r.status !== 'failed').length;
+      const top = `<div class="card"><h3>${App.sim ? 'Run in progress' : 'Latest run'} <span class="sp"></span>${U.badge(cur.status)}</h3><div class="sub">${esc(cur.id)} · ${esc(cur.trigger)} · started ${esc(cur.start.replace('T', ' ').slice(0, 16))} UTC</div>${stageBar(stages, cur, App.sim ? null : App.withQ(ctx, { d: 'run:' + cur.id }))}</div>`;
+      const durs = runs.slice(0, 30).reverse().map((r) => ({ label: r.start.slice(5, 10), value: r.durationSec / 60, color: r.status === 'failed' ? 'var(--crit)' : r.status === 'warning' ? 'var(--warn)' : 'var(--s1)', tip: U.tipRows(r.id, [[null, 'Status', r.status], [null, 'Duration', E.fmt.dur(r.durationSec)]]), go: App.withQ(ctx, { d: 'run:' + r.id }) }));
+      const stats = `<div class="grid g4" style="margin-top:16px"><div class="card kpi"><div class="l">Runs (last 30)</div><div class="v">${Math.min(30, runs.length)}</div></div><div class="card kpi"><div class="l">Success rate</div><div class="v">${E.fmt.pct(ok / runs.length)}</div></div><div class="card kpi"><div class="l">Median duration</div><div class="v">${E.fmt.dur([...runs].map((r) => r.durationSec).sort((a, b) => a - b)[Math.floor(runs.length / 2)])}</div></div><div class="card kpi"><div class="l">Schedule</div><div class="v" style="font-size:18px;margin-top:10px">${esc(D.ops.schedule || 'Daily')}</div></div></div>`;
+      const chartCard = `<div class="card" style="margin-top:16px"><h3>Run duration (minutes)</h3><div class="sub">Red = failed, amber = finished with warnings. Click a bar for the run log.</div>${U.cols(durs, { yFmt: (v) => v.toFixed(0) })}</div>`;
+      const cols = [{ k: 'id', label: 'Run', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'start', label: 'Started (UTC)', fmt: (r) => esc(r.start.replace('T', ' ').slice(0, 16)) }, { k: 'trigger', label: 'Trigger' }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status) }, { k: 'durationSec', label: 'Duration', num: true, fmt: (r) => E.fmt.dur(r.durationSec) }, { k: 'rows', label: 'Rows loaded', num: true, fmt: (r) => E.fmt.num(r.rows) }];
+      const hist = `<div class="card" style="margin-top:16px"><h3>Run history</h3><div class="sub">Click a run to see each stage and the log</div>${U.table(cols, runs, { id: 'runs', pageSize: 10, go: (r) => App.withQ(ctx, { d: 'run:' + r.id }) })}</div>`;
+      const stageCols = [{ k: 'name', label: 'Stage' }, { k: 'tool', label: 'Tool' }, { k: 'desc', label: 'What it does' }];
+      const stageCard = `<div class="card" style="margin-top:16px"><h3>Stages</h3><div class="sub">What each step of the pipeline does</div>${U.table(stageCols, stages, { id: 'stages', pageSize: 20 })}</div>`;
+      return head(page) + top + stats + chartCard + hist + stageCard;
+    },
+  };
+  App.drawers.run = (id) => {
+    const D = E.load(), run = (D.ops.runs || []).find((r) => r.id === id); if (!run) return '<p>Run not found.</p>';
+    const log = (run.log || []).map(([t, lv, msg]) => `<div><span class="t">${esc(t)}</span> <span class="${lv}">${esc(lv)}</span> ${esc(msg)}</div>`).join('');
+    return `<h2>${esc(run.id)}</h2><p class="muted">${esc(run.trigger)} · ${U.badge(run.status)}</p><dl class="kv"><dt>Started</dt><dd>${esc(run.start.replace('T', ' '))} UTC</dd><dt>Duration</dt><dd>${E.fmt.dur(run.durationSec)}</dd><dt>Rows loaded</dt><dd>${E.fmt.num(run.rows)}</dd></dl>${stageBar(D.ops.stages, run)}<h3 style="margin:18px 0 8px">Log</h3><div class="log">${log || 'No log lines.'}</div>`;
+  };
+  App.runPipeline = function () {
+    if (App.sim) return;
+    const D = E.load(), stages = D.ops.stages || [], runs = D.ops.runs || []; if (!stages.length) return;
+    const pipe = K().pages.find((p) => p.type === 'pipeline');
+    const warn = E.runRules().some((r) => r.status === 'warn');
+    const now = new Date(), start = now.toISOString().slice(0, 19);
+    const base = runs.find((r) => r.status !== 'failed') || runs[0];
+    const run = { id: 'run-manual-' + String(runs.length + 1).padStart(3, '0'), start, trigger: 'Manual (preview)', status: 'running', durationSec: 0, rows: base.rows, stages: [], log: [] };
+    App.sim = { run, i: 0 }; location.hash = '#/' + pipe.id;
+    const tick = () => {
+      const s = stages[App.sim.i];
+      if (!s) { run.status = warn ? 'warning' : 'success'; run.log.push([start.slice(11), warn ? 'WARN' : 'INFO', warn ? 'Finished with data quality warnings. See the Data quality page.' : 'Finished successfully.']); runs.unshift(run); App.sim = null; App.go(App.hash(pipe.id, '', { d: 'run:' + run.id })); return; }
+      const b = base.stages.find((x) => x.id === s.id) || { sec: 30, rows: null };
+      const st = s.quality && warn ? 'warning' : 'success';
+      run.stages.push({ id: s.id, status: st, sec: b.sec, rows: b.rows });
+      run.durationSec += b.sec;
+      run.log.push([start.slice(11), st === 'warning' ? 'WARN' : 'INFO', `${s.name}: ${st === 'warning' ? 'completed with warnings' : 'completed'}${b.rows != null ? ', ' + E.fmt.num(b.rows) + ' rows' : ''}`]);
+      App.sim.i++; App.render(); setTimeout(tick, 550);
+    };
+    App.render(); setTimeout(tick, 400);
+  };
+
+  // ---------- data quality ----------
+  T.quality = {
+    render(page, ctx) {
+      const rules = E.runRules();
+      const n = (s) => rules.filter((r) => r.status === s).length;
+      const kp = `<div class="grid g4"><div class="card kpi"><div class="l">Rules</div><div class="v">${rules.length}</div></div><div class="card kpi"><div class="l">Pass</div><div class="v" style="color:var(--good-ink)">${n('pass')}</div></div><div class="card kpi"><div class="l">Warnings</div><div class="v" style="color:var(--warn-ink)">${n('warn')}</div></div><div class="card kpi"><div class="l">Failures</div><div class="v" style="color:var(--crit-ink)">${n('fail')}</div></div></div>`;
+      const cols = [{ k: 'id', label: 'Rule', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'name', label: 'Check' }, { k: 'table', label: 'Table', fmt: (r) => `<span class="mono">${esc(r.table)}</span>` }, { k: 'kind', label: 'Type' }, { k: 'severity', label: 'Severity' }, { k: 'checked', label: 'Rows checked', num: true, fmt: (r) => E.fmt.num(r.checked) }, { k: 'failed', label: 'Rows failing', num: true, fmt: (r) => E.fmt.num(r.failed) }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status) }];
+      return head(page) + kp + `<div class="card" style="margin-top:16px"><h3>Rules</h3><div class="sub">Each rule runs against the generated data every time the page loads. Click a rule for the failing rows.</div>${U.table(cols, rules, { id: 'rules', pageSize: 25, search: ['id', 'name', 'table'], sort: 'failed', go: (r) => App.withQ(ctx, { d: 'rule:' + r.id }) })}</div>`;
+    },
+  };
+  App.drawers.rule = (id) => {
+    const r = E.runRules().find((x) => x.id === id); if (!r) return '<p>Rule not found.</p>';
+    const keys = r.sample.length ? Object.keys(r.sample[0]).slice(0, 9) : [];
+    const tbl = r.sample.length ? `<div class="tw"><table><thead><tr>${keys.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${r.sample.map((row) => `<tr>${keys.map((k) => `<td>${esc(row[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">No failing rows.</p>';
+    return `<h2>${esc(r.id)}: ${esc(r.name)}</h2><p>${U.badge(r.status)}</p><dl class="kv"><dt>Table</dt><dd class="mono">${esc(r.table)}</dd><dt>Type</dt><dd>${esc(r.kind || '')}</dd><dt>Severity</dt><dd>${esc(r.severity)}</dd><dt>Owner</dt><dd>${esc(r.owner || '–')}</dd><dt>Rows failing</dt><dd>${E.fmt.num(r.failed)} of ${E.fmt.num(r.checked)}</dd></dl><div class="prose">${live(r.why || '')}</div>${r.sql ? `<pre class="sql">${esc(r.sql)}</pre>` : ''}<h3 style="margin:18px 0 8px">Failing rows (first 25)</h3>${tbl}`;
+  };
+
+  // ---------- lineage ----------
+  T.lineage = {
+    render(page, ctx) {
+      const L = E.load().ops.lineage || { nodes: [], edges: [] };
+      const layers = page.layers || [...new Set(L.nodes.map((n) => n.layer))];
+      const colW = 210, rowH = 54, nodeW = 170, nodeH = 38, pad = 20;
+      const pos = {};
+      let maxRows = 0;
+      layers.forEach((ly, ci) => { const ns = L.nodes.filter((n) => n.layer === ly); maxRows = Math.max(maxRows, ns.length); ns.forEach((n, ri) => { pos[n.id] = { x: pad + ci * colW, y: 40 + ri * rowH }; }); });
+      const W = pad * 2 + layers.length * colW, H = 50 + maxRows * rowH;
+      const sel = ctx.q.sel;
+      const up = new Set(), down = new Set();
+      if (sel) { const walk = (id, dir, set) => { for (const [a, b] of L.edges) { const nx = dir === 'up' ? (b === id ? a : null) : a === id ? b : null; if (nx && !set.has(nx)) { set.add(nx); walk(nx, dir, set); } } }; walk(sel, 'up', up); walk(sel, 'down', down); }
+      let svg = layers.map((ly, ci) => `<text x="${pad + ci * colW}" y="22" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;fill:var(--ink-3)">${esc(ly)}</text>`).join('');
+      for (const [a, b] of L.edges) { const p = pos[a], q = pos[b]; if (!p || !q) continue; const x1 = p.x + nodeW, y1 = p.y + nodeH / 2, x2 = q.x, y2 = q.y + nodeH / 2, mx = (x1 + x2) / 2; const cls = !sel ? '' : (a === sel || down.has(a)) && (b === sel || down.has(b)) ? 'down' : (b === sel || up.has(b)) && (a === sel || up.has(a)) ? 'up' : 'dim'; svg += `<path class="ln-edge ${cls}" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`; }
+      for (const n of L.nodes) { const p = pos[n.id]; if (!p) continue; const cls = !sel ? '' : n.id === sel ? 'sel' : up.has(n.id) || down.has(n.id) ? '' : 'dim'; svg += `<g class="ln-node ${cls}" data-go="${esc(App.withQ(ctx, { sel: n.id, d: 'node:' + n.id }))}"><rect class="b" x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="8"/><text x="${p.x + 10}" y="${p.y + 16}">${esc(n.name.length > 22 ? n.name.slice(0, 21) + '…' : n.name)}</text><text class="k" x="${p.x + 10}" y="${p.y + 30}">${esc(n.kind || '')}</text></g>`; }
+      return head(page, sel ? `<button class="btn" data-go="${esc(App.withQ(ctx, { sel: null, d: null }))}">Clear selection</button>` : '') + `<div class="legend" style="margin-bottom:10px"><span><i style="background:var(--s2)"></i>Upstream (feeds the selected node)</span><span><i style="background:var(--s1)"></i>Downstream (affected if it breaks)</span></div><div class="lineage-wrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
+    },
+  };
+  App.drawers.node = (id) => {
+    const D = E.load(), L = D.ops.lineage, n = L.nodes.find((x) => x.id === id); if (!n) return '<p>Not found.</p>';
+    const ups = L.edges.filter(([, b]) => b === id).map(([a]) => a), downs = L.edges.filter(([a]) => a === id).map(([, b]) => b);
+    const nm = (x) => (L.nodes.find((k) => k.id === x) || { name: x }).name;
+    const rows = n.table && D.tables[n.table] ? D.tables[n.table].length : n.rows;
+    return `<h2>${esc(n.name)}</h2><p class="muted">${esc(n.kind || '')} · ${esc(n.layer)}</p><div class="prose">${live(n.desc || '')}</div><dl class="kv">${rows != null ? `<dt>Rows</dt><dd>${E.fmt.num(rows)}</dd>` : ''}${n.owner ? `<dt>Owner</dt><dd>${esc(n.owner)}</dd>` : ''}<dt>Reads from</dt><dd>${ups.map(nm).map(esc).join(', ') || '–'}</dd><dt>Feeds</dt><dd>${downs.map(nm).map(esc).join(', ') || '–'}</dd></dl>${n.sql ? `<h3 style="margin:14px 0 4px">Code</h3><pre class="sql">${esc(n.sql)}</pre>` : ''}`;
+  };
+
+  // ---------- model (data science) ----------
+  function auc(scores) {
+    const s = [...scores].sort((a, b) => a.p - b.p); let rank = 0, sumPos = 0, nPos = 0, nNeg = 0;
+    for (let i = 0; i < s.length; ) { let j = i; while (j < s.length && s[j].p === s[i].p) j++; const avg = (i + 1 + j) / 2; for (let k = i; k < j; k++) { if (s[k].y) { sumPos += avg; nPos++; } else nNeg++; } i = j; rank = j; }
+    return nPos && nNeg ? (sumPos - (nPos * (nPos + 1)) / 2) / (nPos * nNeg) : null;
+  }
+  T.model = {
+    render(page, ctx) {
+      const md = (E.load().ops.models || {})[page.model]; if (!md) return head(page) + '<div class="card">Model not found in the generator output.</div>';
+      const t = Number(ctx.q.t || md.threshold || 0.5);
+      const S = md.scores, n = S.length, pos = S.filter((s) => s.y).length;
+      let tp = 0, fp = 0, fn = 0, tn = 0; for (const s of S) { const pr = s.p >= t; if (pr && s.y) tp++; else if (pr) fp++; else if (s.y) fn++; else tn++; }
+      const A = auc(S);
+      const sorted = [...S].sort((a, b) => b.p - a.p), dec = [];
+      for (let d = 0; d < 10; d++) { const part = sorted.slice(Math.floor((d * n) / 10), Math.floor(((d + 1) * n) / 10)); const rate = part.filter((s) => s.y).length / part.length; dec.push({ d: d + 1, n: part.length, rate, lift: rate / (pos / n), minP: part[part.length - 1].p }); }
+      const thr = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5].map((v) => [String(v), 'Threshold ' + v]);
+      const sel = `<label class="fl"><span>Flag when score ≥</span><select class="search" data-sel>${thr.map(([v, l]) => `<option value="${esc(App.withQ(ctx, { t: v }))}" ${Number(v) === t ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
+      const k = (l, v, s) => `<div class="card kpi"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(s || '')}</div></div>`;
+      const kp = `<div class="grid g5">${k('AUC', E.fmt.dec(A, 3), '0.5 = guessing, 1.0 = perfect')}${k('Base rate', E.fmt.pct(pos / n), md.target)}${k('Precision', E.fmt.pct(tp / (tp + fp || 1)), 'Of flagged, share that were positive')}${k('Recall', E.fmt.pct(tp / (tp + fn || 1)), 'Of positives, share that were flagged')}${k('Flagged', E.fmt.pct((tp + fp) / n), E.fmt.num(tp + fp) + ' of ' + E.fmt.num(n))}</div>`;
+      const cm = `<div class="card"><h3>Confusion matrix</h3><div class="sub">Test set, ${E.fmt.num(n)} rows, threshold ${t}</div><table><thead><tr><th></th><th class="num">Predicted yes</th><th class="num">Predicted no</th></tr></thead><tbody><tr><td><b>Actual yes</b></td><td class="num">${E.fmt.num(tp)}</td><td class="num">${E.fmt.num(fn)}</td></tr><tr><td><b>Actual no</b></td><td class="num">${E.fmt.num(fp)}</td><td class="num">${E.fmt.num(tn)}</td></tr></tbody></table><p class="muted" style="font-size:12.5px">Raising the threshold flags fewer rows: precision usually rises and recall falls. The business decides the trade-off, not the model.</p></div>`;
+      const fi = `<div class="card"><h3>What drives the score</h3><div class="sub">Relative importance of each input</div>${U.hbars(md.features.map((f, i) => ({ label: f.name, value: f.importance, text: E.fmt.pct(f.importance, 0), color: U.SC[0], tip: f.note ? U.tipRows(f.name, [[null, 'Note', f.note]]) : null })), { fmt: (v) => E.fmt.pct(v, 0) })}</div>`;
+      const lift = `<div class="card"><h3>Lift by score decile</h3><div class="sub">Decile 1 = the 10% of rows with the highest scores</div>${U.cols(dec.map((d) => ({ label: 'D' + d.d, value: d.lift, tip: U.tipRows('Decile ' + d.d, [[null, 'Positive rate', E.fmt.pct(d.rate)], [null, 'Lift', E.fmt.dec(d.lift) + '×'], [null, 'Lowest score', E.fmt.dec(d.minP, 3)]]) })), { yFmt: (v) => v.toFixed(1) + '×' })}</div>`;
+      const notes = md.notes ? `<div class="card"><h3>Read before trusting this model</h3><div class="prose">${live(md.notes)}</div></div>` : '';
+      return head(page, sel) + `<p class="muted" style="margin-top:-8px">${esc(md.desc || '')}</p>` + kp + layout([cm, fi, lift, notes].filter(Boolean));
+    },
+  };
+
+  // ---------- data explorer ----------
+  T.explorer = {
+    render(page, ctx) {
+      const D = E.load(), meta = K().tables || {};
+      const names = page.tables || Object.keys(D.tables);
+      const cur = ctx.sub && names.includes(ctx.sub) ? ctx.sub : names[0];
+      const rows = D.tables[cur] || [], m = meta[cur] || {};
+      const keys = rows.length ? Object.keys(rows[0]) : [];
+      const tabs = `<div class="tabs">${names.map((nm) => `<a href="${esc(App.hash(page.id, nm))}" class="${nm === cur ? 'on' : ''}">${esc(nm)} <span class="muted">${E.fmt.num((D.tables[nm] || []).length)}</span></a>`).join('')}</div>`;
+      const dict = keys.map((k) => ({ col: k, desc: (m.columns || {})[k] || '', ex: rows[0][k] }));
+      const info = `<div class="card"><h3 class="mono">${esc(cur)}</h3><div class="sub">${esc(m.desc || '')}${m.grain ? ' Grain: ' + esc(m.grain) + '.' : ''}</div>${U.table([{ k: 'col', label: 'Column', fmt: (r) => `<span class="mono">${esc(r.col)}</span>` }, { k: 'desc', label: 'Meaning' }, { k: 'ex', label: 'Example' }], dict, { id: 'dict-' + cur, pageSize: 40 })}</div>`;
+      const cols = keys.map((k) => ({ k, label: k, num: typeof rows[0][k] === 'number', fmt: (r) => esc(typeof r[k] === 'number' && !Number.isInteger(r[k]) ? r[k].toFixed(2) : r[k]) }));
+      const data = `<div class="card" style="margin-top:16px"><h3>Rows</h3><div class="sub">Search, sort and export. This is the same data your real build loads.</div>${U.table(cols, rows, { id: 'ex-' + cur, pageSize: 15, search: keys.slice(0, 6), csv: true })}</div>`;
+      return head(page) + tabs + info + data;
+    },
+  };
+
+  // ---------- metric dictionary ----------
+  T.metrics = {
+    render(page, ctx) {
+      const M = K().metrics, ids = page.metrics || Object.keys(M);
+      const f = { months: E.periodMonths('L12') };
+      const rows = ids.map((id) => ({ id, label: M[id].label, def: M[id].definition || '', v: E.metric(id, f), trap: M[id].trap ? 'Yes' : '' }));
+      const cols = [{ k: 'label', label: 'Metric', fmt: (r) => `<b>${esc(r.label)}</b>` }, { k: 'def', label: 'Definition' }, { k: 'v', label: 'Last 12 months', num: true, fmt: (r) => E.metricFmt(r.id, r.v) }, { k: 'trap', label: 'Has a trap', fmt: (r) => (r.trap ? U.badge('warn', 'Trap') : '') }];
+      return head(page) + `<div class="card">${U.table(cols, rows, { id: 'metrics', pageSize: 40, search: ['label', 'def'], go: (r) => App.withQ(ctx, { d: 'metric:' + r.id }) })}</div>`;
+    },
+  };
+  App.drawers.metric = (id) => {
+    const m = K().metrics[id]; if (!m) return '<p>Unknown metric.</p>';
+    const months = E.allMonths.slice(-24), vals = months.map((mm) => E.metric(id, { months: [mm] }));
+    const tbl = `<div class="tw"><table><thead><tr><th>Month</th><th class="num">${esc(m.label)}</th></tr></thead><tbody>${months.map((mm, i) => `<tr><td>${E.monthLong(mm)}</td><td class="num">${E.metricFmt(id, vals[i])}</td></tr>`).reverse().join('')}</tbody></table></div>`;
+    return `<h2>${esc(m.label)}</h2><p class="muted">${esc(m.owner ? 'Owner: ' + m.owner : '')}</p><div class="prose"><p>${live(m.definition || '')}</p>${m.formula ? `<p><b>Formula.</b> <span class="mono">${esc(m.formula)}</span></p>` : ''}${m.basis ? `<p><b>Basis.</b> ${live(m.basis)}</p>` : ''}${m.trap ? `<div class="alert warn" style="margin:10px 0"><div class="ic">!</div><div><b>Trap</b><span>${live(m.trap)}</span></div></div>` : ''}</div><div class="card" style="margin:12px 0">${U.line(months.map(E.monthLabel), [{ name: m.label, color: 'var(--s1)', pts: vals, fmt: (v) => E.metricFmt(id, v) }], { yFmt: (v) => E.metricFmt(id, v), h: 180, area: true })}</div>${tbl}`;
+  };
+
+  // ---------- verification ----------
+  T.checks = {
+    render(page) {
+      const checks = E.runChecks(), key = E.answerKey();
+      const pass = checks.filter((c) => c.pass).length;
+      const ring = pass === checks.length ? 'ok' : 'fail';
+      const st = `<div class="big-status"><div class="ring ${ring}">${ring === 'ok' ? '✓' : '✕'}</div><div><h2>${pass} of ${checks.length} integrity checks pass</h2><span class="muted">The same checks run in tools/export-kit.js on every export.</span></div></div>`;
+      const cc = [{ k: 'id', label: 'Check', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'name', label: 'What it proves' }, { k: 'detail', label: 'Result' }, { k: 'pass', label: 'Status', fmt: (r) => U.badge(r.pass ? 'pass' : 'fail') }];
+      const kc = [{ k: 'label', label: 'Figure' }, { k: 'period', label: 'Period' }, { k: 'filter', label: 'Filter', fmt: (r) => (r.filter ? esc(Object.entries(r.filter).map(([a, b]) => a + ' = ' + b).join(', ')) : 'None') }, { k: 'shown', label: 'Expected value', num: true, fmt: (r) => `<b>${esc(r.shown)}</b>` }, { k: 'value', label: 'Exact', num: true, fmt: (r) => `<span class="mono">${esc(typeof r.value === 'number' ? (Number.isInteger(r.value) ? r.value : r.value.toFixed(4)) : r.value)}</span>`, csv: (r) => r.value }];
+      return head(page) + st + `<div class="card" style="margin-top:16px"><h3>Integrity checks</h3><div class="sub">Prove the generated data hangs together before anyone builds on it</div>${U.table(cc, checks, { id: 'checks', pageSize: 30 })}</div>` + `<div class="card" style="margin-top:16px"><h3>Answer key for your build</h3><div class="sub">Your real pipeline, model or dashboard must reproduce these figures. Compare to the exact value: a difference larger than rounding means something in your build differs.</div>${U.table(kc, key, { id: 'answer', pageSize: 40, csv: true })}</div>`;
+    },
+  };
+
+  // ---------- semantic model (the model behind the warehouse and dashboards) ----------
+  /* KIT.semantic = { tool, language, desc,
+       tables: [{ name, role: 'fact'|'dimension', grain, key, desc }],
+       relationships: [{ from, fromCol, to, toCol, card: 'many-to-one'|'one-to-one'|'many-to-many', active, note }],
+       measures: [{ metric, name?, folder, expression, format? }] }   metric = id in KIT.metrics (definition, formula, value) */
+  T.semantic = {
+    render(page, ctx) {
+      const S = K().semantic; if (!S) return head(page) + '<div class="card">No semantic model defined in this kit (KIT.semantic).</div>';
+      const D = E.load(), M = K().metrics, tab = ctx.sub || 'diagram';
+      const tabs = `<div class="tabs">${[['diagram', 'Diagram'], ['measures', `Measures (${S.measures.length})`], ['tables', `Tables (${S.tables.length})`], ['relationships', `Relationships (${S.relationships.length})`]].map(([id, t]) => `<a href="${esc(App.hash(page.id, id))}" class="${tab === id ? 'on' : ''}">${esc(t)}</a>`).join('')}</div>`;
+      const info = `<div class="row" style="margin:-6px 0 14px"><span class="pill">${esc(S.tool || 'Semantic model')}</span>${S.language ? `<span class="pill">Measures written in ${esc(S.language)}</span>` : ''}<span class="muted" style="font-size:12.5px">${esc(S.desc || '')}</span></div>`;
+      let body = '';
+      if (tab === 'diagram') {
+        const facts = S.tables.filter((t) => t.role === 'fact'), dims = S.tables.filter((t) => t.role !== 'fact');
+        const bw = 210, bh = 62, W = 860, colX = { L: 20, C: (W - bw) / 2, R: W - bw - 20 }, pos = {};
+        facts.forEach((t, i) => { pos[t.name] = { x: colX.C, y: 30 + i * 170 }; });
+        const left = dims.filter((_, i) => i % 2 === 0), right = dims.filter((_, i) => i % 2 === 1);
+        const H = Math.max(30 + facts.length * 170, 30 + Math.max(left.length, right.length) * 100) + 10;
+        left.forEach((t, i) => { pos[t.name] = { x: colX.L, y: 20 + i * 100 }; });
+        right.forEach((t, i) => { pos[t.name] = { x: colX.R, y: 20 + i * 100 }; });
+        let svg = '';
+        for (const r of S.relationships) {
+          const a = pos[r.from], b = pos[r.to]; if (!a || !b) continue;
+          const ax = a.x + (b.x > a.x ? bw : b.x < a.x ? 0 : bw / 2), ay = a.y + (b.x === a.x ? (b.y > a.y ? bh : 0) : bh / 2);
+          const bx = b.x + (a.x > b.x ? bw : a.x < b.x ? 0 : bw / 2), by = b.y + (b.x === a.x ? (b.y > a.y ? 0 : bh) : bh / 2);
+          const many = r.card === 'one-to-one' ? '1' : '*', one = r.card === 'many-to-many' ? '*' : '1';
+          svg += `<g data-tip="${esc(U.tipRows(r.from + ' → ' + r.to, [[null, 'Join', `${r.fromCol} = ${r.toCol}`], [null, 'Cardinality', r.card], [null, 'Active', r.active === false ? 'No (used only when a measure asks for it)' : 'Yes']]) + (r.note ? '<div class="muted">' + esc(r.note) + '</div>' : ''))}"><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--axis)" stroke-width="2"${r.active === false ? ' stroke-dasharray="6 5"' : ''}/><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="transparent" stroke-width="12"/><text x="${ax + (bx - ax) * 0.12}" y="${ay + (by - ay) * 0.12 - 5}" style="font-weight:700;fill:var(--ink-2)">${many}</text><text x="${ax + (bx - ax) * 0.88}" y="${ay + (by - ay) * 0.88 - 5}" style="font-weight:700;fill:var(--ink-2)">${one}</text></g>`;
+        }
+        for (const t of S.tables) {
+          const p = pos[t.name], rows = (D.tables[t.name] || []).length, fact = t.role === 'fact';
+          svg += `<g class="ln-node" data-go="${esc(App.hash(page.id, 'tables', { d: 'stable:' + t.name }))}"><rect class="b" x="${p.x}" y="${p.y}" width="${bw}" height="${bh}" rx="10" style="${fact ? 'fill:var(--accent-wash);stroke:var(--accent)' : ''}"/><text x="${p.x + 12}" y="${p.y + 22}" style="font-weight:650">${esc(t.name)}</text><text class="k" x="${p.x + 12}" y="${p.y + 38}">${fact ? 'Fact' : 'Dimension'} · ${E.fmt.num(rows)} rows</text><text class="k" x="${p.x + 12}" y="${p.y + 52}">Key: ${esc(t.key || '')}</text></g>`;
+        }
+        body = `<div class="card"><h3>How the tables connect</h3><div class="sub">Facts (shaded) hold the events to add up; dimensions describe them. * = many, 1 = one. Dashed = inactive relationship. Hover a line for the join; click a table for its detail.</div><div class="lineage-wrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%">${svg}</svg></div></div>
+          <div class="card" style="margin-top:16px"><h3>Measures by folder</h3><div class="sub">Every KPI on the dashboards is one of these measures. Click a measure for its definition and history.</div>${folders(S, M)}</div>`;
+      } else if (tab === 'measures') {
+        const f = { months: E.periodMonths('L12') };
+        const rows = S.measures.map((m) => ({ id: m.metric, name: m.name || M[m.metric].label, folder: m.folder || '', expr: m.expression, desc: M[m.metric].definition || '', v: E.metric(m.metric, f) }));
+        const cols = [{ k: 'folder', label: 'Folder' }, { k: 'name', label: 'Measure', fmt: (r) => `<b>${esc(r.name)}</b>` }, { k: 'expr', label: `Formula (${S.language || 'expression'})`, fmt: (r) => `<code class="mono" style="white-space:pre-wrap">${esc(r.expr)}</code>` }, { k: 'desc', label: 'Description' }, { k: 'v', label: 'Last 12 months', num: true, fmt: (r) => E.metricFmt(r.id, r.v) }];
+        body = `<div class="card">${U.table(cols, rows, { id: 'sem-measures', pageSize: 50, search: ['name', 'folder', 'expr', 'desc'], go: (r) => App.withQ(ctx, { d: 'metric:' + r.id }) })}</div>`;
+      } else if (tab === 'tables') {
+        const rows = S.tables.map((t) => ({ name: t.name, role: t.role === 'fact' ? 'Fact' : 'Dimension', grain: t.grain || '', key: t.key || '', rows: (D.tables[t.name] || []).length, cols: (D.tables[t.name] || [{}])[0] ? Object.keys((D.tables[t.name] || [{}])[0]).length : 0, desc: t.desc || '' }));
+        const cols = [{ k: 'name', label: 'Table', fmt: (r) => `<span class="mono">${esc(r.name)}</span>` }, { k: 'role', label: 'Type' }, { k: 'grain', label: 'Grain (one row per…)' }, { k: 'key', label: 'Key', fmt: (r) => `<span class="mono">${esc(r.key)}</span>` }, { k: 'rows', label: 'Rows', num: true, fmt: (r) => E.fmt.num(r.rows) }, { k: 'cols', label: 'Columns', num: true }, { k: 'desc', label: 'What it holds' }];
+        body = `<div class="card">${U.table(cols, rows, { id: 'sem-tables', pageSize: 30, go: (r) => App.withQ(ctx, { d: 'stable:' + r.name }) })}</div>`;
+      } else {
+        const cols = [{ k: 'from', label: 'From (many side)', fmt: (r) => `<span class="mono">${esc(r.from)}.${esc(r.fromCol)}</span>` }, { k: 'to', label: 'To (one side)', fmt: (r) => `<span class="mono">${esc(r.to)}.${esc(r.toCol)}</span>` }, { k: 'card', label: 'Cardinality' }, { k: 'active', label: 'Active', fmt: (r) => (r.active === false ? U.badge('skipped', 'Inactive') : U.badge('ok', 'Active')) }, { k: 'note', label: 'Why' }];
+        body = `<div class="card">${U.table(cols, S.relationships, { id: 'sem-rel', pageSize: 30 })}<p class="muted" style="font-size:12.5px;margin-top:10px">Filters flow from the one side to the many side. Avoid many-to-many and two-way filters unless there is no other way; they make totals hard to explain.</p></div>`;
+      }
+      return head(page) + info + tabs + body;
+    },
+  };
+  function folders(S, M) {
+    const by = {}; for (const m of S.measures) (by[m.folder || 'Measures'] = by[m.folder || 'Measures'] || []).push(m);
+    const metricsPage = K().pages.find((p) => p.type === 'metrics');
+    return `<div class="grid g3">${Object.entries(by).map(([f, ms]) => `<div><div class="navgrp" style="padding-left:0;color:var(--ink-3)">📁 ${esc(f)}</div>${ms.map((m) => `<div class="alert info" style="margin-bottom:6px"${metricsPage ? ` data-go="${esc(App.hash(App.ctx.view, App.ctx.sub, { d: 'metric:' + m.metric }))}"` : ''}><div class="ic">Σ</div><div><b>${esc(m.name || M[m.metric].label)}</b><span class="mono">${esc(m.expression.length > 60 ? m.expression.slice(0, 59) + '…' : m.expression)}</span></div></div>`).join('')}</div>`).join('')}</div>`;
+  }
+  App.drawers.stable = (name) => {
+    const S = K().semantic, t = S.tables.find((x) => x.name === name), D = E.load(); if (!t) return '<p>Not found.</p>';
+    const rows = D.tables[name] || [], meta = (K().tables || {})[name] || {};
+    const cols = rows.length ? Object.keys(rows[0]) : [];
+    const rels = S.relationships.filter((r) => r.from === name || r.to === name);
+    const exp = K().pages.find((p) => p.type === 'explorer');
+    return `<h2 class="mono">${esc(name)}</h2><p class="muted">${t.role === 'fact' ? 'Fact table' : 'Dimension table'} · ${E.fmt.num(rows.length)} rows</p><div class="prose"><p>${esc(t.desc || meta.desc || '')}</p></div><dl class="kv"><dt>Grain</dt><dd>${esc(t.grain || meta.grain || '')}</dd><dt>Key</dt><dd class="mono">${esc(t.key || '')}</dd><dt>Relationships</dt><dd>${rels.map((r) => esc(`${r.from}.${r.fromCol} → ${r.to}.${r.toCol} (${r.card}${r.active === false ? ', inactive' : ''})`)).join('<br>') || '–'}</dd></dl><h3 style="margin:14px 0 6px">Columns</h3><div class="tw"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>${cols.map((c) => `<tr><td class="mono">${esc(c)}</td><td>${esc((meta.columns || {})[c] || '')}</td></tr>`).join('')}</tbody></table></div>${exp ? `<p style="margin-top:12px"><a href="${esc(App.hash(exp.id, name))}">Browse the rows in the data explorer ›</a></p>` : ''}`;
+  };
+
+  // ---------- learn, glossary, quiz ----------
+  T.learn = {
+    render(page) {
+      const S = (K().learn || {}).sections || {};
+      const ids = page.sections || Object.keys(S);
+      return head(page) + `<div class="stack" style="gap:16px">${ids.map((id) => S[id] ? `<div class="card prose"><h3>${esc(S[id].title)}</h3>${live(S[id].html)}</div>` : `<div class="card">Missing section ${esc(id)}</div>`).join('')}</div>`;
+    },
+  };
+  T.glossary = {
+    render(page) {
+      const G = (K().learn || {}).glossary || [];
+      return head(page) + `<div class="card">${U.table([{ k: 'term', label: 'Term', fmt: (r) => `<b>${esc(r.term)}</b>` }, { k: 'def', label: 'Meaning' }, { k: 'area', label: 'Area' }], G, { id: 'gloss', pageSize: 50, search: ['term', 'def', 'area'], sort: 'term', dir: 1 })}</div>`;
+    },
+  };
+  const QA = (App.quiz = {});
+  App.actions.quiz = (el) => { QA[el.dataset.q] = Number(el.dataset.o); App.render(); };
+  App.actions.quizReset = () => { for (const k of Object.keys(QA)) delete QA[k]; App.render(); };
+  T.quiz = {
+    render(page) {
+      const Q = (K().learn || {}).quiz || [];
+      const done = Q.filter((_, i) => QA[i] != null).length, right = Q.filter((q, i) => QA[i] === q.answer).length;
+      const items = Q.map((q, i) => {
+        const a = QA[i];
+        return `<div class="card"><h3>${i + 1}. ${esc(q.q)}</h3><div class="stack" style="margin-top:10px">${q.options.map((o, j) => { const cls = a == null ? '' : j === q.answer ? 'ok' : j === a ? 'crit' : ''; return `<button class="alert ${cls}" data-act="quiz" data-q="${i}" data-o="${j}" style="text-align:left;width:100%"${a != null ? ' disabled' : ''}><div class="ic">${String.fromCharCode(65 + j)}</div><div><b style="font-weight:500">${esc(o)}</b></div></button>`; }).join('')}</div>${a != null ? `<p class="${a === q.answer ? '' : ''}" style="margin:10px 0 0"><b>${a === q.answer ? 'Correct.' : 'Not quite.'}</b> ${live(q.why || '')}</p>` : ''}</div>`;
+      }).join('');
+      return head(page, `<span class="pill">${right} of ${done} correct · ${Q.length} questions</span><button class="btn" data-act="quizReset">Start again</button>`) + `<div class="stack" style="gap:16px">${items}</div>`;
+    },
+  };
+})();
+
+</script>
+<script>
+/* js/engine/tour.js */
+/* Preview engine guided tour: a Next / Back walkthrough of the whole preview, with a spotlight on each part.
+ * Adapted from the Claims360 Health console tours. Do not edit per kit.
+ * A kit defines its tour in KIT.tour = { title, intro, steps: [{ page, q?, sel?, text?, title, body }] }.
+ *   page: page id to open; q: optional query (e.g. { d: 'rule:DQ-06' } opens a drawer); sel: CSS selector to highlight;
+ *   text: only highlight an element whose heading contains this text; body may use {{metric:...}} placeholders.
+ * Without KIT.tour, a default tour is built: one step per page, using the page's title and intro. */
+(function () {
+  const E = globalThis.ENGINE, U = globalThis.UI, App = U.App, esc = U.esc;
+  const K = () => globalThis.KIT;
+  const key = () => 'kit-tour-seen-' + (K().meta.company || 'kit').replace(/\W+/g, '-').toLowerCase();
+
+  const TYPE_TEXT = {
+    overview: 'The first screen of the day: platform status, the headline numbers with their change, and what needs attention.',
+    dashboard: 'A report page. Change the period and filters at the top; click a bar to filter the whole page.',
+    pipeline: 'The pipeline monitor: every scheduled run, each stage, and the log. Press "Run pipeline" to watch one run.',
+    quality: 'Data quality rules checked against the data. Click a rule to see the rows that fail it.',
+    lineage: 'Where every table and report gets its data. Click a box to trace it upstream and downstream.',
+    semantic: 'The model behind the dashboards: tables, relationships and every measure with its formula.',
+    model: 'A predictive model built on the same data, with how well it performs.',
+    explorer: 'The tables themselves, with a column dictionary. This is the data your real build loads.',
+    metrics: 'Every number defined once: formula, basis and the trap to avoid.',
+    checks: 'The checks that prove the data hangs together, and the answer key your real build must match.',
+    learn: 'Reading material for your first weeks in the role.',
+    glossary: 'The words you will hear in meetings, explained.',
+    quiz: 'Check you can explain the numbers, not just find them.',
+  };
+
+  function steps() {
+    const T = K().tour;
+    if (T && T.steps && T.steps.length) return T.steps;
+    const s = [];
+    for (const p of K().pages) {
+      if (p.hidden) continue;
+      if (['learn', 'glossary', 'quiz'].includes(p.type) && s.some((x) => x._learn)) continue; // one stop for the reading pages
+      s.push({ page: p.id, sel: '.ph', title: ['learn', 'glossary', 'quiz'].includes(p.type) ? 'Reading, glossary and quiz' : p.title, body: (p.intro ? p.intro.replace(/<[^>]+>/g, '') + ' ' : '') + (TYPE_TEXT[p.type] || ''), _learn: ['learn', 'glossary', 'quiz'].includes(p.type) });
+    }
+    return s;
+  }
+  const box = () => { let b = document.getElementById('tour'); if (!b) { b = document.createElement('div'); b.id = 'tour'; document.body.appendChild(b); } return b; };
+  const markSeen = () => { try { localStorage.setItem(key(), '1'); } catch (_) {} };
+  const seen = () => { try { return localStorage.getItem(key()) === '1'; } catch (_) { return false; } };
+
+  function find(st) {
+    if (!st.sel) return null;
+    let els = [...document.querySelectorAll(st.sel)];
+    if (st.text) els = els.filter((e) => { const h = e.querySelector('h1,h2,h3'); return !!h && h.textContent.includes(st.text); });
+    return els[0] || null;
+  }
+  const route = (st) => App.hash(st.page, st.sub || '', st.q || {});
+
+  App.tour = null;
+  App.startTour = function () {
+    closeWelcome();
+    App.tour = { steps: steps(), i: 0 };
+    go();
+  };
+  function endTour(done) {
+    App.tour = null; box().innerHTML = ''; markSeen();
+    if (done) finish();
+  }
+  function go() {
+    const t = App.tour; if (!t) return; const st = t.steps[t.i];
+    if (App.parse().hash !== route(st)) { App._tourNav = true; location.hash = route(st); return; }
+    setTimeout(place, 30);
+  }
+  function place() {
+    const t = App.tour; if (!t) return;
+    const st = t.steps[t.i], el = find(st), b = box(), last = t.i === t.steps.length - 1;
+    let spot, r = null;
+    if (el) {
+      el.style.scrollMarginTop = '84px';
+      el.scrollIntoView({ block: el.getBoundingClientRect().height > innerHeight * 0.6 ? 'start' : 'center' });
+      r = el.getBoundingClientRect();
+      const x = Math.max(4, r.left - 6), y = Math.max(4, r.top - 6), w = Math.min(innerWidth - 8, r.right + 6) - x, h = Math.min(innerHeight - 8, r.bottom + 6) - y;
+      spot = `<div class="t-spot" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+    } else spot = '<div class="t-spot" style="left:50%;top:50%;width:0;height:0"></div>';
+    const dots = `<div class="t-dots">${t.steps.map((_, i) => `<i class="${i <= t.i ? 'on' : ''}"></i>`).join('')}</div>`;
+    b.innerHTML = `<div class="t-back"></div>${spot}<div class="t-pop" role="dialog" aria-label="Guided tour"><div class="t-meta"><span>${esc((K().tour || {}).title || 'Guided tour')}</span><span>Step ${t.i + 1} of ${t.steps.length}</span></div>${dots}<h4>${esc(st.title)}</h4><p>${App.live ? App.live(st.body) : esc(st.body)}</p><div class="t-act"><button class="btn sm" data-tour-end>Exit</button><span class="sp"></span>${t.i ? '<button class="btn sm" data-tour-prev>Back</button>' : ''}<button class="btn sm pri" data-tour-next>${last ? 'Finish' : 'Next ›'}</button></div></div>`;
+    const pop = b.querySelector('.t-pop'), pr = pop.getBoundingClientRect(); let px, py;
+    if (r) {
+      px = Math.min(Math.max(12, r.left), innerWidth - pr.width - 12);
+      if (r.bottom + pr.height + 16 < innerHeight) py = r.bottom + 14;
+      else if (r.top - pr.height - 16 > 0) py = r.top - pr.height - 14;
+      else { py = Math.max(12, innerHeight - pr.height - 16); const sp = b.querySelector('.t-spot'); sp.style.height = Math.max(40, py - 12 - parseFloat(sp.style.top)) + 'px'; }
+    } else { px = (innerWidth - pr.width) / 2; py = (innerHeight - pr.height) / 2; }
+    pop.style.left = px + 'px'; pop.style.top = py + 'px';
+  }
+  App.afterRender = function () {
+    const t = App.tour; if (!t) return;
+    if (App.parse().hash !== route(t.steps[t.i])) { if (!App._tourNav) endTour(false); return; }
+    App._tourNav = false;
+    setTimeout(place, 30);
+  };
+
+  // ---------- welcome (first visit) and finish ----------
+  function modal(html) { let m = document.getElementById('tour-modal'); if (!m) { m = document.createElement('div'); m.id = 'tour-modal'; document.body.appendChild(m); } m.innerHTML = `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`; }
+  function closeWelcome() { const m = document.getElementById('tour-modal'); if (m) m.innerHTML = ''; }
+  App.maybeWelcome = function () {
+    if (seen() || App.tour) return;
+    const M = K().meta, n = steps().length, T = K().tour || {};
+    modal(`<h2>Welcome to the ${esc(M.product)} preview</h2><p class="muted" style="margin:4px 0 12px">${esc(M.company)} · ${esc(M.role)}</p>
+      <p>${T.intro ? (App.live ? App.live(T.intro) : esc(T.intro)) : `This preview shows what the finished work for this role looks like, before you build it on your own computer. Everything runs on synthetic data.`}</p>
+      <p><b>Suggested order:</b> take the guided tour (${n} steps, about ${Math.max(3, Math.round(n * 0.4))} minutes), then read the Learn pages and the glossary, then try the quiz. After that, start the real build.</p>
+      <div class="row" style="margin-top:14px"><button class="btn" data-tour-skip>Skip for now</button><span class="sp"></span><button class="btn pri" data-tour-go>▶ Start the guided tour</button></div>`);
+  };
+  function finish() {
+    const learn = K().pages.filter((p) => ['learn', 'glossary', 'quiz'].includes(p.type));
+    modal(`<h2>Tour complete</h2><p>You have seen every part of the preview. Next:</p><ol>${learn.map((p) => `<li><a href="#/${esc(p.id)}" data-tour-close>${esc(p.title)}</a></li>`).join('')}<li>Then go back to your AI assistant and say "continue" to start the real build.</li></ol><p class="muted" style="font-size:12.5px">You can replay the tour at any time with the ▶ Guided tour button.</p><div class="row"><span class="sp"></span><button class="btn pri" data-tour-close>Close</button></div>`);
+  }
+
+  // ---------- events (capture phase, before the app's own handlers) ----------
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('#b-tour') || t.closest('[data-tour-go]')) { e.stopPropagation(); App.startTour(); return; }
+    if (t.closest('[data-tour-skip]')) { e.stopPropagation(); markSeen(); closeWelcome(); return; }
+    if (t.closest('[data-tour-close]')) { closeWelcome(); return; }
+    if (!App.tour) return;
+    if (t.closest('[data-tour-next]')) { e.stopPropagation(); const T = App.tour; if (T.i >= T.steps.length - 1) { endTour(true); return; } T.i++; go(); return; }
+    if (t.closest('[data-tour-prev]')) { e.stopPropagation(); App.tour.i--; go(); return; }
+    if (t.closest('[data-tour-end]')) { e.stopPropagation(); endTour(false); return; }
+    if (t.closest('.t-back')) { e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!App.tour) return;
+    if (e.key === 'Escape') { e.stopPropagation(); endTour(false); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); const T = App.tour; if (T.i >= T.steps.length - 1) endTour(true); else { T.i++; go(); } }
+    else if (e.key === 'ArrowLeft' && App.tour.i) { App.tour.i--; go(); }
+  }, true);
+  addEventListener('resize', () => App.tour && place());
+})();
+
+</script>
+<script>UI.start();</script>
+</body>
+</html>

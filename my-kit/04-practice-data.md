@@ -209,4 +209,43 @@ The reference build must reproduce these 15 figures. "Last 12 months" is October
 
 ## Result of the export
 
-Not run yet. This section is filled in after the student agrees and every check passes.
+Run on 2026-12-24 with `node tools/export-kit.js`. **All checks passed.** The four planted issues show exactly 240, 21, 12 and 3 rows.
+
+| Table | Rows |
+|---|---|
+| `dim_client` | 14 |
+| `dim_campaign` | 72 |
+| `dim_date` | 730 |
+| `fact_ad_daily` | 107,553 |
+| `fact_media_plan` | 1,264 |
+| `fact_media_invoice` | 1,076 |
+| `fact_web_daily` | 79,680 |
+| `fact_social_post` | 5,368 |
+| `fact_lead` | 46,731 |
+
+| # | Metric | Period | Filter | Figure |
+|---|---|---|---|---|
+| 1 | `media_spend` | 2025-10 to 2026-09 | none | $11.79M |
+| 2 | `media_spend` | 2026-08 to 2026-08 | Paid social | $340K |
+| 3 | `budget_pacing` | 2025-10 to 2026-09 | none | 98.3% |
+| 4 | `impressions` | 2025-10 to 2026-09 | none | 966,573,755 |
+| 5 | `cpm` | 2025-10 to 2026-09 | Online video | $15.89 |
+| 6 | `clicks` | 2025-10 to 2026-09 | none | 7,134,519 |
+| 7 | `ctr` | 2025-10 to 2026-09 | none | 0.7% |
+| 8 | `conversions` | 2025-10 to 2026-09 | none | 79,533 |
+| 9 | `conversion_rate` | 2025-10 to 2026-09 | Paid search | 5.2% |
+| 10 | `cost_per_conversion` | 2025-10 to 2026-09 | none | $94.89 |
+| 11 | `roas` | 2025-10 to 2026-09 | Commercial | 3.87 |
+| 12 | `web_sessions` | 2025-10 to 2026-09 | none | 11,483,084 |
+| 13 | `web_engagement_rate` | 2025-10 to 2026-09 | none | 56.9% |
+| 14 | `social_engagement_rate` | 2025-10 to 2026-09 | none | 3.2% |
+| 15 | `video_completion_rate` | 2025-10 to 2026-09 | none | 54.2% |
+
+**Extra proof:** all 15 figures were recalculated from the CSV files with separate SQL in DuckDB, and all 15 matched. Building the data twice gave identical results.
+
+**Where the data differs from the plan above**
+
+- There are more ad rows and more leads than the rough estimates in the Tables section. The counts here are the real ones.
+- Campaign names start with the client number, for example "CL01 Screening Drive", so that every name is unique.
+- Three checks were added after a review of the first export: unique campaign names, the government year-end rise, and spend shares close to the plan.
+- The missing link tags also hide some June 2026 conversions, so paid social looks a little worse in June than it really was. The rising cost trend is still real in the months after it.
