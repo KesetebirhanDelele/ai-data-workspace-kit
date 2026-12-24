@@ -27,6 +27,13 @@ Writes `powerbi/data/*.csv` (about 51 MB, git-ignored) and prints 13 checks. All
 
 To open the Power BI project, change the model's `DataFolder` parameter first: it holds a placeholder OneLake address. Point it at your local `powerbi/data` folder, or at your own Lakehouse `Files/data` folder.
 
+## The prompts behind it
+
+- `prompts/claims360-health-console.md`: a prompt that recreates the console. It was reconstructed afterwards from the finished code, because the original was not saved; it is labelled as such.
+- `prompts/power-bi-engineering-agent.md`: the prompt that guided the first Power BI build (GitHub Copilot agent mode with the Power BI Modeling MCP server).
+
+Both show students what a build prompt for a project of this size looks like.
+
 ## The lesson worth teaching
 
 The first AI-built version showed **paid claims higher than incurred claims in 12 of 24 months**, which cannot happen. It looked right until a person checked the numbers. Paid was measured by payment date and incurred by service date: two different bases. The fix put both on the same basis and added checks that run on every rebuild. This is why every kit has a verification checklist and an answer key.
