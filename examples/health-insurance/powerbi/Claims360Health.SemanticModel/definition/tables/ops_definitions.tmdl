@@ -1,0 +1,28 @@
+/// Business-term definitions metadata loaded from ops_definitions.csv via the shared DataFolder parameter.
+table ops_definitions
+	lineageTag: 4a14db5b-c7bc-4ef7-9f3f-1f34c33a6801
+
+	column term
+		dataType: string
+		lineageTag: 58cea35c-6f15-45f5-a564-4f25b1bdf9e4
+		sourceColumn: term
+
+	column definition
+		dataType: string
+		lineageTag: 42f6ff3d-fe16-459c-99d2-7663a95f81f1
+		sourceColumn: definition
+
+	column formula
+		dataType: string
+		lineageTag: 03e5ee07-5ccf-4b41-832c-c7527e02d369
+		sourceColumn: formula
+
+	column source_field
+		dataType: string
+		lineageTag: ce59bf37-96ac-415c-8454-42b43033a757
+		sourceColumn: source_field
+
+	partition ops_definitions = m
+		mode: import
+		source = let Source = LoadCsv("ops_definitions.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"term", type text}, {"definition", type text}, {"formula", type text}, {"source_field", type text}}) in Typed
+

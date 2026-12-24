@@ -1,0 +1,75 @@
+/// Member dimension loaded from dim_member.csv without first_name or last_name.
+table dim_member
+	lineageTag: 858baa5a-e94c-4d3c-b43d-b7d0f0bfcf6d
+
+	/// Member key.
+	column member_key
+		dataType: string
+		isHidden
+		lineageTag: 57e50e75-6be5-48c3-a0df-48245a19cec0
+		summarizeBy: none
+		sourceColumn: member_key
+
+	/// Member sex.
+	column sex
+		dataType: string
+		lineageTag: febb32ff-ad2d-46ae-8d58-c58b302e38d6
+		sourceColumn: sex
+
+	/// Member age in years.
+	column age_years
+		dataType: int64
+		lineageTag: c3ae5ce1-6205-4035-b911-89a739f3702a
+		sourceColumn: age_years
+
+	/// Age-band key.
+	column age_key
+		dataType: string
+		lineageTag: a7073e76-d7d1-4401-aba2-3dcc31155338
+		sourceColumn: age_key
+
+	/// Line-of-business key.
+	column lob_key
+		dataType: string
+		lineageTag: 05e39110-8e86-49f9-a99a-6165dc43702b
+		sourceColumn: lob_key
+
+	/// Region key.
+	column region_key
+		dataType: string
+		lineageTag: f2789ae6-b8d1-4efb-b4dc-310374f861b1
+		sourceColumn: region_key
+
+	/// Account key.
+	column account_key
+		dataType: string
+		lineageTag: f1d101a7-5530-48bb-a242-f66f6e7e938b
+		sourceColumn: account_key
+
+	/// Member plan.
+	column plan
+		dataType: string
+		lineageTag: 9e9fc86e-431e-46fc-bde8-328d4c2d2422
+		sourceColumn: plan
+
+	/// First month of coverage.
+	column coverage_start
+		dataType: dateTime
+		lineageTag: 4e5e1f92-af53-4cab-9a63-9246843f6408
+		sourceColumn: coverage_start
+
+	/// Last month of coverage.
+	column coverage_end
+		dataType: dateTime
+		lineageTag: 2fa8add4-6031-4eff-8a84-f4a0d830c7b8
+		sourceColumn: coverage_end
+
+	column status
+		dataType: string
+		lineageTag: 63cb81ed-b92a-4840-a2bf-b08367ede5af
+		sourceColumn: status
+
+	partition dim_member = m
+		mode: import
+		source = let Source = LoadCsv("dim_member.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), RemovedNames = Table.RemoveColumns(PromotedHeaders, {"first_name", "last_name"}, MissingField.Ignore), Typed = Table.TransformColumnTypes(RemovedNames, {{"member_key", type text}, {"sex", type text}, {"age_years", Int64.Type}, {"age_key", type text}, {"lob_key", type text}, {"region_key", type text}, {"account_key", type text}, {"plan", type text}, {"coverage_start", type date}, {"coverage_end", type date}, {"status", type text}}) in Typed
+

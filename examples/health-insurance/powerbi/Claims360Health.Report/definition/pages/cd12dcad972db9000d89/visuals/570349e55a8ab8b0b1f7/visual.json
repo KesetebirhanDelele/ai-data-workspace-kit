@@ -1,0 +1,118 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "570349e55a8ab8b0b1f7",
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_premium_monthly"
+                    }
+                  },
+                  "Property": "Gross Premium"
+                }
+              },
+              "queryRef": "fact_premium_monthly.Gross Premium",
+              "nativeQueryRef": "Gross Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_premium_monthly"
+                    }
+                  },
+                  "Property": "Adjusted Premium"
+                }
+              },
+              "queryRef": "fact_premium_monthly.Adjusted Premium",
+              "nativeQueryRef": "Adjusted Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claim"
+                    }
+                  },
+                  "Property": "Paid"
+                }
+              },
+              "queryRef": "fact_claim.Paid",
+              "nativeQueryRef": "Paid"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claim"
+                    }
+                  },
+                  "Property": "Outstanding"
+                }
+              },
+              "queryRef": "fact_claim.Outstanding",
+              "nativeQueryRef": "Outstanding"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claim"
+                    }
+                  },
+                  "Property": "Incurred"
+                }
+              },
+              "queryRef": "fact_claim.Incurred",
+              "nativeQueryRef": "Incurred"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  },
+  "position": {
+    "x": 24,
+    "y": 120,
+    "z": 3000,
+    "width": 1272,
+    "height": 97,
+    "tabOrder": 2
+  }
+}

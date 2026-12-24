@@ -1,0 +1,22 @@
+/// Claim denial lookup loaded from dim_denial.csv via the shared DataFolder parameter.
+table dim_denial
+	lineageTag: 1e073472-faa1-4240-a791-346f2a0f2977
+
+	/// CARC denial reason code for denied claims.
+	column denial_code
+		dataType: string
+		isHidden
+		lineageTag: 772b481d-0876-4b0c-91a9-94ccdf9c884c
+		summarizeBy: none
+		sourceColumn: denial_code
+
+	/// Description of the denial code.
+	column denial_reason
+		dataType: string
+		lineageTag: d8b5667b-c043-4a79-bbd3-4608096d8903
+		sourceColumn: denial_reason
+
+	partition dim_denial = m
+		mode: import
+		source = let Source = LoadCsv("dim_denial.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"denial_code", type text}, {"denial_reason", type text}}) in Typed
+

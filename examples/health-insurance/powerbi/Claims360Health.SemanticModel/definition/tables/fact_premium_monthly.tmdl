@@ -1,0 +1,80 @@
+/// Monthly premium fact loaded from fact_premium_monthly.csv via the shared DataFolder parameter.
+table fact_premium_monthly
+	lineageTag: fba23d58-b1eb-4119-892c-34cbb008f811
+
+	/// Sum of gross premium.
+	measure 'Gross Premium' = SUM ( fact_premium_monthly[premium] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: 421186e3-139f-4497-9c0c-634e9da462c2
+
+	/// Sum of adjusted premium; denominator used by MLR.
+	measure 'Adjusted Premium' = SUM ( fact_premium_monthly[adjusted_premium] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: a027d610-2971-44f2-81a4-a388ad6c883c
+
+	/// Sum of member months from the monthly premium fact.
+	measure 'Member Months' = SUM ( fact_premium_monthly[member_months] )
+		formatString: #,0
+		displayFolder: Claims360 KPIs
+		lineageTag: b80cc3e7-51d6-4e5f-a97c-f761442f2bf3
+
+	/// First day of the premium month; table grain is month × line × region × age band.
+	column month_start
+		dataType: dateTime
+		lineageTag: cdd6eac2-833c-446e-8add-68c9bfdce328
+		sourceColumn: month_start
+
+	/// Line-of-business key.
+	column lob_key
+		dataType: string
+		isHidden
+		lineageTag: af90cee6-247d-4e43-994d-6e1386af2e12
+		summarizeBy: none
+		sourceColumn: lob_key
+
+	/// Region key.
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: 51a0db81-26ae-43f7-aecb-109b1982f2ad
+		summarizeBy: none
+		sourceColumn: region_key
+
+	/// Age-band key.
+	column age_key
+		dataType: string
+		isHidden
+		lineageTag: a8435692-b57f-4731-947d-d2792fad900f
+		summarizeBy: none
+		sourceColumn: age_key
+
+	/// Member months at the table’s month × line × region × age-band grain.
+	column member_months
+		dataType: int64
+		lineageTag: 6b265dfe-add4-4b7f-bfad-626e906a5d0e
+		sourceColumn: member_months
+
+	/// Premium amount at the table’s month × line × region × age-band grain.
+	column premium
+		dataType: decimal
+		lineageTag: 4ab58867-e7ac-4271-8775-1436578d0470
+		sourceColumn: premium
+
+	/// Taxes and fees on premium.
+	column taxes_fees
+		dataType: decimal
+		lineageTag: 6f9d880a-3dbf-446a-9a36-2deae10414ef
+		sourceColumn: taxes_fees
+
+	/// Adjusted premium amount used as the MLR denominator.
+	column adjusted_premium
+		dataType: decimal
+		lineageTag: 1e2706c4-9e59-4baa-aa15-d6ed6340b3b7
+		sourceColumn: adjusted_premium
+
+	partition fact_premium_monthly = m
+		mode: import
+		source = let Source = LoadCsv("fact_premium_monthly.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"month_start", type date}, {"lob_key", type text}, {"region_key", type text}, {"age_key", type text}, {"member_months", Int64.Type}, {"premium", type number}, {"taxes_fees", type number}, {"adjusted_premium", type number}}) in Typed
+

@@ -1,0 +1,32 @@
+/// Line-of-business dimension loaded from dim_lob.csv via the shared DataFolder parameter.
+table dim_lob
+	lineageTag: e3b09e9c-4610-4a96-95c9-3c78186da27a
+
+	/// Line-of-business key.
+	column lob_key
+		dataType: string
+		isHidden
+		lineageTag: 7a02510c-0e2c-4f2d-9ecd-228274d3829e
+		summarizeBy: none
+		sourceColumn: lob_key
+
+	/// Line-of-business name.
+	column lob_name
+		dataType: string
+		lineageTag: 5e715fd1-e015-4144-9d6e-16b336228980
+		sourceColumn: lob_name
+
+	column tax_fee_rate
+		dataType: decimal
+		lineageTag: f570eba2-68e8-4c02-8a3c-683ae16f6f26
+		sourceColumn: tax_fee_rate
+
+	column mlr_floor
+		dataType: decimal
+		lineageTag: 3b0d1192-a810-4c9e-81db-7e4d8bb1af08
+		sourceColumn: mlr_floor
+
+	partition dim_lob = m
+		mode: import
+		source = let Source = LoadCsv("dim_lob.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"lob_key", type text}, {"lob_name", type text}, {"tax_fee_rate", type number}, {"mlr_floor", type number}}) in Typed
+

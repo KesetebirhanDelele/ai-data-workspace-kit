@@ -1,0 +1,93 @@
+relationship dim_date_fact_premium_monthly_month_start
+	fromColumn: fact_premium_monthly.month_start
+	toColumn: dim_date.date
+
+relationship dim_date_fact_claim_received_date
+	fromColumn: fact_claim.received_date
+	toColumn: dim_date.date
+
+relationship dim_date_fact_claim_service_date
+	isActive: false
+	fromColumn: fact_claim.service_date
+	toColumn: dim_date.date
+
+relationship dim_date_fact_claim_adjudicated_date
+	isActive: false
+	fromColumn: fact_claim.adjudicated_date
+	toColumn: dim_date.date
+
+relationship dim_date_fact_payment_payment_date
+	fromColumn: fact_payment.payment_date
+	toColumn: dim_date.date
+
+relationship dim_date_fact_payment_service_date
+	isActive: false
+	fromColumn: fact_payment.service_date
+	toColumn: dim_date.date
+
+relationship dim_lob_fact_premium_monthly_lob_key
+	fromColumn: fact_premium_monthly.lob_key
+	toColumn: dim_lob.lob_key
+
+relationship dim_region_fact_premium_monthly_region_key
+	fromColumn: fact_premium_monthly.region_key
+	toColumn: dim_region.region_key
+
+relationship dim_age_fact_premium_monthly_age_key
+	fromColumn: fact_premium_monthly.age_key
+	toColumn: dim_age.age_key
+
+relationship dim_lob_fact_claim_lob_key
+	fromColumn: fact_claim.lob_key
+	toColumn: dim_lob.lob_key
+
+relationship dim_region_fact_claim_region_key
+	fromColumn: fact_claim.region_key
+	toColumn: dim_region.region_key
+
+relationship dim_age_fact_claim_age_key
+	fromColumn: fact_claim.age_key
+	toColumn: dim_age.age_key
+
+relationship dim_category_fact_claim_category_key
+	fromColumn: fact_claim.category_key
+	toColumn: dim_category.category_key
+
+relationship dim_provider_fact_claim_provider_key
+	fromColumn: fact_claim.provider_key
+	toColumn: dim_provider.provider_key
+
+relationship dim_account_fact_claim_account_key
+	fromColumn: fact_claim.account_key
+	toColumn: dim_account.account_key
+
+relationship dim_member_fact_claim_member_key
+	fromColumn: fact_claim.member_key
+	toColumn: dim_member.member_key
+
+relationship dim_date_ops_reconciliation_month_start
+	fromColumn: ops_reconciliation.month_start
+	toColumn: dim_date.date
+
+relationship ops_runs_ops_run_stages_run_id
+	fromColumn: ops_run_stages.run_id
+	toColumn: ops_runs.run_id
+
+relationship ops_lineage_nodes_ops_lineage_edges_source_node
+	fromColumn: ops_lineage_edges.source_node
+	toColumn: ops_lineage_nodes.node_id
+
+relationship ops_lineage_nodes_ops_lineage_edges_target_node
+	isActive: false
+	fromColumn: ops_lineage_edges.target_node
+	toColumn: ops_lineage_nodes.node_id
+
+relationship dim_denial_fact_claim_denial_code
+	fromColumn: fact_claim.denial_code
+	toColumn: dim_denial.denial_code
+
+relationship fact_claim_fact_payment_claim_id
+	isActive: false
+	fromColumn: fact_payment.claim_id
+	toColumn: fact_claim.claim_id
+

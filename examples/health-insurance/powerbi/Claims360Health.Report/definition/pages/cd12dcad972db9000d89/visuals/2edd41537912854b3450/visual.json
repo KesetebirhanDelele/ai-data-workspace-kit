@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2edd41537912854b3450",
+  "position": {
+    "x": 1592,
+    "y": 120,
+    "z": 5000,
+    "height": 97,
+    "width": 304,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_premium_monthly"
+                    }
+                  },
+                  "Property": "Member Months"
+                }
+              },
+              "queryRef": "fact_premium_monthly.Member Months",
+              "nativeQueryRef": "Member Months"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {},
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    }
+  }
+}

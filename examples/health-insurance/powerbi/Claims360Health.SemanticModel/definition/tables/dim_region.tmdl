@@ -1,0 +1,28 @@
+/// Geographic region dimension loaded from dim_region.csv via the shared DataFolder parameter.
+table dim_region
+	lineageTag: 1fcda834-dd93-47e4-8bfb-409347bec1ac
+
+	/// Region key.
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: 98d536fd-07ef-4c55-b08a-f96136a61abc
+		summarizeBy: none
+		sourceColumn: region_key
+
+	/// Region name.
+	column region_name
+		dataType: string
+		lineageTag: c3e29f0a-cf73-41ec-bb8f-059c84feb979
+		sourceColumn: region_name
+
+	/// State.
+	column state
+		dataType: string
+		lineageTag: 3ec0ca55-d696-4ce8-96cb-fae4d694c716
+		sourceColumn: state
+
+	partition dim_region = m
+		mode: import
+		source = let Source = LoadCsv("dim_region.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"region_key", type text}, {"region_name", type text}, {"state", type text}}) in Typed
+

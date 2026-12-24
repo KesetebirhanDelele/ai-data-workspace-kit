@@ -1,0 +1,1033 @@
+<title>Claims360 Health Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Layout: sticky tab bar over a single reading column; cards only where content is a self-contained object (metric, lens, play). */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface2:#e9eef2; --fg:#14202b; --muted:#566574; --line:#d6dee5;
+  --accent:#0b6e75; --accent-ink:#ffffff; --accent-soft:#d9eeef;
+  --good:#1f7a4d; --warn:#a86a00; --bad:#b4332b; --good-soft:#dcf0e5; --warn-soft:#f7e9c9; --bad-soft:#f6dcd9;
+  --serif:'Source Serif 4',Georgia,serif; --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#17222b; --surface2:#1f2e39; --fg:#e6edf2; --muted:#9bacb9; --line:#2b3b47;
+  --accent:#4cc3cb; --accent-ink:#06262a; --accent-soft:#123a40;
+  --good:#5fcf95; --warn:#e6b250; --bad:#f08178; --good-soft:#15382a; --warn-soft:#3b2f12; --bad-soft:#401e1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#17222b; --surface2:#1f2e39; --fg:#e6edf2; --muted:#9bacb9; --line:#2b3b47;
+  --accent:#4cc3cb; --accent-ink:#06262a; --accent-soft:#123a40;
+  --good:#5fcf95; --warn:#e6b250; --bad:#f08178; --good-soft:#15382a; --warn-soft:#3b2f12; --bad-soft:#401e1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,40px)} h2{font-size:24px} h3{font-size:18px}
+p{margin:0 0 10px} a{color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.top{padding-block:28px 18px;border-bottom:1px solid var(--line)}
+header.top p{max-width:68ch;color:var(--muted);margin-top:10px}
+.stamp{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;background:var(--warn-soft);color:var(--fg);border:1px solid var(--warn);padding:3px 8px;border-radius:4px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{font:inherit;font-size:14px;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:12px 12px 9px;cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:var(--fg)}
+nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:26px 56px}
+section.pane[hidden]{display:none}
+.lead{max-width:70ch;font-size:16.5px}
+.stack{display:flex;flex-direction:column;gap:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.card h3{margin-bottom:6px}
+.k{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:10px 0 2px}
+.formula{font-family:var(--mono);font-size:13px;background:var(--surface2);padding:6px 9px;border-radius:4px;overflow-x:auto;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr));gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.flow div{padding:12px 12px;border-right:1px solid var(--line);font-size:13px;min-width:0}
+.flow div:last-child{border-right:0}
+.flow b{display:block;font-size:13.5px;margin-bottom:3px}
+.flow span{color:var(--muted)}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);margin-right:4px}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lab{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:12px;font-size:13.5px}
+.ctl label{font-weight:500}.ctl output{font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.big{font-family:var(--mono);font-size:34px;font-weight:500;line-height:1.1}
+.stackbar{display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--surface2);margin:8px 0 4px;position:relative}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(90px,190px) 1fr 54px;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{position:relative;height:16px;background:var(--surface2);border-radius:3px}
+.bar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bar .t u{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--muted);text-decoration:none}
+.bar span.v{font-family:var(--mono);text-align:right;font-size:13px}
+@media(max-width:480px){.bar{grid-template-columns:104px 1fr 48px;gap:6px;font-size:12.5px}}
+details.play{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0}
+details.play summary{cursor:pointer;padding:13px 16px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.play[open] summary{border-bottom:1px solid var(--line)}
+details.play .body{padding:6px 18px 14px;display:grid;gap:2px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+details.play ul{margin:2px 0 8px;padding-left:18px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.q .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.q .opts button{font:inherit;text-align:left;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.q .opts button.right{background:var(--good-soft);border-color:var(--good)} .q .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.q .why{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.stepper{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.stepper{grid-template-columns:1fr}}
+.steplist{display:flex;flex-direction:column;gap:2px;min-width:0}
+@media(max-width:760px){.steplist{flex-direction:row;overflow-x:auto}}
+.steplist button{font:inherit;font-size:13.5px;text-align:left;padding:8px 10px;border:0;border-left:3px solid var(--line);background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+.steplist button[aria-current="step"]{border-left-color:var(--accent);color:var(--fg);font-weight:600;background:var(--surface)}
+.stepbody{min-width:0}
+.kv{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:6px 14px;font-size:14px;margin:10px 0}
+.kv dt{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:2px}
+.kv dd{margin:0}
+@media(max-width:480px){.kv{grid-template-columns:1fr;gap:0}.kv dd{margin-bottom:8px}}
+.nav2{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.btn{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.45;cursor:default}
+ol.flow2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ol.flow2 li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding-bottom:14px;position:relative}
+ol.flow2 li::before{content:attr(data-n);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:1}
+ol.flow2 li::after{content:"";position:absolute;left:13px;top:30px;bottom:0;border-left:2px solid var(--line)}
+ol.flow2 li:last-child::after{display:none}
+ol.flow2 b{font-weight:600}
+ol.flow2 .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+input.search{font:inherit;width:100%;max-width:420px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.terms{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.term h4{margin:0 0 3px;font-size:15px;font-weight:600}
+.term p{margin:0 0 6px;font-size:14px}
+.term .eg{font-size:13px;color:var(--muted)}
+.term .cat{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.cases{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+@media(prefers-reduced-motion:no-preference){.pane{animation:in .18s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Health plan claims &amp; premium analytics</div>
+  <h1>Claims360 Health Field Guide</h1>
+  <p>How to read the Claims360 Health numbers, why the platform is built the way it is, what to do when a number moves, and what the platform does not tell you.</p>
+  <span class="stamp">Synthetic plan · 19,502 members · 249,014 claims · reporting month Sep 2026 · all names fictional</span>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist" id="tablist"></div></nav>
+
+<main><div class="wrap">
+
+<!-- ============ 1 START ============ -->
+<section class="pane stack" id="p-start" role="tabpanel">
+  <p class="lead">Claims360 Health is the reporting layer for Harborview Health Plan, a regional health insurer serving Maryland, DC and Virginia. The plan collects premium, pays for members’ medical and pharmacy care, and must prove every month what it took in, what it paid and what it still owes. The console turns enrollment, premium and claim records into one set of numbers that reconcile, and wraps them in controls an auditor can test.</p>
+
+  <div class="callout"><b>New to health insurance?</b> Take the <a href="#" data-go="learn">Walk-through</a> first: it follows one member and one claim from enrollment to the month-end close. Keep the <a href="#" data-go="gloss">Glossary</a> open in another tab while you read. Then see the <a href="#" data-go="cases">Use cases</a> and <a href="#" data-go="flows">Workflows</a>.</div>
+
+  <div>
+    <div class="eyebrow" style="margin-bottom:8px">How a number gets to the page</div>
+    <div class="flow">
+      <div><b>1 · Sources</b><span>Enrollment (834), billing, claims (837/835), PBM, provider directory</span></div>
+      <div><b>2 · Raw</b><span>Exact copy, never edited, so any run can be replayed</span></div>
+      <div><b>3 · DQ gate</b><span>24 rules reject, quarantine or block bad records</span></div>
+      <div><b>4 · Staging</b><span>Typed, de-duplicated</span></div>
+      <div><b>5 · Transform</b><span>Member months, premium, claim movement, payment lag</span></div>
+      <div><b>6 · Model</b><span>Star schema: dimensions + facts</span></div>
+      <div><b>7 · Marts</b><span>Close pack, inventory, triangles, MLR, cube</span></div>
+      <div><b>8 · Consumers</b><span>Finance and Actuarial, regulatory extracts, Power BI, console</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>What is in the data</h3>
+      <p class="muted" style="font-size:14px">Jan 2023 to Sep 2026, six lines of business, 10 service regions, seven service categories. Generated deterministically, so the figures never change between visits.</p>
+      <table><tbody>
+        <tr><td>Members enrolled at any point</td><td class="n">19,502</td></tr>
+        <tr><td>Member months</td><td class="n">533,206</td></tr>
+        <tr><td>Claims received</td><td class="n">249,014</td></tr>
+        <tr><td>Claim payments</td><td class="n">235,638</td></tr>
+        <tr><td>Providers · employer and program accounts</td><td class="n">100 · 113</td></tr>
+        <tr><td>Quality rules / controls</td><td class="n">24 / 16</td></tr>
+      </tbody></table></div>
+    <div class="card"><h3>The five measures everything hangs on</h3>
+      <p style="font-size:14px"><b>Premium revenue</b> (what members and sponsors pay), <b>member months</b> (how many people were covered), <b>paid claims</b> (paid to date on claims received in the period), <b>pended reserve</b> (claims received, not yet paid) and <b>incurred</b> (paid + reserve). MLR, PMPM, utilization, cost per claim, the close pack and the triangles are all arithmetic on these five.</p>
+      <p style="font-size:14px" class="muted">Because every figure is rebuilt from member and claim records, a close-pack total, a KPI tile and a drill-down must agree. If they do not, that is a defect to raise, not a rounding matter.</p></div>
+    <div class="card"><h3>Three rules for reading it</h3>
+      <ol style="margin:0;padding-left:18px;font-size:14px">
+        <li><b>Judge 12 months, not 1.</b> A month can swing 5+ points on one inpatient stay or a respiratory season.</li>
+        <li><b>Reported is not ultimate.</b> Reported MLR leaves out IBNR. The MLR tab shows the completed view; use it for rebate questions.</li>
+        <li><b>Segment before you conclude.</b> A plan-wide MLR hides the line, region or age band that moved it.</li>
+      </ol></div>
+  </div>
+
+  <div class="callout warn"><b>About this data.</b> Harborview Health Plan is invented and the data is simulated (seeded random generator in <span class="mono">data.js</span>), so findings on later tabs show how to reason, not what a real plan looks like. Thresholds such as the 88% and 92% MLR bands are this console’s own settings; set yours from your pricing, contracts and regulators’ minimums.</div>
+</section>
+
+<!-- ============ 2 NUMBERS ============ -->
+<section class="pane stack" id="p-numbers" role="tabpanel" hidden>
+  <p class="lead">Each measure below: how it is built, how to read it, and the trap that catches people. Then a lab to see how the pieces move MLR.</p>
+  <div class="grid" id="metrics"></div>
+
+  <div class="card">
+    <h3>MLR lab</h3>
+    <p class="muted" style="font-size:14px">Starting values are the plan’s last 12 months. Move a slider and watch where margin goes. Administrative expense and the development load are assumptions you set; the platform does not report them.</p>
+    <div class="lab" style="margin-top:12px">
+      <div id="ctls"></div>
+      <div>
+        <div class="eyebrow">Medical loss ratio (claims ÷ premium after taxes and fees)</div>
+        <div class="big" id="o-lr">–</div>
+        <div id="o-band" style="margin:4px 0 10px"></div>
+        <div class="eyebrow">Combined ratio (claims + taxes &amp; fees + admin, on gross premium)</div>
+        <div class="big" id="o-cr">–</div>
+        <div class="stackbar" id="o-bar"></div>
+        <div class="legend"><span><b style="background:var(--accent)"></b>Medical claims</span><span><b style="background:var(--warn)"></b>Taxes &amp; fees</span><span><b style="background:var(--muted)"></b>Admin</span></div>
+        <p id="o-say" style="margin-top:12px;font-size:14px"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Reading a claims lag triangle</h3>
+    <p style="font-size:14px">Rows are months of service, columns are months after that month ends, cells are cumulative payments. Dividing each column by the one before gives the age-to-age factor. On this plan:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Step</th><th class="n">0→1</th><th class="n">1→2</th><th class="n">2→3</th><th class="n">3→4</th><th class="n">4→5</th></tr></thead>
+      <tbody>
+        <tr><td>Paid factor</td><td class="n">2.068</td><td class="n">1.136</td><td class="n">1.031</td><td class="n">1.009</td><td class="n">1.003</td></tr>
+        <tr><td>Claims-received factor</td><td class="n">1.435</td><td class="n">1.028</td><td class="n">1.008</td><td class="n">1.006</td><td class="n">1.005</td></tr>
+      </tbody></table></div>
+    <p style="font-size:14px;margin-top:10px">Paid more than doubles in the first step because many claims are not even received until the following month, and complex claims are pended. Multiplying the remaining factors gives a completion factor: a service month with no lag yet is about 40% complete (2.50×), one month later about 83% (1.21×), two months later about 94% (1.06×). Counts complete faster than dollars, so a slow month is more often late payment than late billing. The last two months on the triangle are too immature to trust.</p>
+    <p style="font-size:14px;margin-top:10px"><b>Worked example, September 2026</b> (Close pack → Sep 2026 → Claims lag &amp; IBNR). Paid to date is $3.64M. Each factor is observed history, not a trend: the growth in cumulative paid from one lag to the next, pooled over earlier service months. Multiply them all: 2.068 × 1.136 × 1.031 × … = 2.499, so only 40.0% of September’s cost is paid. $3.64M × 2.499 = <b>$9.09M</b> expected in total; the <b>$5.45M</b> difference is IBNR, still to be paid, about $3.9M of it next month. August (82.7% complete) has $1.59M left and July (94.0%) $0.57M.</p>
+  </div>
+</section>
+
+<!-- ============ 3 FINDINGS ============ -->
+<section class="pane stack" id="p-signals" role="tabpanel" hidden>
+  <p class="lead">What the Sep 2026 book says, read the way a medical economics manager would. Twelve months to Sep 2026. Dashed lines mark the 88% green limit and the 92% red limit.</p>
+  <div class="seg" id="dim" role="group" aria-label="Breakdown"></div>
+  <div class="card"><div class="bars" id="bars"></div>
+    <p class="muted" style="font-size:12.5px;margin:12px 0 0">Colour: green up to 88%, amber to 92%, red above. Premium revenue is shown beside each name; small books are noisy.</p></div>
+
+  <div class="eyebrow">Signals and what to do</div>
+  <div class="grid" id="signals"></div>
+</section>
+
+<!-- ============ 4 WHY ============ -->
+<section class="pane stack" id="p-why" role="tabpanel" hidden>
+  <p class="lead">Nothing in the platform is decoration. Each design choice answers a pressure that regulators, government programs, employers or auditors put on a health plan. Pick a lens.</p>
+  <div class="seg" id="lens" role="group" aria-label="Lens"></div>
+  <div class="stack" id="lensbody"></div>
+</section>
+
+<!-- ============ 5 ACT ============ -->
+<section class="pane stack" id="p-act" role="tabpanel" hidden>
+  <p class="lead">When a signal appears, the order of operations matters: confirm the data first, then explain the number, then decide. Skipping the first step is how a pipeline fault becomes a contracting decision.</p>
+  <div class="callout"><b>Always in this order.</b> 1) Is the data trusted today? (health banner, DQ score, reconciliation) 2) Is it a real movement or timing? (reported vs completed, season, one large claim) 3) Where is it? (line → region → age band → category → member → claim) 4) Who decides? (owner below)</div>
+  <div class="stack" id="plays"></div>
+  <h2 style="margin-top:8px">Month-end rhythm</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>When</th><th>What</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td>Daily</td><td>Health banner, latest run, attention list, quarantine older than 14 days, file SLA 02:30 UTC, inventory past 25 days</td><td>Console manager</td></tr>
+      <tr><td>Weekly</td><td>Score trend, median run time (target under 12 min), rules in warning, lines over 90%, auto-adjudication and turnaround</td><td>Console manager, Medical economics</td></tr>
+      <tr><td>Day 1–2</td><td>Month-end run complete, final load in</td><td>Data Engineering</td></tr>
+      <tr><td>Day 3</td><td>Pack generated; run the 12 pre-submission checks; reconciliations within tolerance or explained</td><td>Finance Ops</td></tr>
+      <tr><td>Day 3–10</td><td>Comment on any MLR move above 5 points, review the MLR &amp; rebates tab, independent approval, release by generation date + 7 days, log hash</td><td>Approver ≠ preparer</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ WALK-THROUGH ============ -->
+<section class="pane stack" id="p-learn" role="tabpanel" hidden>
+  <p class="lead">Health insurance data makes sense once you follow one member and one claim from start to finish. Every number in Claims360 Health is a snapshot of some step on this path. Click through the nine steps; the example is fictional and uses round numbers.</p>
+  <div class="eyebrow">The people and organisations involved</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Who</th><th>What they do</th><th>What they care about in the data</th></tr></thead>
+    <tbody id="actors"></tbody></table></div>
+  <div class="eyebrow" style="margin-top:6px">One member, one claim</div>
+  <div class="card" style="padding:14px 16px"><div class="muted" style="font-size:13.5px">The example: <b style="color:var(--fg)">Jordan Reyes</b>, an employee of <b style="color:var(--fg)">Patapsco Steel Works</b> in Baltimore, covered under the employer’s Large Group PPO from 1 Jan 2026. The employer and Jordan together pay a premium of $660 a month for Jordan’s coverage.</div></div>
+  <div class="stepper">
+    <div class="steplist" id="steplist" role="tablist" aria-label="Steps"></div>
+    <div class="card stepbody" id="stepbody"></div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section class="pane stack" id="p-cases" role="tabpanel" hidden>
+  <p class="lead">Who uses this data, what question they bring to it, and what they decide. Pick your role, or read them all to see how one set of numbers serves the whole plan.</p>
+  <div class="eyebrow">Which number is which</div>
+  <p class="muted" style="font-size:14px;margin:0">The same words appear on several pages with different scopes. Check the page and the period before comparing.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Where in the console</th><th>Period or scope</th><th>What you see</th></tr></thead>
+    <tbody>
+      <tr><td>Platform overview · tiles</td><td>Latest month, Sep 2026, claims received in the month</td><td>Paid <b>$7.06M</b> + outstanding $1.80M = Incurred <b>$8.87M</b>; MLR 83.0%</td></tr>
+      <tr><td>Portfolio analytics · tiles</td><td>Last 12 months (Oct 2025 – Sep 2026), claims received</td><td>Paid <b>$105.20M</b> + outstanding $1.97M = Incurred <b>$107.18M</b>; MLR 85.8%</td></tr>
+      <tr><td>Close pack · Claims inventory</td><td>All claims pended at 30 Sep 2026</td><td>499 claims, reserve <b>$1.26M</b>. Add $0.71M approved but not yet paid to get the $1.97M above</td></tr>
+      <tr><td>Close pack · Claims lag &amp; IBNR</td><td>By service month, paid basis</td><td>Sep ’26 IBNR <b>$5.45M</b>; all 12 service months <b>$8.46M</b></td></tr>
+      <tr><td>Close pack · MLR &amp; rebates</td><td>Service months Jul ’25 – Jun ’26, three-month run-out</td><td>IBNR in the period <b>$0.84M</b>; completed MLR 85.5%; est. rebate $429,891</td></tr>
+    </tbody></table></div>
+  <p class="muted" style="font-size:13.5px;margin:0">Incurred on the first two rows is reported-basis: paid plus outstanding on claims already received, with no IBNR. IBNR appears only on the lag and MLR &amp; rebates tabs, so those dollars are not in the KPI tiles. The IBNR figures differ because the older the service month, the smaller the IBNR left.</p>
+  <div class="seg" id="mode" role="group" aria-label="Detail level"></div>
+  <div class="muted" id="cmode" style="font-size:13.5px"></div>
+  <div class="seg" id="roles" role="group" aria-label="Role"></div>
+  <div class="cases" id="caselist"></div>
+</section>
+
+<!-- ============ DAY TO DAY BY ROLE ============ -->
+<section class="pane stack" id="p-jobs" role="tabpanel" hidden>
+  <p class="lead">What each role actually does in a working day, tied to the console pages and the figures you would see there. Pick a role. The table at the bottom compares all four.</p>
+  <div class="callout warn"><b>Read this as a pattern, not a job description.</b> Titles and boundaries vary by employer, and a small team asks one person to do several of these. The console is a finished, clean, synthetic product, so real work is messier: duplicate claims, retro-eligibility, late files and stakeholders who each quote a different MLR. Use the month-end rhythm on <i>Act on it</i> as the calendar anchor.</div>
+  <div class="seg" id="jobsel" role="group" aria-label="Role"></div>
+  <div class="stack" id="jobbody"></div>
+  <h2 style="margin-top:8px">Side by side</h2>
+  <div class="tablewrap"><table id="rolecmp"></table></div>
+</section>
+
+<!-- ============ WORKFLOWS ============ -->
+<section class="pane stack" id="p-flows" role="tabpanel" hidden>
+  <p class="lead">The repeatable processes behind the numbers. Order matters in each of these, so the steps are numbered. Where a step has a control, it is named so you can find the evidence.</p>
+  <div class="seg" id="flowsel" role="group" aria-label="Workflow"></div>
+  <div class="card" id="flowbody"></div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="pane stack" id="p-gloss" role="tabpanel" hidden>
+  <p class="lead">Plain-English definitions, written for someone new to health insurance. Search, or filter by area. The grey line under each term shows how it appears in Claims360 Health or why it matters.</p>
+  <input class="search" id="gsearch" type="search" placeholder="Search terms, e.g. IBNR, denial, prior authorization" aria-label="Search glossary">
+  <div class="seg" id="gcat" role="group" aria-label="Area"></div>
+  <div class="muted" id="gcount" style="font-size:13px"></div>
+  <div class="terms" id="terms"></div>
+</section>
+
+<!-- ============ 6 BLIND SPOTS ============ -->
+<section class="pane stack" id="p-gaps" role="tabpanel" hidden>
+  <p class="lead">What Claims360 Health does not show. A clean dashboard can hide real exposure; these are the questions a regulator, a government program, an employer, a stop-loss carrier or a CFO will ask that this console cannot answer today.</p>
+  <div class="tablewrap"><table id="gaps">
+    <thead><tr><th>Gap</th><th>Why it matters</th><th>What would close it</th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><h3>Self-check</h3>
+    <p class="muted" style="font-size:14px">Five questions. Pick an answer to see the reasoning.</p>
+    <div class="stack" id="quiz" style="gap:12px"></div></div>
+</section>
+
+</div></main>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var TABS=[['start','Start here'],['learn','Walk-through'],['gloss','Glossary'],['cases','Use cases'],['jobs','Day to day by role'],['flows','Workflows'],['numbers','Read the numbers'],['signals','What the plan says'],['why','Why it is built this way'],['act','Act on it'],['gaps','Blind spots']];
+
+  /* ---------- tabs ---------- */
+  var tl=$('#tablist');
+  TABS.forEach(function(t){var b=document.createElement('button');b.role='tab';b.textContent=t[1];b.dataset.k=t[0];b.id='t-'+t[0];b.onclick=function(){show(t[0],true)};tl.appendChild(b)});
+  function show(k,scroll){
+    TABS.forEach(function(t){var on=t[0]===k;$('#p-'+t[0]).hidden=!on;var b=$('#t-'+t[0]);b.setAttribute('aria-selected',on);});
+    try{localStorage.setItem('c360h-tab',k)}catch(e){}
+    if(scroll)window.scrollTo({top:0});
+  }
+  var start='start';try{var s=localStorage.getItem('c360h-tab');if(s&&$('#p-'+s))start=s}catch(e){}
+  show(start);
+
+  /* ---------- metrics ---------- */
+  var M=[
+    ['Premium revenue','Premium earned for the month: one monthly rate per covered member, set by line, age, region and filed rate changes (Medicare Advantage is a capitation payment adjusted by risk score).','SUM(member-month premium)','Smooth and predictable. It follows membership, so a falling member count shows up here first.','Reading growth as good news on its own. Membership gained through a subsidised or high-risk pool can arrive with a worse MLR.'],
+    ['Member months (MM)','Members with coverage in a month, counted once each, summed over months. Coverage counts for the whole month it starts and the whole month it ends.','COUNT(member) per month','The denominator for every PMPM. 12,464 members in Sep 2026; 148,708 member months in the last 12.','Comparing member counts across lines without checking mix. A Medicare member costs about three times a commercial member.'],
+    ['Adjusted premium','Premium less state premium taxes, marketplace user fees and the FEHB service charge. Taxes and fees run 1.85% of premium overall.','premium − taxes & fees','The denominator of MLR. Regulators use it too.','Using gross premium for an MLR. It understates the ratio, most for ACA Individual (4.2% taxes and fees).'],
+    ['Paid claims','Payments issued in the month by EFT or check, medical and pharmacy, net of recoupments. Excludes the member’s share (deductible, copay, coinsurance).','SUM(payment) by payment month','Cash out. Tied to the payment register with zero tolerance.','Reading low paid as good news. Claims arrive late; a month with a payment-run delay can look cheap for reasons unrelated to risk.'],
+    ['Pended reserve','What the plan expects to pay on claims received but not yet adjudicated, plus approved claims whose payment has not yet been issued. A balance, not a flow.','incurred − paid, summed over claims at month-end','Judge it as a stock: $1.26M pended plus $0.71M in payment at 30 Sep 2026. Never add it across months.','Treating it as precise. It is an estimate; denials release it and recoupments move it.'],
+    ['Incurred claims','Paid plus reserve on the claims received in the period, on a reported basis (no IBNR). Paid is always a part of incurred.','paid + reserve, for claims received in the period','A claim received in September counts in September even if it is paid in October, so it shows cost earlier than paid does.','Forgetting that a denial releases reserve and a recoupment lowers incurred. A good month can be a catch-up of adjudication.'],
+    ['Medical loss ratio (reported)','Claims cost per dollar of adjusted premium. Excludes IBNR.','incurred ÷ (premium − taxes & fees)','Colours: green ≤ 88%, amber to 92%, red above. Target band 82–88%. 12 months to Sep 2026: 85.8%.','Stopping here. Administrative cost sits on top, so a 90% MLR on a plan with a 10% admin ratio is already an underwriting loss.'],
+    ['Medical loss ratio (completed)','Paid claims grossed up by completion factors, for the 12 service months ending three months ago, ÷ adjusted premium. The basis for rebate tests.','ultimate ÷ adjusted premium','85.5% overall for Jul 2025 – Jun 2026. Compare with the federal minimums by line.','Expecting it to equal the reported figure. Reported counts claims when processed; completed counts them when the service happened.'],
+    ['PMPM','Per member per month: any amount divided by member months. Premium PMPM $856, incurred PMPM $721 over the last 12 months.','amount ÷ member months','The way to compare lines and years of different size.','Comparing PMPMs across lines. Medicare Advantage is $1,181 incurred, Medicaid $488; both can be healthy.'],
+    ['Utilization','How often care is used: claims received per 1,000 members per year. 5,911 plan-wide.','claims ÷ member months × 12,000','Pharmacy is highest (2,350), then professional (1,812). Inpatient is 100 admissions per 1,000.','Comparing across ages. 50–64 year olds use care 3× as often as under-35s (9,521 vs about 3,100).'],
+    ['Cost per claim','Average incurred per claim received. $1,463 plan-wide.','claim incurred ÷ claim count','Inpatient averages $18.9K; pharmacy $860. A few large claims drive the average.','Using the average alone. Look at the largest claims and at the mix of categories.'],
+    ['Auto-adjudication and denial rate','Share of claims finalized with no manual touch (83.3%) and share denied (6.9%).','auto-finalized ÷ finalized; denied ÷ finalized','A falling auto rate means more manual work and longer turnaround. Denials have reason codes: the top one is prior authorization missing (CO-197).','Treating a lower denial rate as better. Denials can be correct. Watch reasons and appeals, not just the rate.'],
+    ['Turnaround and prompt-pay','Days from receipt to adjudication (2.6 on average) and the share adjudicated within 30 days (98.4%). State laws set the 30-day clean-claim standard.','AVG(adjudicated − received); share ≤ 30 days','The inventory shows claims still pended and their due dates.','Reading the average. Averages hide a long tail: 30 pended claims are past 30 days even though the plan average looks fine.']
+  ];
+  $('#metrics').innerHTML=M.map(function(m){return '<div class="card"><h3>'+m[0]+'</h3><p style="font-size:14px;margin:0">'+m[1]+'</p><div class="k">Built as</div><div class="formula">'+m[2]+'</div><div class="k">Read it</div><p style="font-size:14px;margin:0">'+m[3]+'</p><div class="k">Common trap</div><p style="font-size:14px;margin:0">'+m[4]+'</p></div>'}).join('');
+
+  /* ---------- lab ---------- */
+  var L=[
+    ['util','Utilization (claims per 1,000 members per year)',3000,9000,50,5911,function(v){return Math.round(v).toLocaleString()},'Last 12 months: 5,911'],
+    ['sev','Cost per claim ($)',800,3000,10,1463,function(v){return '$'+Math.round(v).toLocaleString()},'Last 12 months: $1,463'],
+    ['prem','Premium per member per month ($)',400,1500,5,856,function(v){return '$'+Math.round(v).toLocaleString()},'Last 12 months: $856 across all lines'],
+    ['rate','Rate change applied to premium (%)',-10,25,0.5,0,function(v){return (v>0?'+':'')+v.toFixed(1)+'%'},'Pricing action. Assumes no change in claims or membership.'],
+    ['tax','Taxes and fees (% of premium)',0,6,0.05,1.85,function(v){return v.toFixed(2)+'%'},'Last 12 months: 1.85%'],
+    ['adm','Administrative expense (% of premium)',3,20,0.5,10,function(v){return v.toFixed(1)+'%'},'Assumption. Not reported by the platform.'],
+    ['dev','Development load on reported claims (%)',0,15,0.5,0,function(v){return '+'+v.toFixed(1)+'%'},'IBNR and run-out. Try 2 to 4 for the newest months.']
+  ];
+  var st={};
+  $('#ctls').innerHTML=L.map(function(c){st[c[0]]=c[5];return '<div class="ctl"><label for="c-'+c[0]+'">'+c[1]+'</label><output id="v-'+c[0]+'"></output><input type="range" id="c-'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+c[5]+'"><small>'+c[7]+'</small></div>'}).join('')+'<div class="seg"><button type="button" id="reset">Reset to plan</button></div>';
+  function pct(x){return (x*100).toFixed(1)+'%'}
+  function calc(){
+    L.forEach(function(c){$('#v-'+c[0]).textContent=c[6](st[c[0]])});
+    var prem=st.prem*(1+st.rate/100), tax=st.tax/100, adm=st.adm/100;
+    var cost=st.util/12000*st.sev, ult=cost*(1+st.dev/100);
+    var mlr=ult/(prem*(1-tax)), cr=ult/prem+tax+adm, shown=mlr;
+    $('#o-lr').textContent=pct(shown);
+    $('#o-lr').style.color=shown<=.88?'var(--good)':shown<=.92?'var(--warn)':'var(--bad)';
+    var floor=shown<.80?'<span class="pill bad">Below the 80% floor</span>':shown<.85?'<span class="pill warn">Below the 85% floor (large group, Medicare Advantage)</span>':'';
+    $('#o-band').innerHTML='<span class="pill '+(shown<=.88?'good':shown<=.92?'warn':'bad')+'">'+(shown<=.88?'Green · inside band':shown<=.92?'Amber · watch':'Red · act')+'</span>'+floor+'<span class="muted" style="font-size:12.5px"> '+(st.dev>0?'including development load':'reported basis')+' · claims $'+Math.round(ult).toLocaleString()+' PMPM</span>';
+    $('#o-cr').textContent=pct(cr);
+    $('#o-cr').style.color=cr<=.97?'var(--good)':cr<=1?'var(--warn)':'var(--bad)';
+    var tot=Math.max(cr,1);
+    $('#o-bar').innerHTML=[[ult/prem,'var(--accent)'],[tax,'var(--warn)'],[adm,'var(--muted)']].map(function(p){return '<i style="width:'+(p[0]/tot*100)+'%;background:'+p[1]+'"></i>'}).join('');
+    var target=.98, room=target-tax-adm, need=room>0?ult/room/st.prem-1:NaN;
+    var msg=cr<=1?'Underwriting margin before investment income: <b>'+pct(1-cr)+'</b> of premium.':'This plan loses <b>'+pct(cr-1)+'</b> of premium before investment income.';
+    if(!isNaN(need)){msg+=' To reach a 98% combined ratio you would need a rate change of about <b>'+(need*100).toFixed(1)+'%</b> from the starting premium (the rate lever above is already '+st.rate.toFixed(1)+'%).'}
+    $('#o-say').innerHTML=msg;
+  }
+  L.forEach(function(c){$('#c-'+c[0]).oninput=function(e){st[c[0]]=parseFloat(e.target.value);calc()}});
+  $('#reset').onclick=function(){L.forEach(function(c){st[c[0]]=c[5];$('#c-'+c[0]).value=c[5]});calc()};
+  calc();
+
+  /* ---------- signals ---------- */
+  var D={
+    l:[['Federal Employee Program',91.0,7.7],['Medicare Advantage',89.1,44.3],['Medicaid Managed Care',87.9,15.7],['Individual (ACA)',84.6,18.4],['Large Group',83.7,23.9],['Small Group',77.3,17.4]],
+    r:[['Eastern Shore',97.1,5.6],['Western Maryland',97.1,5.5],['Baltimore Metro',92.1,24.0],['Richmond & Central VA',89.6,9.1],['District of Columbia',86.1,14.4],['Southern Maryland',84.2,5.6],['Shenandoah Valley',82.9,8.4],['Hampton Roads',81.6,10.4],['Northern Virginia',80.6,23.5],['Suburban Maryland',80.3,20.7]],
+    a:[['65+',90.0,46.1],['50–64',88.4,38.2],['0–17',80.6,12.6],['35–49',80.5,17.5],['18–34',74.1,12.8]],
+    c:[['Inpatient facility',18.7],['Pharmacy (PBM)',20.0],['Outpatient facility',16.0],['Professional (physician)',16.1],['DME, home health & other',6.9],['Emergency department',4.2],['Behavioral health',3.7]]
+  };
+  D.c.sort(function(a,b){return b[1]-a[1]});
+  var dim='l', DIMS=[['l','By line of business'],['r','By region'],['a','By age band'],['c','By service category (points of MLR)']];
+  var seg=$('#dim');
+  function bars(){
+    seg.innerHTML=DIMS.map(function(d){return '<button type="button" aria-pressed="'+(d[0]===dim)+'" data-d="'+d[0]+'">'+d[1]+'</button>'}).join('');
+    seg.querySelectorAll('button').forEach(function(b){b.onclick=function(){dim=b.dataset.d;bars()}});
+    var max=110, isc=dim==='c';
+    $('#bars').innerHTML=D[dim].map(function(r){
+      if(isc){return '<div class="bar"><span>'+esc(r[0])+'</span><div class="t"><i style="width:'+(r[1]/25*100)+'%;background:var(--accent)"></i></div><span class="v">'+r[1].toFixed(1)+'</span></div>'}
+      var c=r[1]<=88?'var(--good)':r[1]<=92?'var(--warn)':'var(--bad)';
+      return '<div class="bar"><span>'+esc(r[0])+' <span class="muted mono" style="font-size:11px">$'+r[2]+'M</span></span><div class="t"><i style="width:'+Math.min(r[1]/max*100,100)+'%;background:'+c+'"></i><u style="left:'+(88/max*100)+'%"></u><u style="left:'+(92/max*100)+'%;border-left-style:solid"></u></div><span class="v">'+r[1].toFixed(1)+'%</span></div>'}).join('');
+    if(isc)$('#bars').insertAdjacentHTML('beforeend','<p class="muted" style="font-size:12.5px;margin:6px 0 0">Bars show each category’s contribution to plan-wide MLR; they add up to 85.7. Scale 0 to 25 points.</p>');
+  }
+  bars();
+  var SIG=[
+    ['bad','Medicare Advantage at 89.0% on $44.3M','The largest line (35% of premium) with the highest utilization (7,514 per 1,000) and cost per claim ($1,890). Filed rate steps were 3.8 to 4.5% a year against a cost trend near 5.8%, plus pharmacy growth of about 11% a year in the model.','Check risk-score accuracy (revenue follows coding), care-management reach for the 65+ cohort, and inpatient avoidable admissions. Bring it to the bid review. Owner: Government Programs + Medical Management.'],
+    ['bad','Eastern Shore 97.0% and Western Maryland 96.9%','Each is only $5.5M of premium, but both run 11 points over the plan, with utilization near 6,500 against 5,911 plan-wide. Cost per claim is close to the plan’s ($1,473 and $1,516 against $1,463), so this is mainly how often care is used. Baltimore Metro is 92.1% on $24.0M, the largest dollar problem.','Look at facility contracts and out-of-network use, transfer patterns and site of care. Small regions are noisy, so confirm with a second year. Baltimore is the one to fix first. Owner: Provider Network.'],
+    ['warn','Rebate risk in Large Group and Small Group','On a completed basis Large Group is 84.2% against an 85% floor and Small Group is 78.5% against 80%. Estimated rebates: $182K and $248K, about $430K together.','Accrue the liability, check which months drive it, and decide how much to reinvest in quality improvement before filing. Do not cut next year’s rates on one year’s view without Actuarial. Owner: Actuarial + Finance.'],
+    ['warn','Federal Employee Program at 91.0%','Amber and the highest of the six lines, but only $7.7M of premium (753 members), so one large claim moves it several points.','Look at the claims over $150K and the share of the cost they explain before drawing a conclusion. Show claim counts next to the ratio.'],
+    ['warn','Age mix is carrying the result','Members 50 and over are 66% of premium and run 88–90%. Under 35s run 74–81%. A shift in mix moves plan-wide MLR even when each cohort is unchanged.','When MLR moves, check age and line mix before blaming price or utilization. Compare by band, not in aggregate.'],
+    ['warn','Pharmacy and inpatient make up 39 points of MLR','Pharmacy 20.0 and inpatient 18.7. Pharmacy has the steepest modelled trend (11.5% a year), inpatient is 100 admissions per 1,000 at $18.9K each.','Pharmacy: formulary, specialty and GLP-1 management. Inpatient: authorization, readmissions, contract terms. Owner: Pharmacy + Medical Management.'],
+    ['good','September alone: 83.0%','Inside the 82–88% band, but the 12-month figure is 85.8% and the last six months range from 79% to 85%.','Do not report the month as improvement. One month on a plan this size moves by 5 points on a few claims. Compare against the rolling 12-month figure.'],
+    ['warn','Claims operations','83.3% auto-adjudication, 6.9% denials, 2.6 days average turnaround, 499 pended claims of which 30 are past 30 days. The most common denial reason is a missing prior authorization.','Send the 30 aged claims to Claims Ops, and look at which providers and categories they sit in. Share the top denial reasons with Medical Management.'],
+    ['warn','Data trust items open','Aug 2026 premium reconciliation breached the 0.25% tolerance (−$61,400, since resolved); 1,480 claims are held because the member was not eligible on the date of service (DQ-014); a PBM schema change blocked the 23 Sep run.','Confirm explanations are recorded before approving the pack. Held claims are excluded from reports, so MLR may be slightly understated until they are resolved.']
+  ];
+  $('#signals').innerHTML=SIG.map(function(s){return '<div class="card"><span class="pill '+s[0]+'">'+({bad:'Act',warn:'Investigate',good:'Context'}[s[0]])+'</span><h3 style="margin-top:6px">'+s[1]+'</h3><p style="font-size:14px;margin-top:6px">'+s[2]+'</p><div class="k">What to do</div><p style="font-size:14px;margin:0">'+s[3]+'</p></div>'}).join('');
+
+  /* ---------- lenses ---------- */
+  var LENS={
+    transparency:['Transparency','Anyone with a stake can see how a number was made and check it.',[
+      ['Every figure rebuilds from member and claim records','A KPI, a roster line and a drill-down must agree. No hand-keyed totals.','Employers, state Medicaid agencies and CMS all ask plans to substantiate financial and encounter data. Totals that cannot be traced to records are the first thing an audit challenges.'],
+      ['Metric lineage down to field level','Premium, member months, paid, incurred, MLR and completion factor each show source field to Power BI measure.','Borrowed from banking data-risk standards (BCBS 239): you must be able to show where an aggregated figure came from. Regulators and auditors increasingly ask insurers the same.'],
+      ['Business definitions and data dictionary','One approved definition per measure, with owner and validation rule.','Stops two teams quoting two different MLRs. Actuarial standards (ASOP 23 on data quality, ASOP 5 on incurred health claims) expect the data used in estimates to be defined and reviewed.'],
+      ['Open lag triangles and the inventory','Payment lag and pended claims are shown, not just the latest number.','Claim liabilities are estimated from run-out, and regulators read the same triangles in statutory filings. Showing them lets non-actuaries see why recent months are incomplete.']
+    ]],
+    profit:['Profit','The design points at the levers that move underwriting margin.',[
+      ['Adjusted premium as the MLR denominator','Taxes and fees are removed before the ratio is taken.','This is how the federal MLR rule defines the denominator. A gross-premium ratio would look better than the figure a regulator calculates.'],
+      ['Utilization and cost per claim split','Separates “more claims” from “costlier claims”.','They need different remedies: utilization is a benefit design, authorization and care-management problem; cost per claim is a contracting, site-of-care and drug-mix problem.'],
+      ['Cube by line × region × age band × category','One additive table drives every slice and heatmap.','Margin is made or lost in the segments. Benefit design, network and rate decisions are segment decisions.'],
+      ['PMPM next to the percentage','Cost and premium shown per member month.','PMPM lets finance compare lines of different size and track trend independently of enrollment swings.'],
+      ['Reported basis stated plainly, completed basis on its own tab','IBNR is not mixed in silently.','Combined ratio = MLR + admin. Underwriting profit needs the completed view; the console gives the reported part and a separate, labelled completed view.']
+    ]],
+    compliance:['Compliance','Meeting obligations to regulators, government programs and members.',[
+      ['MLR and rebate test by line','Completed MLR against 80% (individual, small group) and 85% (large group, Medicare Advantage) with an estimated rebate.','ACA rules (45 CFR Part 158) require annual MLR reporting and rebates below the floor; Medicare Advantage and Medicaid MCO rules carry their own minimums. Confirm the exact calculation and credibility rules with Compliance.'],
+      ['Prompt-pay inventory with 30-day due dates','Every pended claim shows how long it has to run.','State prompt-pay laws set clean-claim deadlines and interest. A plan that cannot list its aged claims cannot show it is compliant.'],
+      ['EDI acknowledgments and schema checks','999 and 277CA tracked; data contract on every feed.','HIPAA requires standard transactions (834, 837, 835). A late or malformed file can mean a missed filing and unpaid claims.'],
+      ['PHI minimum necessary and de-identification','Names and dates of birth masked outside authorised roles; non-production data de-identified.','HIPAA’s minimum-necessary and de-identification rules (45 CFR 164) apply to every user of the platform.'],
+      ['Ten-year immutable report retention','Released packs cannot be changed.','Retention requirements differ by program: Medicare Advantage requires ten years; Medicaid and state rules vary. Confirm yours with Compliance and Legal.']
+    ]],
+    governance:['Governance','Who is accountable, and how control is proved.',[
+      ['Four-eyes approval','The person who generates the pack cannot approve it.','Segregation of duties is a COSO and SOX-style baseline. For larger insurers, the NAIC Model Audit Rule requires internal control over financial reporting.'],
+      ['Control register with owner, frequency, result and evidence','16 controls, each pointing at the rule or report that proves it.','Auditors test controls by sampling. An evidence link per control makes the test cheap and the answer consistent.'],
+      ['Change management on rules','Any DQ rule edit needs a pull request and ticket (CTL-11).','A rule that can be edited silently can be edited to make a bad number pass.'],
+      ['SHA-256 hash and version register','Superseded packs are retained; the released version is fingerprinted.','Proves what was sent, when, and that it has not changed since.'],
+      ['Named owners for every asset, rule and field','Each has a team to call.','Accountability without an owner is theatre. Owners also clear the quarantine queue.']
+    ]],
+    risk:['Risk & solvency','Protecting the balance sheet and the contracts.',[
+      ['Lag triangles and completion factors','Show how a service month’s cost arrives over time.','Claim liabilities (reserves for unpaid claims) are estimated from run-out. Statutory filings and the actuarial opinion rest on it.'],
+      ['Rolling 12-month trigger at 90%','Flags a line before the annual review.','Early warning on a line protects capital and contracts, especially government programs where rates are set once a year.'],
+      ['Eligibility and duplicate controls','Claims for members with no coverage on the date of service, duplicate claim numbers.','Duplicates overstate claims; ineligible claims are paid in error. Both distort reserves and cost.'],
+      ['Pipeline stops on purpose','A failed critical rule blocks downstream stages.','Better a late report than a wrong one. A filing or rebate calculation built on bad data is hard to retract.']
+    ]],
+    quality:['Data trust','Making the data safe to decide with.',[
+      ['24 rules across 8 dimensions','Completeness, uniqueness, validity, consistency, timeliness, reasonableness, reconciliation, schema.','Mirrors the standard data-quality dimension set. Severity weights (3, 2, 1) make a missing member ID cost more than a blank sex code.'],
+      ['Reject, quarantine, warn, alert, block','Each rule has a proportionate action.','Not every defect should stop the line. Quarantine keeps the pipeline moving while holding questionable rows out of the reports.'],
+      ['Raw layer kept unchanged','Replay is always possible.','If a rule is wrong, you can reprocess without asking the source for a resend.'],
+      ['Data contract with schema drift detection','A source column change blocks the run (DQ-024).','Silent upstream changes are the most common reason numbers shift without anyone touching the platform. The PBM feed did this on 23 Sep.']
+    ]]
+  };
+  var lens='transparency', ls=$('#lens');
+  function lensView(){
+    ls.innerHTML=Object.keys(LENS).map(function(k){return '<button type="button" aria-pressed="'+(k===lens)+'" data-k="'+k+'">'+LENS[k][0]+'</button>'}).join('');
+    ls.querySelectorAll('button').forEach(function(b){b.onclick=function(){lens=b.dataset.k;lensView()}});
+    var X=LENS[lens];
+    $('#lensbody').innerHTML='<h2>'+X[0]+'</h2><p class="muted" style="margin:-14px 0 0">'+X[1]+'</p><div class="tablewrap"><table><thead><tr><th>Design choice</th><th>What it does</th><th>Industry reason</th></tr></thead><tbody>'+X[2].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>'+
+      '<div class="callout" style="font-size:14px"><b>Tension to know about.</b> '+({transparency:'Transparency has a cost: member-level drill-down is PHI, so more visibility means tighter access control and more training.',profit:'Margin and compliance can pull apart. Spending on care management lifts MLR today and may be what keeps a rebate from being paid.',compliance:'Rules vary by program, state and year. This table gives the reasoning; your counsel confirms the obligation.',governance:'Every control adds time to month-end. The design keeps controls to what can be evidenced automatically.',risk:'Reported-basis figures leave out IBNR. Controls that stop bad data do not fix an optimistic completion factor.',quality:'A high score can hide a missing rule. The score measures the 24 tests you wrote, not all possible errors.'}[lens])+'</div>';
+  }
+  lensView();
+
+  /* ---------- playbook ---------- */
+  var PL=[
+    ['MLR turns red for a month','Medical economics','bad',
+      ['KPI tile red; attention list shows a large claim, a line over 90% or a respiratory-season month'],
+      ['Open Portfolio analytics for the month, filter line → region → category','Open the largest claims and read their timelines','Check the lag triangle: is the month real or a catch-up of delayed claims?','Separate seasonal and one-off events from the run-rate'],
+      ['Add the reviewer comment required when a move exceeds 5 points (CTL-08)','Brief Actuarial; decide watch, adjust the forecast or act','Refer claims over $150K to case management and notify stop-loss if applicable']],
+    ['A line holds above 90% on a rolling 12 months','Medical economics + Actuarial','bad',
+      ['Line appears on the attention list'],
+      ['Check utilization vs cost per claim: which one moved?','Compare rate change with cost trend for the line','Look at the heatmap for a region or age-band concentration'],
+      ['Utilization: benefit design, authorization, care management','Cost per claim: contracts, site of care, drug mix','Both: rate action in the next filing or bid, with regulator or CMS timing in mind']],
+    ['A region stands out in the heatmap','Provider Network + Medical Management','warn',
+      ['One dark cell in an otherwise pale row'],
+      ['Check premium for credibility; small cells are noisy','See if it is one hospital, one category or one claim','Compare out-of-network share and allowed-to-billed discount'],
+      ['Agree a contracting or care-navigation plan','Document the decision and review in a quarter']],
+    ['A line is close to or under its MLR floor','Actuarial + Finance','warn',
+      ['MLR & rebates tab shows amber or red; rebate estimate above zero'],
+      ['Check the completed MLR, the IBNR assumption and the months in the window','See how much premium and which regions or groups drive it'],
+      ['Accrue the liability, discuss quality-improvement spend with Compliance','Do not change rates on one reading; take it to the pricing review']],
+    ['Reconciliation breach or failed pre-submission check','Finance Ops','bad',
+      ['Reconciliation tab shows Breach; pack approval blocked'],
+      ['Compare ledger and warehouse by line to find the gap','Ask Finance to confirm posting dates (retro-terminations, cut-off)'],
+      ['Correct and rerun, or document an explained difference','Regenerate pack (v2, v1 superseded) and rerun all 12 checks','Never edit a released file by hand']],
+    ['Run failed at the DQ gate','Data Engineering','bad',
+      ['Banner red; grey stages after the red one'],
+      ['Read the stage message; identify the source and rule (often DQ-024 schema drift)','Check an approved change exists (for example CHG-3108 for the PBM file)'],
+      ['Update contract and rules via PR and ticket, then retry','Record cause and recovery time']],
+    ['Claims held for eligibility','Claims Ops + Enrollment & Eligibility Ops','warn',
+      ['DQ-014 in warning; claims held on the rejected-records list'],
+      ['Check whether the coverage segment exists in the eligibility system or is a retro-enrollment timing gap','Look for a pattern: one employer group, one Medicaid batch'],
+      ['Chase the owner; escalate after 14 days','Remember held claims are missing from every report and may breach prompt-pay until fixed']],
+    ['Pended claims past 30 days','Claims Ops','bad',
+      ['Inventory shows claims in the 31–45 and 46+ buckets; attention list warning'],
+      ['Sort the inventory by age; look for one provider, category or review queue','Check the interest estimate'],
+      ['Send the oldest to the Claims Ops lead the same day','Add reviewers or clear the missing information; tell Finance about interest accrual']]
+  ];
+  $('#plays').innerHTML=PL.map(function(p,i){return '<details class="play"'+(i===0?' open':'')+'><summary><span class="pill '+p[2]+'">'+({bad:'Act',warn:'Investigate'}[p[2]])+'</span>'+p[0]+' <span class="muted" style="font-weight:400;font-size:13px">· '+p[1]+'</span></summary><div class="body"><div><div class="k">You see</div><ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><div class="k">Diagnose</div><ul>'+p[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><div class="k">Decide / do</div><ul>'+p[5].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div></details>'}).join('');
+
+  /* ---------- gaps ---------- */
+  var G=[
+    ['IBNR margin and ultimate by line','Triangles and a completed MLR are shown, but there is no actuarial margin, no separate method by line and the newest two months are flagged immature.','Actuarial reserve study by line and service month, with a range and a documented method (ASOP 5).'],
+    ['Administrative expense and combined ratio','Taxes and fees are tracked; operating expense, care-management cost and quality-improvement spend are not. Profit and the real rebate cannot be judged from MLR alone.','Expense allocation by line; quality-improvement classification; combined ratio view.'],
+    ['Risk adjustment and revenue true-ups','Premium is taken as billed. Medicare Advantage risk-score settlements, ACA risk-adjustment transfers and Medicaid rate-cell changes move revenue after the fact.','Risk-adjustment and settlement data in the premium fact; revenue accruals.'],
+    ['Stop-loss, reinsurance and net results','Everything is gross. Employer stop-loss and reinsurance recoveries lower net cost on large claims.','Treaty and stop-loss terms in the model; large-claim and recovery tracking.'],
+    ['Prior authorization and utilization management','Denials for missing authorization are visible, but approvals, turnaround and avoidable-admission data are not.','Authorization requests and outcomes joined to claims; turnaround against regulatory clocks.'],
+    ['Provider contracts, network adequacy and price','Allowed-to-billed discount is shown, but not the contract rate, fee schedule or out-of-network leakage by provider.','Contract terms and fee schedules in the provider dimension; network adequacy by region.'],
+    ['Quality, HEDIS and Star ratings','No quality measures, gaps in care or Star-rating drivers. Medicare Advantage bonuses depend on them.','HEDIS and Star measure feeds with member-level gap lists.'],
+    ['Appeals, grievances and member experience','Denials are counted; appeals, overturn rates and complaints are not. Regulators track them.','Appeals and grievance log joined to claims and members.'],
+    ['Fraud, waste, abuse and coordination of benefits','No SIU referrals, overpayment recoveries by cause or coordination-of-benefits savings. Paid is net of recoupments but not explained.','Recovery and COB fields in the claims fact; SIU case data.'],
+    ['Pharmacy rebates','Pharmacy claims are shown at the plan’s paid amount. Manufacturer rebates from the PBM reduce net cost but are not in the feed.','Rebate accruals and pass-through terms from the PBM contract.'],
+    ['Premium receivables and grace periods','Premium is shown as earned. Unpaid premium, grace periods and marketplace terminations for non-payment are not.','Billing aging and grace-period status by member and group.'],
+    ['Privacy and sensitive data','Behavioral health, substance-use and reproductive-care claims carry extra protections; drill-downs show member names to authorised roles.','Role-based masking, purpose-based access and special handling for 42 CFR Part 2 and state laws.'],
+    ['Model and AI governance','If scoring, auto-adjudication rules or AI are added, regulators expect governance, testing and bias review (NAIC model bulletin on AI use; state laws on automated denials).','Model inventory, validation, monitoring and a human decision owner.'],
+    ['Credibility and statistical noise','Heatmap hides cells under $150K of adjusted premium, but small lines and regions still swing.','Show claim counts and confidence bands next to every ratio.']
+  ];
+  $('#gaps tbody').innerHTML=G.map(function(g){return '<tr><td><b>'+g[0]+'</b></td><td>'+g[1]+'</td><td>'+g[2]+'</td></tr>'}).join('');
+
+  /* ---------- quiz ---------- */
+  var Q=[
+    ['A line shows an 80% MLR in September, down 8 points. What should you do first?',['Report the improvement to the board','Check the rolling 12 months, large claims, the lag triangle and the data-quality status','Cut next year’s rates on that line'],1,'One month moves a lot on a few claims, and a delay in adjudication can make a month look cheap. Confirm data trust and the 12-month trend before acting.'],
+    ['Enrollment rose 15% year on year. Is that good news?',['Yes, growth is always good','Only if MLR and the age and risk mix hold up','No, it means MLR will fall'],1,'Growth can come from higher-risk members or underpriced products. Judge it against MLR and PMPM by segment.'],
+    ['The pre-submission check shows a premium reconciliation breach of 0.4%. What happens?',['Release and note it later','Explain or correct it, rerun, and only then approve','Raise the tolerance to 0.5%'],1,'Tolerance is 0.25%. Unexplained breaches block approval. Changing the tolerance without change control would defeat the control.'],
+    ['Why is the completed MLR used for the rebate test instead of the reported one?',['It is always lower','It includes IBNR and counts claims by when the service happened, which is how the rule is framed','It is easier to calculate'],1,'Reported counts claims when processed and omits unpaid, unreported cost. Rebate and filing rules look at claims incurred in the period, so they need the completed view.'],
+    ['Eastern Shore shows a 97% MLR on $5.6M of premium. Strongest next step?',['Exit the region immediately','Check credibility and concentration, find the facility or category, then agree action with Provider Network','Ignore it because the region is small'],1,'The gap is large enough to act on, but the cause (one hospital, one large claim, an out-of-network pattern) decides the remedy.']
+  ];
+  $('#quiz').innerHTML=Q.map(function(q,i){return '<div class="q" id="q'+i+'"><b>'+(i+1)+'. '+q[0]+'</b><div class="opts">'+q[1].map(function(o,j){return '<button type="button" data-q="'+i+'" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><div class="why" hidden></div></div>'}).join('');
+  document.querySelectorAll('.q .opts button').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.q,j=+b.dataset.j,box=$('#q'+i);
+    box.querySelectorAll('button').forEach(function(x){x.classList.remove('right','wrong')});
+    b.classList.add(j===Q[i][2]?'right':'wrong');
+    if(j!==Q[i][2])box.querySelectorAll('button')[Q[i][2]].classList.add('right');
+    var w=$('.why',box);w.hidden=false;w.textContent=(j===Q[i][2]?'Correct. ':'Not quite. ')+Q[i][3];
+  }});
+
+  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.go,true)}});
+
+  /* ---------- actors ---------- */
+  var ACT=[
+    ['Member','The person covered, and their family.','Their claims and cost sharing decide what they pay. They never see these numbers, but every number describes them.'],
+    ['Employer / plan sponsor','An employer (or a government program) that buys coverage for its people.','Renewal rate, claims experience for its group, reports on utilization.'],
+    ['Broker / agent','Advises employers and individuals, earns commission on commercial and ACA business.','Which groups renew, rate changes, claims experience.'],
+    ['Health plan (Harborview)','Collects premium, contracts with providers, pays claims and takes the risk. This is the organisation Claims360 Health serves.','Everything: pricing, claims, MLR, reporting, proving control.'],
+    ['Provider','Hospital, physician group, pharmacy or other facility that delivers care and bills the plan.','Prompt, accurate payment; clear denial reasons; contract rates.'],
+    ['Clearinghouse','Receives provider claims, checks format, and forwards them to the plan.','File acceptance, rejects and acknowledgments (999, 277CA).'],
+    ['PBM (pharmacy benefit manager)','Adjudicates pharmacy claims and manages the formulary.','Daily pharmacy file, rebates, specialty drug cost.'],
+    ['Medical management','Authorizes services, manages cases and chronic conditions.','Large claims, avoidable admissions, authorization denials.'],
+    ['Government programs (CMS, state Medicaid agency)','Pay capitation for Medicare Advantage and Medicaid members and audit the plan.','Encounter data, MLR, risk scores, timely payment.'],
+    ['Actuary','Estimates what claims will cost in the end and whether premiums are adequate.','Triangles, completion factors, trend, MLR, rebate test.'],
+    ['Finance','Keeps the books and reconciles to the data.','Premium ledger vs warehouse, payment register vs paid claims.'],
+    ['Regulator','State insurance departments and federal agencies supervise solvency, MLR, fair claims practice and data security.','Reserves, rebates, prompt-pay, records, controls.'],
+    ['Auditor','Tests that controls operate and numbers tie out.','Control register, evidence, hashes, run logs.']
+  ];
+  $('#actors').innerHTML=ACT.map(function(a){return '<tr><td><b>'+a[0]+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td></tr>'}).join('');
+
+  /* ---------- walk-through ---------- */
+  var STEPS=[
+    ['Plan and price','Actuary, product, regulators',
+     'Harborview files the Large Group PPO rate for 2026: a 7.8% increase on 2025. Rates are built from expected claims cost plus taxes, fees, administration and margin, and are filed with the state.',
+     'A filed rate table by line, age band and region.',
+     'Used later by DQ-011 (billed premium must be within ±1% of the filed rate) and by the premium re-performance check.',
+     'If the rate is too low, the damage appears 6 to 18 months later in MLR. That delay is why the console reports rolling 12 months and completed MLR.'],
+    ['Enroll the member','Employer, Enrollment & Eligibility Ops',
+     'Patapsco Steel Works sends its enrollment file. Jordan Reyes becomes member HVH412099001 effective 1 Jan 2026 in the Baltimore Metro region.',
+     'A member record with ID, group, line, plan type, coverage dates, age band and risk score.',
+     'Ingested from the 834 enrollment file. Rules DQ-001 to DQ-008 test ID, group, ZIP-to-region, dates and line code.',
+     'A coverage segment that arrives late (retro-enrollment) makes claims look ineligible. 1,480 claims are held for that reason right now (DQ-014).'],
+    ['Premium is billed and earned','Finance, billing',
+     'The plan bills $660 a month for Jordan. State premium tax and fees take 2.1%, about $14. Adjusted premium is about $646 a month. Over 12 months that is $7,920 of premium and 12 member months.',
+     'A premium row per member per month, with taxes and fees.',
+     'Premium revenue and member months in the close pack. Rules DQ-009 to DQ-012; reconciled to the finance ledger (DQ-022, tolerance 0.25%).',
+     'Premium follows membership. Every PMPM divides by member months, so a missing enrollment record changes every ratio, not only one total.'],
+    ['Care happens','Provider, medical management',
+     'On 14 Feb 2026 Jordan has a knee replacement at a Baltimore hospital. Prior authorization was approved on 3 Feb. Jordan is discharged two days later.',
+     'Utilization: a service on a date, at a provider, for a diagnosis.',
+     'Nothing yet. The plan does not know until the hospital bills. This service is already incurred but not reported (IBNR).',
+     'The gap between service and claim is why recent months are always incomplete. The completion factor for a month with no lag yet is about 2.5×.'],
+    ['The claim is received','Provider, clearinghouse, claims platform',
+     'The hospital bills $62,000 through the clearinghouse. The plan receives it on 3 Mar 2026, 17 days after the date of service, and returns acknowledgments (999 and 277CA).',
+     'A claim: ICN, member, provider NPI, diagnosis, dates, billed amount.',
+     'Rules DQ-013 to DQ-016 and DQ-019: unique claim number, member eligible on the date of service, valid NPI, valid ICD-10 code, allowed status.',
+     'A claim for a member with no coverage that day is held (DQ-014) and left out of the reports until it is resolved.'],
+    ['The claim is adjudicated','Claims platform, claims analyst',
+     'Because it is an inpatient claim it goes to manual review. On 15 Mar (12 days later) it is finalized: allowed $24,000 (a 61% discount to billed), member owes $2,000 (deductible and coinsurance), plan pays $22,000. From 3 Mar to 15 Mar a $22,000 reserve is held.',
+     'Allowed, member responsibility, plan paid, status, denial code (none).',
+     'Incurred March: +$22,000, with no payment yet. Rules DQ-017 (paid ≤ allowed ≤ billed). It sits on the inventory while pended: 12 days of the 30-day clock used.',
+     'If a claim stays pended past 30 days it breaches prompt-pay rules and interest accrues. Had it been denied, the reserve would be released.'],
+    ['The claim is paid, and later adjusted','Claims payment ops, finance',
+     'EFT goes out on 18 Mar and the remittance (835) explains the payment. In May an audit finds a duplicate charge; on 12 May the plan recoups $1,500. Total paid is $20,500 and incurred falls from $22,000 to $20,500.',
+     'A payment row and, later, a negative adjustment row.',
+     'Paid March $22,000; May −$1,500. Reconciled to the payment register with zero tolerance (DQ-023). About 2.4% of claims in this data are adjusted after payment.',
+     'A recoupment lowers incurred without any new claim. A month with several of them can look better for reasons unrelated to risk.'],
+    ['The cost shows up in the triangle','Actuary',
+     'The claim is a February service. By the end of February nothing is paid. By end of March $22,000 is. The February row of the triangle grows as claims like this arrive, and the factors tell the actuary how much more to expect.',
+     'Cumulative payments by service month and months since service.',
+     'Claims lag & IBNR tab: paid factors 2.068, 1.136, 1.031 and the completion factors. IBNR for February at the end of February was the whole cost.',
+     'Completed MLR depends on these factors. A one-point change in the first factor moves recent months by a similar proportion.'],
+    ['Month-end: check, report, release','Data engineering, finance, actuarial',
+     'Each day the pipeline loads data through the quality gate. At month-end the close pack is generated, reconciled, checked, approved by someone other than its preparer and released. MLR is tested against the floor for each line.',
+     'A versioned pack with a SHA-256 hash: roster, claims register, inventory, triangles, MLR and rebate test.',
+     'Close pack & MLR, Audit & governance, Data lineage. Controls CTL-05, CTL-06, CTL-09, CTL-16.',
+     'Next year’s rates, the rebate accrual and the group’s renewal all depend on what this claim cost.']
+  ];
+  var cur=0, sl=$('#steplist'), sb=$('#stepbody');
+  function step(i){
+    cur=i;
+    sl.innerHTML=STEPS.map(function(s,k){return '<button type="button" role="tab" data-k="'+k+'"'+(k===cur?' aria-current="step"':'')+'>'+(k+1)+' · '+s[0]+'</button>'}).join('');
+    sl.querySelectorAll('button').forEach(function(b){b.onclick=function(){step(+b.dataset.k)}});
+    var s=STEPS[cur];
+    sb.innerHTML='<div class="eyebrow">Step '+(cur+1)+' of '+STEPS.length+' · '+s[1]+'</div><h3 style="margin:4px 0 8px;font-size:21px">'+s[0]+'</h3><p>'+s[2]+'</p><dl class="kv"><dt>Data created</dt><dd>'+s[3]+'</dd><dt>In Claims360</dt><dd>'+s[4]+'</dd><dt>Why it matters</dt><dd>'+s[5]+'</dd></dl><div class="nav2"><button type="button" class="btn" id="prev"'+(cur===0?' disabled':'')+'>Back</button><button type="button" class="btn pri" id="next"'+(cur===STEPS.length-1?' disabled':'')+'>Next step</button></div>';
+    $('#prev').onclick=function(){if(cur>0)step(cur-1)};
+    $('#next').onclick=function(){if(cur<STEPS.length-1)step(cur+1)};
+  }
+  step(0);
+
+  /* ---------- use cases ---------- */
+  var CASES_Q=[
+    ['Medical economist','Where is medical cost going, and why?','Portfolio analytics: breakdown bars, heatmap and the utilization vs cost per claim table.','Rank lines and regions by 12-month MLR, then split the worst by utilization and cost per claim, then by category.','Where to focus cost-containment and contracting work.','Medicare Advantage runs 89.1% with utilization of 7,514 and cost per claim of $1,890, both the highest of any line.'],
+    ['Actuary (pricing)','Are our rates keeping up with cost trend?','MLR trend, PMPM, utilization, cost per claim.','Compare achieved rate change with the cost trend for each line.','Rate requests, bids and trend assumptions.','Use the MLR lab: raise cost per claim 6% and see how much rate is needed to hold a 98% combined ratio.'],
+    ['Actuary (reserving)','What will recent months really cost?','Claims lag & IBNR: paid and count triangles, completion factors.','Apply the completion factors to the paid-to-date for each service month.','IBNR, the completed MLR and the rebate accrual.','Paid factor 2.068 in the first step. A service month with no lag yet is only 40% complete.'],
+    ['Provider network manager','Which regions and facilities are costing us more than they should?','Region breakdown, the heatmap, the claims drill-through with provider names.','Compare MLR, utilization and cost per claim by region, then open the biggest claims.','Contract renegotiation, network additions, site-of-care programs.','Eastern Shore (97.1%) and Western Maryland (97.1%) are the outliers; Baltimore (92.1%) is the biggest in dollars.'],
+    ['Claims operations manager','Are we paying fast, and are we paying right?','Claims inventory, denial reasons, auto-adjudication and turnaround on the overview.','Look at age buckets, the oldest claims and the top denial reasons.','Staffing, auto-adjudication rules, provider education.','499 claims pended, 30 past 30 days; top denial reason is missing prior authorization (CO-197).'],
+    ['Care and case management','Which members and claims need attention?','Claim drill-through (large claims), member drawer, age-band bars.','Open claims over $150K and members with high cost, read their timelines.','Referral to case management and disease programs.','Members 65+ cost $1,233 PMPM against $328 for children; 14 claims in the data exceed $150K (3 in the last 12 months).'],
+    ['Pharmacy director','Is drug cost under control?','Category bars and the utilization vs cost table for pharmacy.','Look at pharmacy’s share of MLR, utilization and cost per claim by line.','Formulary and specialty drug decisions.','Pharmacy is 20.0 points of MLR, the largest category, with 2,350 claims per 1,000 members.'],
+    ['Group sales and renewals','What should we offer each employer at renewal?','Roster by account, line and region.','Check an account’s size and region, then the line’s MLR and trend.','Renewal rate and plan-design recommendations.','Small Group runs 77.3% and has a $248K rebate estimate; Large Group is near its 85% floor.'],
+    ['Government programs manager','Are Medicare Advantage and Medicaid performing against contract?','MLR & rebates tab, line filter on analytics.','Check completed MLR against 85% and against bid assumptions.','Bid strategy, risk-score and care-gap initiatives.','Medicare Advantage 88.7% completed; Medicaid 87.3%. Medicaid membership fell during redetermination in 2023.'],
+    ['Finance (controller)','Do the books and the warehouse agree?','Reconciliation tab; roster and claims register.','Compare ledger and warehouse by month. Look for retro-termination and cut-off effects.','Approve, or hold the pack until the difference is explained.','August 2026 breached the 0.25% premium tolerance (−$61,400) because of a late retro-termination batch.'],
+    ['Compliance / audit','Can you prove a control worked?','Control register, report register, run audit log.','Pick a control, open its evidence link, check the date, owner and result. Compare the released hash with what was sent.','Pass, raise a finding, or require remediation.','CTL-04 is amber: 1,480 claims are held for eligibility. The question is who owns them and by when.'],
+    ['Data engineer','Is the data safe to use today?','Pipeline monitor, Data quality, Data lineage.','Read the last run, the failing rule, and the downstream impact in lineage.','Retry, fix the source, or block reports.','The 23 Sep run stopped at the quality gate because the PBM added a column (DQ-024).'],
+    ['Executive','Are we growing profitably?','Platform overview KPIs; Premium revenue vs incurred claims.','Read 12-month MLR, membership and the attention list together.','Growth, capital allocation and where to invest or exit.','12 months: premium $127.2M, incurred $107.2M, MLR 85.8%. Sep 2026 alone: MLR 83.0%, 12,464 members.']
+  ];
+  var CASES=[
+    ['Medical economist','Where is medical cost going, and why?',
+     'Portfolio analytics (sidebar, Business analytics). Keep the <b>Last 12 months</b> chip (Oct 2025 – Sep 2026). Scroll to the cards <b>MLR by line of business</b>, <b>MLR heatmap — line of business × region</b> and <b>Utilization vs cost per claim</b>.',
+     '<ul><li>Top tiles: MLR <b>85.8%</b>, Utilization <b>5,911</b>, Cost per claim <b>$1,463</b>.</li><li>MLR by line of business: Federal Employee Program 91.0%, Medicare Advantage 89.1%, Medicaid 87.9%, Individual 84.6%, Large Group 83.7%, Small Group 77.3%.</li><li>Click the <b>Medicare Advantage</b> bar. The Utilization vs cost per claim table now shows its mix: Inpatient <b>230</b> per 1,000 at <b>$16,911</b> a claim; Pharmacy <b>2,873</b> at <b>$1,177</b>.</li><li>Heatmap, Medicare Advantage row: Western Maryland <b>101%</b>, Baltimore Metro 92%, Hampton Roads 83%, Shenandoah Valley 80%.</li></ul>',
+     'Bar colour is the MLR band: green to 88%, amber 88–92%, red above 92%. Utilization is claims per 1,000 members per year; cost per claim is average incurred per claim. High MLR with high utilization means care is used more often; high MLR with high cost per claim means price or mix. Medicare Advantage is amber overall but over 100% in Western Maryland, where claims exceed premium after taxes and fees.',
+     'Where to focus cost-containment and contracting work.'],
+    ['Actuary (pricing)','Are our rates keeping up with cost trend?',
+     'Portfolio analytics. Keep <b>Last 12 months</b>: the arrow on each tile compares with the 12 months before. Click a line-of-business bar to filter, then read the <b>Incurred PMPM</b> tile (premium PMPM is the small print under it) and the <b>MLR trend</b> card with its 82–88% target band.',
+     '<ul><li>All lines: incurred PMPM <b>$721</b> against premium PMPM <b>$856</b>.</li><li>Incurred PMPM arrow by line, with premium PMPM in brackets: Federal Employee Program <b>▲ 19.9%</b> ($843), Individual <b>▲ 13.3%</b> ($957), Large Group ▲ 6.0% ($652), Medicare Advantage ▲ 4.2% ($1,334), Small Group ▲ 1.6% ($751), Medicaid ▲ 0.6% ($571).</li><li>Incurred PMPM: Medicare Advantage $1,183, Individual $776, Federal Employee Program $758, Small Group $568, Large Group $534, Medicaid $489.</li></ul>',
+     'Premium PMPM minus incurred PMPM is the margin per member before administrative cost. Compare the incurred arrow with the rate change you filed for that line (filed rates are not in the console). A line whose cost arrow is well above its rate change, like Federal Employee Program, is losing ground. The MLR lab in <b>Read the numbers</b> shows how much rate closes a gap.',
+     'Rate requests, bids and trend assumptions.'],
+    ['Actuary (reserving)','What will recent months really cost?',
+     'Close pack &amp; MLR (sidebar). In the month selector (top right) choose <b>Sep 2026</b>, then open the tab <b>Claims lag &amp; IBNR</b>. The buttons <b>Cumulative paid</b> and <b>Claims received (count)</b> switch the triangle.',
+     '<ul><li><b>Claims lag triangle</b>: the Sep ’26 row has only Lag 0 filled, <b>$3.64M</b> (shaded cells are the latest diagonal).</li><li><b>Age-to-age factors and completion</b>, bottom rows. Volume-weighted: <b>2.068</b> / 1.136 / 1.031 / 1.009 / 1.003. Completion factor: <b>2.499</b> / 1.209 / 1.064 / 1.032. % complete: <b>40.0%</b> / 82.7% / 94.0% / 96.9%.</li><li><b>IBNR estimate by service month</b>: Sep ’26 paid $3.64M, 40.0% complete, est. ultimate <b>$9.09M</b>, IBNR <b>$5.45M</b>. Aug ’26 $7.64M, 82.7%, $9.24M, $1.59M. Jul ’26 $8.86M, 94.0%, $9.42M, $0.57M. Total for the 12 service months: <b>$8.46M</b>.</li><li>Switch to <b>Claims received (count)</b>: factors 1.435 / 1.028 / 1.008.</li></ul>',
+     'Each factor is history, not a trend line: cumulative paid one month later ÷ cumulative paid now, pooled over earlier service months. The completion factor multiplies that factor and every later one (2.068 × 1.136 × 1.031 × … = 2.499). So September’s $3.64M × 2.499 = <b>$9.09M</b> expected for September services, and the <b>$5.45M</b> difference is still to be paid: about $3.9M next month (paid roughly doubles at the first step), the rest over the following months. It is paid-based, so it includes claims not yet received, pended and approved-but-unpaid. Counts complete faster than dollars, so a slow month is usually late payment, not late billing. The latest two months are marked <i>immature</i>: treat them as indicative.',
+     'IBNR, the completed MLR and the rebate accrual.'],
+    ['Provider network manager','Which regions and facilities are costing us more than they should?',
+     'Portfolio analytics. In the card <b>MLR by region</b>, click a region. Then scroll to <b>Drill-through detail</b> (Claims tab), click the <b>Incurred</b> header to sort, and click a claim to open its timeline.',
+     '<ul><li>Eastern Shore: MLR <b>97.1%</b> on $5.63M premium; utilization <b>6,541</b> against 5,911 plan-wide; cost per claim $1,473 against $1,463.</li><li>Western Maryland: <b>97.1%</b>, utilization 6,330, cost per claim $1,516.</li><li>Baltimore Metro: <b>92.1%</b> on <b>$23.98M</b> premium, utilization 6,495, cost per claim $1,488.</li><li>Lowest: Suburban Maryland 80.3%, Northern Virginia 80.6%.</li><li>A claim timeline lists the provider, date of service, billed, allowed, plan pays and member owes.</li></ul>',
+     'Compare the region’s Utilization and Cost per claim tiles with the plan’s (5,911 and $1,463). In this data the two small regions are mostly a how-often problem, not a unit-price problem; Baltimore is both and is the largest in dollars. The console does not show an allowed-to-billed discount by region; billed and allowed appear per claim only.',
+     'Contract renegotiation, network additions, site-of-care programs.'],
+    ['Claims operations manager','Are we paying fast, and are we paying right?',
+     'Platform overview, second row of tiles (latest month, Sep 2026). Click <b>Pended inventory</b> or <b>Denial rate</b> to open Close pack → Sep 2026 → <b>Claims inventory</b> tab.',
+     '<ul><li>Overview tiles: Claims received <b>6,281</b>; Auto-adjudication <b>83.6%</b>; Denial rate <b>6.9%</b>; Avg turnaround <b>2.5 days</b>; Pended inventory <b>499</b> (<b>$1.26M</b> reserve, <b>30</b> past 30 days).</li><li>Claims inventory tab, <b>Inventory by age</b>: 0–15 days 377, 16–30 days 92, 31–45 days 20, 46+ days 10. Tiles above it: average age 10.2 days, est. prompt-pay interest $814.</li><li><b>Denials in Sep 2026</b>: 435 of 6,295 adjudicated claims (6.9%). Top reasons: CO-197 prior authorization absent <b>99</b>, CO-18 duplicate 67, CO-50 not medically necessary 52, CO-27 coverage terminated 49.</li></ul>',
+     'The 31–45 and 46+ day bars are the ones past the 30-day clean-claim standard: 20 + 10 = 30 claims, $123K of reserve at risk of interest. The table below the bars lists them; sort by Age (d). Auto-adjudication is the share finalized with no manual touch; a falling auto rate means more manual work and longer turnaround. The 12-month figures (83.3%, 6.9%, 2.6 days) are on <b>Read the numbers</b>.',
+     'Staffing, auto-adjudication rules, provider education.'],
+    ['Care and case management','Which members and claims need attention?',
+     'Portfolio analytics → <b>Last 12 months</b> → scroll to <b>Drill-through detail</b>. On the <b>Claims</b> tab click the <b>Incurred</b> header; on the <b>Members</b> tab click <b>Incurred</b>. For age, use the Metric selector (top right) → <b>Incurred PMPM</b> and read the age-band card.',
+     '<ul><li>Claims of $150K or more received in the last 12 months: <b>3</b> (14 in the whole data set). Largest: HV2502533985, Inpatient, Medicare Advantage, <b>$202,174</b>, received 12 Oct 2025; then $196,686 (MA, Dec 2025) and $194,293 (Individual, Jul 2026).</li><li>Members tab, highest incurred: Thomas Davis (MA, age 88) <b>30 claims, $293,710</b>; James Johnson (Individual, 56) 11 claims, $206,695; Sarah Anderson (MA, 85) $203,218.</li><li>Incurred PMPM by age band: 65+ <b>$1,233</b>, 50–64 $1,052, 35–49 $528, 18–34 $336, 0–17 <b>$328</b>.</li></ul>',
+     'A member with many claims (30) differs from one large claim ($202K): the first needs care coordination, the second needs a catastrophic-case review and stop-loss notice. The Attention list on the overview only flags large claims received in the latest month, so it is empty for September 2026. All names are fictional.',
+     'Referral to case management and disease programs.'],
+    ['Pharmacy director','Is drug cost under control?',
+     'Portfolio analytics → <b>Last 12 months</b>. Open the table <b>Utilization vs cost per claim</b> and click the <b>Pharmacy (PBM)</b> row. The cards then show pharmacy only: <b>MLR by line of business</b> becomes each line’s pharmacy contribution.',
+     '<ul><li>Plan-wide table, Pharmacy row: Util /1,000 <b>2,350</b>; Cost / claim <b>$860</b>; PMPM <b>$169</b>; Share of cost <b>23.4%</b>. Pharmacy is the largest category (MLR contribution 20.1 points), ahead of Inpatient at 18.7.</li><li>After clicking Pharmacy, MLR by line of business reads: Medicare Advantage <b>21.2%</b>, Individual 20.4%, Large Group 20.1%, Federal Employee Program 19.3%, Small Group 18.5%, Medicaid 18.4%.</li><li>Medicare Advantage pharmacy: 2,873 claims per 1,000 at $1,177 a claim, PMPM $282.</li></ul>',
+     'Contribution means points of plan MLR caused by that category (premium stays whole). Pharmacy claims are frequent and small, so a pharmacy problem is usually volume and drug mix (specialty, GLP-1), not individual claim size. Compare Medicare Advantage’s $1,177 with the plan’s $860.',
+     'Formulary and specialty drug decisions.'],
+    ['Group sales and renewals','What should we offer each employer at renewal?',
+     'Close pack &amp; MLR → month <b>Sep 2026</b> → tab <b>Enrollment &amp; premium</b>; use the line chips (Large Group, Small Group) and the search box. Then the tab <b>MLR &amp; rebates</b> for the line’s minimum.',
+     '<ul><li>The roster has 113 account lines. Largest Large Group account in Sep 2026: <b>Greenbrier Technology Inc.</b> (G100270), Northern Virginia, <b>225</b> members, premium <b>$149,108</b>, PMPM <b>$663</b>.</li><li>Largest Small Group: Maple Auto Group LLC (G100711), 59 members, $45,297, PMPM $768.</li><li>Line level (Portfolio analytics): Small Group MLR <b>77.3%</b> on $17.35M; Large Group 83.7%.</li><li>MLR &amp; rebates tab: Small Group completed <b>78.5%</b> against an 80% minimum, est. rebate <b>$248,049</b>; Large Group 84.2% against 85%, <b>$181,842</b>.</li></ul>',
+     'The roster shows size, region and price per member, not the account’s own claims, so renewal pricing uses the line’s MLR and trend. A line below its minimum owes a rebate, which argues for reinvesting or limiting rate cuts. The roster’s Adds and Terms columns show movement in the month.',
+     'Renewal rate and plan-design recommendations.'],
+    ['Government programs manager','Are Medicare Advantage and Medicaid performing against contract?',
+     'Close pack &amp; MLR → month <b>Sep 2026</b> → tab <b>MLR &amp; rebates</b>: cards <b>Completed MLR by line vs minimum</b> and <b>MLR and rebate by line of business</b>.',
+     '<ul><li>Top tiles: Completed MLR all lines <b>85.5%</b>; Reported MLR same period 85.9%; IBNR in the period <b>$0.84M</b>; Est. rebate liability <b>$429,891</b>. Service months Jul ’25 – Jun ’26.</li><li>Medicare Advantage: completed <b>88.7%</b> against an 85% minimum (reported 89.8%), no rebate. Medicaid: <b>87.3%</b> against 85% (reported 86.7%). Federal Employee Program 88.8%.</li></ul>',
+     'The minimum is a floor: above it, no rebate. Being 3.7 points above the floor (Medicare Advantage) leaves 11.3% of premium for administration and margin, which is thin. Completed counts claims by service date with IBNR; reported counts them as processed, so the two differ (Medicaid completed is higher than reported).',
+     'Bid strategy, risk-score and care-gap initiatives.'],
+    ['Finance (controller)','Do the books and the warehouse agree?',
+     'Data quality (sidebar) → tab <b>Reconciliation</b>: tiles and the table <b>Premium reconciliation — finance GL vs warehouse</b>. Click a row to open that month’s close pack; its <b>Versions &amp; controls</b> tab lists the 12 pre-submission checks.',
+     '<ul><li>Aug 2026: premium variance <b>−$61,400</b> (−0.565% of premium), status <b>breach</b> (tolerance ±0.25%); note: late-posted retro-termination batch #7701, resolved 04 Sep after re-extract. Paid variance −$2,400 (tolerance is zero).</li><li>Sep 2026: variance <b>+$11,860</b> (0.109%), within tolerance; note: GL cut-off timing on 30 Sep.</li><li>Close pack checks: the paid and incurred lines tie to the warehouse for every month.</li></ul>',
+     'Variance = warehouse − ledger. Within ±0.25% is a tolerance item with an explanation; outside is a breach needing a cause code before the pack can be approved. Paid has zero tolerance because it ties to the payment register.',
+     'Approve, or hold the pack until the difference is explained.'],
+    ['Compliance / audit','Can you prove a control worked?',
+     'Audit &amp; governance (sidebar) → tabs <b>Controls</b>, <b>Report register</b> and <b>Run audit log</b>.',
+     '<ul><li>Controls: <b>15 / 16</b> passing; one exception, <b>CTL-04</b> Eligibility integrity (owner Claims Ops, evidence rule DQ-014), status warn: <b>1,480</b> claims held; retro-enrollment backlog under review.</li><li>Report register: RPT-2026-09 <b>Approved</b>, version 2, with a SHA-256 hash for tamper evidence.</li><li>Run audit log: one row per pipeline run; click for stage detail.</li></ul>',
+     'Open a control, follow its evidence link (rule or report), and check the date, owner and result. Compare the hash in the register with the file that was sent. Held claims are excluded from reports, so MLR may be slightly understated until they are resolved.',
+     'Pass, raise a finding, or require remediation.'],
+    ['Data engineer','Is the data safe to use today?',
+     'Pipeline monitor (sidebar) → latest run and <b>Run history</b>; Data quality → <b>Scorecard</b> and <b>Rules</b>; Platform overview → <b>Lineage health</b> → <i>Trace the Power BI report to source</i>.',
+     '<ul><li>Banner: pipeline healthy with warnings; latest run <b>RUN-20261006-0200</b>; DQ score <b>99.61%</b>; 30-day success <b>96.8%</b> (one failed run).</li><li>Failed run <b>RUN-20260923-0200</b>: Data-quality gate failed, the PBM pharmacy file added column <i>specialty_tier</i> (contract v1.4); Staging through the Power BI refresh were skipped.</li><li>Latest run warning: 5 claims quarantined, member not eligible on date of service (DQ-014). Rules in warning: DQ-003 (9 records), DQ-014 (<b>1,480</b>), DQ-021 (3,100).</li></ul>',
+     'A red stage stops everything after it, so look at which stage failed first, then open lineage to see which reports depend on it. A warning lets the run finish but leaves records out of reports.',
+     'Retry, fix the source, or block reports.'],
+    ['Executive','Are we growing profitably?',
+     'Platform overview (sidebar) — top rows and the <b>Attention</b> card; then Portfolio analytics → <b>Last 12 months</b> for the rolling view.',
+     '<ul><li>Overview tiles, <b>latest month (Sep 2026)</b>: Premium <b>$10.89M</b>; Members (member months) <b>12,464</b>; Paid <b>$7.06M</b> (79.7% of incurred); Incurred <b>$8.87M</b> (paid + $1.80M outstanding); MLR <b>83.0%</b>.</li><li>Portfolio analytics, <b>Last 12 months</b>: Premium <b>$127.22M</b>; Paid $105.20M; Incurred <b>$107.18M</b> (paid + $1.97M outstanding); MLR <b>85.8%</b>; 148,708 member months.</li><li>Attention card: open warnings such as lines over 90% MLR, aged pended claims and the close-pack due date.</li></ul>',
+     'Never compare a month tile with a 12-month tile: a single month moves by 5 points on a few claims. The 12-month MLR of 85.8% is inside the 82–88% target band, but Federal Employee Program is at 91.0% and Medicare Advantage at 89.1%. Paid is lower than incurred because recent claims are still being paid.',
+     'Growth, capital allocation and where to invest or exit.']
+  ];
+  var roles=['All'].concat(CASES.map(function(c){return c[0]})), role='All', rs=$('#roles'), ms=$('#mode'), mode='quick';
+  try{var sm=localStorage.getItem('c360h-casemode');if(sm==='quick'||sm==='detail')mode=sm}catch(e){}
+  function cases(){
+    ms.innerHTML=[['quick','Quick reference'],['detail','Detailed: when I am confused']].map(function(m){return '<button type="button" aria-pressed="'+(m[0]===mode)+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join('');
+    ms.querySelectorAll('button').forEach(function(b){b.onclick=function(){mode=b.dataset.m;try{localStorage.setItem('c360h-casemode',mode)}catch(e){}cases()}});
+    rs.innerHTML=roles.map(function(r){return '<button type="button" aria-pressed="'+(r===role)+'" data-r="'+esc(r)+'">'+esc(r)+'</button>'}).join('');
+    rs.querySelectorAll('button').forEach(function(b){b.onclick=function(){role=b.dataset.r;cases()}});
+    var src=mode==='quick'?CASES_Q:CASES;
+    $('#cmode').textContent=mode==='quick'?'One-glance version: where to look, what to do, and the headline number.':'Step-by-step version: the page and tab to open, the exact values you will see, and how to read them.';
+    $('#caselist').innerHTML=src.filter(function(c){return role==='All'||c[0]===role}).map(function(c){
+      var rows=mode==='quick'?[['Look at',c[2]],['How',c[3]],['Decide',c[4]],['This plan',c[5]]]:[['Open',c[2]],['Find',c[3]],['Read it as',c[4]],['Decide',c[5]]];
+      return '<div class="card"><span class="pill">'+c[0]+'</span><h3 style="margin-top:6px;font-size:17px">'+c[1]+'</h3><dl class="kv">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl></div>'}).join('');
+  }
+  cases();
+
+  /* ---------- day to day by role ---------- */
+  var JOBS=[
+    {id:"jr",name:"Junior analyst",line:"Keeps reports accurate and current, answers clearly defined questions, and shows the evidence. Work is assigned and reviewed.",
+     day:[
+      ["08:30","Check the platform before trusting any report.","Platform overview: health banner and Attention card","Banner: healthy with warnings, latest run RUN-20261006-0200, DQ score 99.61%. Note anything that touches your reports, such as 1,480 claims held for eligibility (DQ-014)."],
+      ["09:00","Confirm the refreshed Power BI report matches the console.","Overview tiles; Portfolio analytics tiles","Sep 2026 premium $10.89M, MLR 83.0%. Last 12 months: incurred $107.18M, MLR 85.8%. If your report differs, log the gap and ask before sending anything."],
+      ["10:00","Pull a number for an ad hoc request.","Portfolio analytics: bars, heatmap, drill-through","For example, Medicare Advantage MLR by region: Western Maryland 101%, Baltimore Metro 92%. Export, build the visual, label the period and basis."],
+      ["13:00","Build or fix a visual from a ticket.","Your Power BI file","Add a KPI tile with a delta, fix a slicer, apply the green/amber/red MLR bands (88% and 92%). Follow the report standards you were given."],
+      ["15:00","Tie a total to the warehouse and keep the evidence.","SQL or Excel pivot against the close pack roster or claims register","Roster premium ties to warehouse premium; paid lines tie to paid claims. Save the query and the result with the ticket."],
+      ["16:30","Update tickets and hand off.","Ticket system, team notes","What changed, what you checked, what is still open."]],
+     rhythm:[["Weekly","Refresh the standing reports, check slicer defaults and filters, review open tickets with your lead."],["Month-end, day 1–3","Run the checklist on the pack numbers: roster premium, claims register, paid and incurred ties, reconciliation tolerance (premium ±0.25%, paid zero). Flag every difference, do not explain it away."]],
+     owns:["Accuracy of the visuals you build","Tie-out evidence and ticket notes"],
+     notown:["Metric definitions","Model design","IBNR, completion factors and rebate methods"],
+     skills:["Power BI: import, basic DAX (SUM, DIVIDE, CALCULATE), Power Query, formatting, slicers","SQL: SELECT, JOIN, GROUP BY. Excel pivots","KPI meanings: premium, member months, PMPM, paid vs incurred, MLR, utilization"],
+     esc:["A difference you cannot explain within about 30 minutes","A number outside what you expect with no obvious cause","Any case where member names or PHI could be exposed"]},
+    {id:"mid",name:"Mid-level analyst",line:"Owns a subject area end to end: the data model, the measures, the monthly report and the explanation. Reviews junior work.",
+     day:[
+      ["08:30","Triage the platform and decide what it means for your area.","Data quality: Scorecard and Rules; Overview Attention card","Rules in warning: DQ-003 (9 records), DQ-014 (1,480), DQ-021 (3,100 late-filed). Decide whether to put a note on your report."],
+      ["09:30","Answer a stakeholder question with analysis, not just a number.","Portfolio analytics: region, line and category cuts","Why is Eastern Shore 97.1%? Utilization 6,541 against 5,911 plan-wide, cost per claim $1,473 against $1,463. So it is how often care is used, not price."],
+      ["11:30","Build or change a measure and test it.","Power BI model","Add a category contribution to MLR, or completed MLR by line. Test it with every slicer on: premium must stay whole when a category is filtered."],
+      ["14:00","Review a junior colleague’s work.","Their Power BI file and tie-out evidence","Check the basis label, the period, and that the totals tie."],
+      ["15:30","Reconcile and explain a variance.","Data quality → Reconciliation","Aug 2026 premium variance −$61,400 (−0.565%) was a breach; Sep 2026 +$11,860 is within the 0.25% tolerance."],
+      ["16:30","Document the definition or change.","Business definitions, data dictionary","Write the formula, the source field, the owner and what changed."]],
+     rhythm:[["Weekly","Lines of business over 90% MLR, auto-adjudication and turnaround, pended claims past 30 days (30 at Sep 2026) passed to Claims Ops, report refresh time."],["Month-end, day 3–10","Write the commentary on any MLR move above 5 points. Prepare the MLR & rebates view: completed MLR 85.5% against reported 85.9%, estimated rebate $429,891 across Large Group and Small Group."]],
+     owns:["The semantic model and measures for your domain","The monthly report and its commentary","Quality of junior work in your area"],
+     notown:["Cross-team definition disputes","Rebate accrual decisions","Regulatory filings"],
+     skills:["Power BI: star schema, relationships, advanced DAX (CALCULATE, variables, time intelligence), row-level security, incremental refresh, performance tuning","SQL: window functions, CTEs, large claims tables","Reading a lag triangle: factors, completion, IBNR. Reported vs completed MLR","Gathering requirements and writing the answer in plain words"],
+     esc:["Two teams quoting different definitions of the same measure","Anything that changes the rebate accrual or a regulatory figure","A permissions or PHI question you cannot settle"]},
+    {id:"sr",name:"Senior analyst",line:"Sets the definitions, guards what leaves the team, and advises decisions. Less building, more judging, designing and teaching.",
+     day:[
+      ["08:30","Scan the risks and the open exceptions.","Overview Attention card; Audit & governance → Controls","15 of 16 controls passing; CTL-04 (1,480 claims held) is the open one. Decide who must act and by when."],
+      ["09:30","Review and approve measure or model changes.","Pull requests, model reviews","Is the basis stated? Does every total still tie? Is the change documented and ticketed (CTL-11)?"],
+      ["11:00","Interpret results with the actuary and Finance.","Close pack → MLR & rebates; Claims lag & IBNR","Large Group completed 84.2% against an 85% floor, est. rebate $181,842. Small Group 78.5% against 80%, $248,049. Sep 2026 IBNR $5.45M is a paid-basis estimate, not a KPI-tile number."],
+      ["13:30","Advise a decision.","Portfolio analytics, MLR trend","Federal Employee Program 91.0% with incurred PMPM up 19.9%; Medicare Advantage 89.1%, Western Maryland over 100%. Recommend where to look first and what you would need to confirm."],
+      ["15:30","Set priorities and mentor.","Team backlog; one-to-ones","Decide which reports to build, merge or retire. Teach the paid vs incurred basis so the team can catch it itself."],
+      ["16:30","Brief leadership.","Overview and Portfolio analytics","Give the 12-month view first (MLR 85.8%, inside 82–88%), then the exceptions."]],
+     rhythm:[["Weekly","Run the team’s quality review: definitions, report standards, backlog, recurring questions."],["Month-end, day 3–10","Act as approver on the close pack (not the same person as the preparer), check the 12 pre-submission checks, release within 7 days of generation, record the hash."]],
+     owns:["Definitions and report standards","What leaves the team and its accuracy","Priorities and mentoring"],
+     notown:["Actuarial reserving method (you challenge and use it)","Legal and regulatory interpretation (Compliance)"],
+     skills:["Everything in mid-level, plus design review and governance","Actuarial literacy: IBNR, completion, rebate tests, trend","Regulatory awareness: ACA MLR, Medicare Advantage and Medicaid minimums, prompt pay, HIPAA minimum necessary","Stakeholder management, storytelling, saying no with evidence"],
+     esc:["Regulatory or rebate exposure","A possible misstatement in a released pack","Resourcing and data access decisions"]},
+    {id:"de",name:"Data engineer",line:"Gets trusted data to the warehouse on time, with controls. Analysts depend on the pipeline; you own it and the rules around it.",
+     day:[
+      ["07:30","Check the overnight run (02:00 UTC).","Pipeline monitor: latest run, Stage timeline, Run log","Latest run RUN-20261006-0200 finished with a warning: 5 claims quarantined, member not eligible on date of service. A failed run stops every stage after it."],
+      ["08:30","Fix, retry and communicate a failure.","Run detail, Data quality → Rules","23 Sep: the PBM file added the column specialty_tier, so the data-quality gate blocked the run (DQ-024). Agree the contract change with the vendor, rerun, tell the analysts."],
+      ["10:00","Work the quarantine and warning queue.","Data quality → Rejected records","DQ-014 holds 1,480 claims until enrollment catches up. Clear anything older than 14 days or assign an owner."],
+      ["11:30","Build a change: a new column, mart or measure source.","Transform and mart code, tests","Example: the paid and incurred basis fix, with both a same-claims basis and the calendar basis kept for reconciliation. Add a test that paid + outstanding = incurred."],
+      ["14:00","Check lineage before you change anything.","Data lineage → impact analysis","See which marts and the Power BI report depend on the asset. Tell their owners first."],
+      ["15:30","Performance and SLAs.","Run history bars, Pipeline monitor","Median run time target 12 minutes; the Power BI refresh on 15 Sep took 247 s against 128 s; the 837 file on 22 Sep arrived 02:51 against a 02:30 SLA."],
+      ["16:30","Raise and review changes properly.","Pull request and ticket","Every rule change needs both (CTL-11). Update the dictionary and lineage."]],
+     rhythm:[["Weekly","Quality score trend, file SLAs, schema-contract changes, rules in warning, rule change log."],["Month-end, day 1–2","Final load complete, reconciliation passes (premium within ±0.25%, paid variance zero), then hand over to the analysts for the day-3 pack."]],
+     owns:["Pipelines, schedules and run logs","Data-quality rules and data contracts","Lineage and the technical dictionary"],
+     notown:["Business definitions such as MLR (analysts and actuaries own them)","Rebate and reserve methods"],
+     skills:["SQL (heavy), plus Python, Spark or dbt","Orchestration: Azure Data Factory, Fabric, Airflow or similar","EDI basics: 834 enrollment, 837 claims, 835 remittance","Data modelling, testing, CI/CD, monitoring","Security: PHI handling, access control, audit trail"],
+     esc:["Vendor schema drift or a missed SLA","Possible PHI exposure","A change that would alter historical numbers"]}
+  ];
+  var CMP=[
+    ["Scope","One report or task at a time","A subject area","A function and its definitions","The pipeline and the rules"],
+    ["Who sets the task","Lead or ticket","Stakeholders, with your lead","Leadership and stakeholders","Analysts, vendors and operations"],
+    ["Typical output","A correct report, a tie-out, an ad hoc number","A model, a monthly report, commentary","Decisions, definitions, review sign-off","A reliable daily load, tests, fixes"],
+    ["Who reviews your work","A mid or senior analyst","Senior analyst","Peers and the approver chain","Code review, change control"],
+    ["Power BI depth","Build visuals, basic DAX","Model and advanced DAX, security, performance","Design review, standards, governance","Dataset refresh, gateways, source performance"],
+    ["SQL depth","Basic joins and aggregation","Window functions, tuning","Reviews and spots errors","Heavy daily use"],
+    ["Insurance depth","Know the KPIs and statuses","Read triangles, reported vs completed MLR","Rebate tests, regulation, trend","EDI files and claim data quirks"],
+    ["Main risk","Reporting a number without checking it ties","Wrong basis or filter in a measure","Approving what you have not understood","A silent schema or logic change"]
+  ];
+  var jsel="jr", jsg=$("#jobsel");
+  function jobs(){
+    jsg.innerHTML=JOBS.map(function(j){return "<button type=\"button\" aria-pressed=\""+(j.id===jsel)+"\" data-j=\""+j.id+"\">"+j.name+"</button>"}).join("");
+    jsg.querySelectorAll("button").forEach(function(b){b.onclick=function(){jsel=b.dataset.j;jobs()}});
+    var j=JOBS.filter(function(x){return x.id===jsel})[0];
+    var li=function(a){return "<ul style=\"margin:2px 0 8px;padding-left:18px\">"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"};
+    $("#jobbody").innerHTML="<div class=\"card\"><span class=\"pill\">"+j.name+"</span><p style=\"margin:8px 0 0\">"+j.line+"</p></div>"
+     +"<div class=\"eyebrow\">A typical day</div><div class=\"tablewrap\"><table><thead><tr><th>When</th><th>Task</th><th>Where in the console</th><th>What you would be looking at</th></tr></thead><tbody>"
+     +j.day.map(function(d){return "<tr><td class=\"mono\" style=\"white-space:nowrap\">"+d[0]+"</td><td><b>"+d[1]+"</b></td><td>"+d[2]+"</td><td>"+d[3]+"</td></tr>"}).join("")+"</tbody></table></div>"
+     +"<div class=\"eyebrow\">Weekly and month-end</div><div class=\"tablewrap\"><table><tbody>"+j.rhythm.map(function(r){return "<tr><td style=\"white-space:nowrap\"><b>"+r[0]+"</b></td><td>"+r[1]+"</td></tr>"}).join("")+"</tbody></table></div>"
+     +"<div class=\"grid\"><div class=\"card\"><h3>You own</h3>"+li(j.owns)+"<h3 style=\"margin-top:10px\">You do not own</h3>"+li(j.notown)+"</div>"
+     +"<div class=\"card\"><h3>Skills in daily use</h3>"+li(j.skills)+"</div>"
+     +"<div class=\"card\"><h3>Escalate when</h3>"+li(j.esc)+"</div></div>";
+  }
+  jobs();
+  $("#rolecmp").innerHTML="<thead><tr><th></th>"+JOBS.map(function(j){return "<th>"+j.name+"</th>"}).join("")+"</tr></thead><tbody>"+CMP.map(function(r){return "<tr><td><b>"+r[0]+"</b></td>"+r.slice(1).map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</tbody>";
+
+  /* ---------- workflows ---------- */
+  var WF=[
+    ['Enrollment to premium','From sale to billed premium.',[
+      ['Employer or individual applies','Employer, broker','Plan choice, group size, census or application.',''],
+      ['Rate is applied','Underwriting','Filed rate by line, age band and region.','Filed-rate table'],
+      ['Enroll members','Enrollment & Eligibility Ops','834 file creates member records and coverage dates.','DQ-001 to DQ-008'],
+      ['Bill premium','Finance','Member-month premium posted to the ledger.','DQ-009 to DQ-012'],
+      ['Changes and terminations','Enrollment Ops','Adds, terms and retro-changes create restatements.','DQ-014'],
+      ['Renew','Underwriting','New rate and plan design for the next year.','']
+    ]],
+    ['Claim lifecycle','From service to payment and adjustment.',[
+      ['Care is delivered','Provider','Service on a date, often with prior authorization.',''],
+      ['Claim is submitted','Provider, clearinghouse','837 file; acknowledgments 999 and 277CA.','CTL-01'],
+      ['Receive and validate','Claims platform','Check member, provider, diagnosis, duplicates.','DQ-013 to DQ-016'],
+      ['Adjudicate','Claims platform, analyst','Auto or manual review: pay, deny or pend.','DQ-017, DQ-019'],
+      ['Set the reserve while pended','Claims platform','Expected payment held until finalized.','CTL-13'],
+      ['Pay','Claims payment ops','EFT or check; 835 remittance.','DQ-018, DQ-023'],
+      ['Adjust or recover','Claims ops, SIU','Recoupments, corrected claims and coordination of benefits.',''],
+      ['Appeal if denied','Provider, appeals','Denials can be appealed. Not tracked in the console.','']
+    ]],
+    ['Daily data pipeline','How the data gets into the console. Runs at 02:00 UTC.',[
+      ['Ingest five sources in parallel','Data engineering','Enrollment, premium billing, medical claims, pharmacy, provider reference.','DQ-020 file arrives by 02:30; DQ-024 schema check'],
+      ['Land raw','Pipeline','Exact copy, never edited.','CTL-01 file completeness and acknowledgments'],
+      ['Quality gate','Pipeline','24 rules reject, quarantine, warn, alert or block.','CTL-02, CTL-03, CTL-04'],
+      ['Stage','Pipeline','Types fixed and duplicates removed.','CTL-03'],
+      ['Transform','Pipeline','Member months, premium, claim movement and payment lag.','CTL-07 independent recompute'],
+      ['Load the model','Pipeline','Dimensions and facts.',''],
+      ['Reconcile','Pipeline, finance','Ledger vs warehouse; payment register vs warehouse.','CTL-05, CTL-06'],
+      ['Build reports and refresh Power BI','Pipeline, BI','Roster, register, inventory, triangles, MLR, cube, then the semantic model.','']
+    ]],
+    ['Month-end close pack','From close to release.',[
+      ['Month-end load completes','Data engineering','Final data for the month is in.','CTL-01'],
+      ['Generate the pack (day 3)','Finance Ops','Version 1 with hash.','CTL-09'],
+      ['Run 12 pre-submission checks','Finance Ops','Ties to warehouse, premium re-performed, reconciliations, taxes band, reserve tie-out, triangle tie-out, prompt-pay.','CTL-05 to CTL-08, CTL-13, CTL-14, CTL-16'],
+      ['Explain moves over 5 points','Actuarial','Reviewer comment on MLR changes.','CTL-08'],
+      ['Approve (four eyes)','A person other than the preparer','Reviews checks and signs off.','CTL-09'],
+      ['Release by generation date + 7 days','Finance Ops','Pack goes to Finance and Actuarial; regulatory extracts follow quarterly.',''],
+      ['Record version and hash','Finance Ops','Register updated; evidence filed; retained 10 years, immutable.','Report register']
+    ]],
+    ['Data-quality exception','What happens when a record fails.',[
+      ['Rule fails','Pipeline','Action depends on the rule: reject, quarantine, warn, alert or block.',''],
+      ['Record is held','Pipeline','Rejected or quarantined records are logged with rule, key and reason. PHI fields are masked.',''],
+      ['Owner is notified','Console manager','Owner shown on the record; export the list for them.',''],
+      ['Source is fixed','Source owner','Enrollment, claim or premium corrected in the source system.',''],
+      ['Record is resubmitted','Pipeline','Passes on the next run, or auto-corrected.',''],
+      ['Escalate if stale','Console manager','Anything older than 14 days.','']
+    ]],
+    ['Pack correction','When data changes after the pack is generated.',[
+      ['Spot the change','Anyone','A late retro-enrollment batch or correction lands.',''],
+      ['Fix the data upstream','Data engineering, source owner','Never edit the pack by hand.','CTL-11 if a rule changes'],
+      ['Rerun the pipeline','Data engineering','Fresh load and reconciliation.',''],
+      ['Regenerate','Finance Ops','Version 2; version 1 becomes Superseded.','Report register'],
+      ['Record the reason and recheck','Finance Ops','Reason in the version note; all 12 checks again.','CTL-09'],
+      ['Approve and release','Approver','Fresh four-eyes approval.','']
+    ]],
+    ['Prompt-pay management','Keeping pended claims inside 30 days.',[
+      ['Review the inventory','Claims Ops','Pended claims by age bucket each morning.','CTL-16'],
+      ['Find the cause','Claims Ops','One provider, category, reviewer queue or missing document?',''],
+      ['Escalate the oldest','Claims Ops lead','Anything past 25 days is worked the same day.',''],
+      ['Decide and pay','Analyst','Pay, deny with a reason, or request information.','DQ-017'],
+      ['Measure interest','Finance','Interest accrued on claims paid after 30 days.',''],
+      ['Report monthly','Claims Ops','Share on time and aged claims in the pack.','Pre-submission check 12']
+    ]],
+    ['Annual MLR rebate cycle','How the minimum-MLR test works through the year. Typical practice; only the data parts are in the console.',[
+      ['Monitor monthly','Actuarial','Completed MLR by line on the MLR & rebates tab.',''],
+      ['Accrue the liability','Finance','If a line is below its floor, book an estimated rebate.',''],
+      ['Close the year and let claims run out','Actuarial','Use run-out for the full period; apply credibility and averaging rules.',''],
+      ['Classify quality-improvement spend','Compliance, Finance','Eligible QI activities can count toward the numerator.',''],
+      ['File the report','Compliance','Annual regulator report and, if due, rebates to policyholders.',''],
+      ['Feed back to pricing','Actuarial','A rebate means the rate was higher than experience required.','']
+    ]]
+  ];
+  var wf=0, fs=$('#flowsel');
+  function flows(){
+    fs.innerHTML=WF.map(function(w,i){return '<button type="button" aria-pressed="'+(i===wf)+'" data-i="'+i+'">'+w[0]+'</button>'}).join('');
+    fs.querySelectorAll('button').forEach(function(b){b.onclick=function(){wf=+b.dataset.i;flows()}});
+    var w=WF[wf];
+    $('#flowbody').innerHTML='<h3>'+w[0]+'</h3><p class="muted" style="font-size:14px">'+w[1]+'</p><ol class="flow2">'+w[2].map(function(s,i){return '<li data-n="'+(i+1)+'"><div><b>'+s[0]+'</b> <span class="pill">'+s[1]+'</span></div><div class="meta">'+s[2]+(s[3]?' · Control: <span class="mono">'+s[3]+'</span>':'')+'</div></li>'}).join('')+'</ol>';
+  }
+  flows();
+
+  /* ---------- glossary ---------- */
+  var GL=[
+    ['Insurance basics','Health plan / insurer','The organisation that collects premium and pays for covered care.','Harborview Health Plan in this data.'],
+    ['Insurance basics','Member','A person covered by the plan.','Member IDs look like HVH412099001. Names are fictional.'],
+    ['Insurance basics','Subscriber / dependent','The policyholder (employee or primary enrollee) and the family members covered under them.',''],
+    ['Insurance basics','Line of business (LOB)','A market segment: Large Group, Small Group, Individual (ACA), Medicare Advantage, Medicaid Managed Care, Federal Employee Program.','The line dimension.'],
+    ['Insurance basics','Large group / small group','Employer coverage. The size cut-off for “large” is set by the state (100 employees in many places).','Different MLR floors: 85% and 80%.'],
+    ['Insurance basics','Individual market / ACA marketplace','Coverage bought by individuals, often with premium subsidies.','4.2% taxes and fees in this model.'],
+    ['Insurance basics','Medicare Advantage (MA)','A private plan that covers Medicare beneficiaries in return for a monthly payment from CMS.','Capitation, adjusted by risk score.'],
+    ['Insurance basics','Medicaid managed care','A plan that covers Medicaid members for a monthly rate set by the state.','Rates change on a rate year (July in this model).'],
+    ['Insurance basics','FEHB / Federal Employee Program','Coverage for federal employees and retirees.','Service charge instead of premium tax.'],
+    ['Insurance basics','Plan type: HMO, PPO, EPO, POS, HDHP','How the network and cost sharing work. HMO needs referrals, PPO allows out-of-network, HDHP pairs a high deductible with a savings account.','Plan type on each member.'],
+    ['Insurance basics','Network / in-network','Providers under contract with the plan at agreed rates.','Network status on each provider.'],
+    ['Insurance basics','Deductible, copay, coinsurance','The member’s share of cost: a fixed amount before the plan pays, a flat fee, and a percentage.','Member responsibility on each claim.'],
+    ['Insurance basics','Out-of-pocket maximum','The most a member pays in a year; the plan pays 100% after it.','Why inpatient cost sharing is lower in the model.'],
+    ['Insurance basics','Open enrollment','The period when people can join or change plans, mostly for 1 January.','Enrollment peaks each January.'],
+    ['Insurance basics','Special enrollment / retro-eligibility','Joining outside open enrollment, or coverage dates changed backwards.','A source of claims held for eligibility.'],
+    ['Insurance basics','Prior authorization','Plan approval required before certain services.','Top denial reason when missing.'],
+    ['Insurance basics','Coordination of benefits (COB)','Rules for who pays first when a member has more than one coverage.',''],
+    ['Premium & revenue','Premium','What the member, employer or government pays for coverage.',''],
+    ['Premium & revenue','Premium revenue','Premium earned for a month.','The summary tile.'],
+    ['Premium & revenue','Capitation','A fixed monthly payment per member in place of per-claim billing.','Medicare Advantage and Medicaid.'],
+    ['Premium & revenue','Rate filing','Submitting premium rates to a state regulator for approval or notice.','Filed rate in DQ-011.'],
+    ['Premium & revenue','Rate year','The period a set of rates applies. January for most lines; July for Medicaid in this model.',''],
+    ['Premium & revenue','Premium taxes and fees','State premium tax, marketplace user fees and the FEHB service charge.','1.85% of premium overall.'],
+    ['Premium & revenue','Adjusted premium','Premium after taxes and fees. The MLR denominator.',''],
+    ['Premium & revenue','Member months (MM)','Members covered, summed over months.',''],
+    ['Premium & revenue','PMPM','Per member per month.','Premium PMPM $856.'],
+    ['Premium & revenue','Risk score / risk adjustment','A factor for expected cost. MA uses CMS-HCC; ACA uses HHS-HCC, with transfers between plans.','Risk score on each member.'],
+    ['Premium & revenue','Commission','Fee paid to a broker, a percentage of premium on commercial and ACA business.','Not tracked in this console.'],
+    ['Premium & revenue','Grace period','Time a member can miss a premium payment before termination.','Gap listed under Blind spots.'],
+    ['Claims','Claim','A request from a provider or pharmacy for payment.','Claim control number (ICN).'],
+    ['Claims','Date of service (DOS)','The day care was delivered; the admission date for an inpatient stay.',''],
+    ['Claims','Received date and report lag','When the plan received the claim; the gap from service is the lag.','Inpatient averages four weeks.'],
+    ['Claims','Billed / allowed / paid','Provider charge, contracted price, and what the plan pays after member cost sharing.','Billed is about 2.2× allowed here (54% discount).'],
+    ['Claims','Adjudication','Checking eligibility, benefits, authorization and price; ends in pay, deny or pend.',''],
+    ['Claims','Auto-adjudication','Finalized by the system without a person.','83.3%.'],
+    ['Claims','Pended claim','Received, not yet finalized; waiting for review or information.','Inventory tab.'],
+    ['Claims','Clean claim','A claim with no defects that stops it being processed. The prompt-pay clock applies to clean claims.',''],
+    ['Claims','Denial / CARC / RARC','A refusal to pay with a claim adjustment reason code and optional remark code.','CO-197, CO-18, CO-27 and others.'],
+    ['Claims','Appeal / grievance','A provider or member challenge to a denial or decision.','Gap listed under Blind spots.'],
+    ['Claims','Recoupment / overpayment','Recovering a payment made in error.','2.4% of claims adjusted in this data.'],
+    ['Claims','Corrected / replacement claim','A resubmission that replaces an earlier claim.','Duplicates are rejected on the ICN.'],
+    ['Claims','Prompt-pay','State laws setting a deadline for clean claims (30 days here) with interest after.','CTL-16.'],
+    ['Claims','Timely filing','The limit on how long after service a provider may bill.','DQ-021.'],
+    ['Claims','Large claim','A claim above a threshold, $150,000 here.','Case management and stop-loss notice.'],
+    ['Claims','Stop-loss','Insurance an employer or plan buys against very large claims.','Gap listed under Blind spots.'],
+    ['Claims','Subrogation','Recovering cost from a third party at fault, such as an auto insurer.','Not tracked.'],
+    ['Claims','SIU / FWA','Special investigations unit; fraud, waste and abuse.',''],
+    ['Claims','Paid claims','Payments issued, net of recoupments.',''],
+    ['Claims','Pended reserve','Expected payment on claims not yet paid.',''],
+    ['Claims','Incurred claims','Paid plus reserve.','Monthly figure is the movement.'],
+    ['Ratios','Medical loss ratio (MLR)','Claims divided by premium after taxes and fees.','Green ≤ 88%, amber to 92%, red above.'],
+    ['Ratios','Medical care ratio','Another name used by some plans and government programs for MLR.',''],
+    ['Ratios','Completed MLR','MLR with IBNR added, on a service-month basis.','MLR & rebates tab.'],
+    ['Ratios','Administrative expense ratio','Operating cost divided by premium.','Not in the console.'],
+    ['Ratios','Combined ratio','MLR plus admin and other costs on a premium basis. Below 100% means an underwriting profit.','The lab computes it from your assumptions.'],
+    ['Ratios','Utilization','Claims per 1,000 members per year.','5,911 plan-wide.'],
+    ['Ratios','Cost per claim','Average incurred per claim.','$1,463.'],
+    ['Ratios','Auto-adjudication rate / denial rate','Share finalized with no manual touch; share denied.',''],
+    ['Ratios','Turnaround time (TAT)','Days from receipt to adjudication.','2.6 days.'],
+    ['Ratios','Rolling 12 months','The latest twelve months, moved forward each month.','The figure to judge.'],
+    ['Ratios','Credibility','How much weight a small data set deserves.','Why a 700-member line needs care.'],
+    ['Reserving','Reported basis','Counting only claims received.','What the console uses by default.'],
+    ['Reserving','IBNR','Incurred but not reported: cost of services already delivered whose claims are not yet fully received and paid.',''],
+    ['Reserving','Claim liability / reserve','What the plan owes for services already delivered, including IBNR.',''],
+    ['Reserving','Run-out','The wait after a period for claims to arrive.','Three months for the completed MLR.'],
+    ['Reserving','Lag triangle','A grid of cumulative payments by service month and months since service.','Claims lag & IBNR tab.'],
+    ['Reserving','Age-to-age factor (link ratio)','Amount at one lag divided by the previous lag.','Paid 0→1 is 2.068.'],
+    ['Reserving','Completion factor','Multiplier from paid-to-date to expected final cost.','2.50× at lag 0.'],
+    ['Reserving','Ultimate','The final expected cost of a service month.',''],
+    ['Reserving','Valuation date','The date at which amounts are measured.',''],
+    ['Reserving','Trend','Expected change in cost per member over time, from utilization and price.',''],
+    ['Reserving','Seasonality','Regular swings through the year, such as winter respiratory illness.','Flu season lifts inpatient and ER.'],
+    ['Reserving','Reserve strengthening / release','Raising or lowering reserves after review.',''],
+    ['Market & roles','Provider','A hospital, physician, pharmacy, laboratory or other care supplier.',''],
+    ['Market & roles','NPI','National Provider Identifier; a 10-digit number with a check digit.','DQ-015.'],
+    ['Market & roles','Clearinghouse','Receives provider claims and forwards them.',''],
+    ['Market & roles','PBM','Pharmacy benefit manager.','Daily pharmacy file.'],
+    ['Market & roles','TPA','Third-party administrator that processes claims for another payer.',''],
+    ['Market & roles','CMS','Centers for Medicare & Medicaid Services.',''],
+    ['Market & roles','State Medicaid agency','Sets Medicaid rates and contracts with managed care plans.',''],
+    ['Market & roles','Broker / agent','Intermediary who sells coverage.',''],
+    ['Market & roles','Employer group / account','The employer or program a member belongs to.','Unit on the roster.'],
+    ['Market & roles','Benefit design','The cost sharing and covered services of a plan.',''],
+    ['Regulation & accounting','ACA MLR rule','Federal requirement for individual, small group and large group plans to spend a minimum share of premium on care and quality, or pay rebates.','45 CFR Part 158.'],
+    ['Regulation & accounting','MLR rebate','Money returned to policyholders when MLR falls below the minimum.','Estimated on the MLR tab.'],
+    ['Regulation & accounting','Quality-improvement (QI) expense','Spend on activities that improve health outcomes; can count toward the MLR numerator.','Gap listed under Blind spots.'],
+    ['Regulation & accounting','NAIC','National Association of Insurance Commissioners. Sets model laws and statutory reporting.',''],
+    ['Regulation & accounting','Statutory accounting','Accounting for regulators, focused on solvency.',''],
+    ['Regulation & accounting','Actuarial opinion','An appointed actuary’s annual opinion on whether claim liabilities are adequate.',''],
+    ['Regulation & accounting','HIPAA','US law on health information privacy, security and standard electronic transactions.',''],
+    ['Regulation & accounting','PHI','Protected health information: anything that identifies a person and relates to their health or care.','Masked in non-production and in logs.'],
+    ['Regulation & accounting','Minimum necessary','Users should see only the PHI they need for their job.','CTL-10.'],
+    ['Regulation & accounting','De-identification (Safe Harbor)','Removing 18 types of identifier so data is no longer PHI.','CTL-15.'],
+    ['Regulation & accounting','X12 5010 transactions','The standard electronic formats: 834 enrollment, 837 claims, 835 remittance, 999 and 277CA acknowledgments.',''],
+    ['Regulation & accounting','No Surprises Act','Federal protection against surprise out-of-network bills; sets dispute processes.',''],
+    ['Regulation & accounting','HEDIS / Star ratings','Quality measures and the Medicare plan rating built on them.','Out of scope in this release.'],
+    ['Data & platform','Data pipeline / run / stage','The automated process that moves data. A run is one execution; a stage is one step.',''],
+    ['Data & platform','Data warehouse','Central store of cleaned data for reporting.',''],
+    ['Data & platform','Star schema','Fact tables of events joined to dimension tables of descriptions.',''],
+    ['Data & platform','Fact / dimension table','A fact records events (member-month, claim). A dimension describes things (member, provider).',''],
+    ['Data & platform','Grain','What one row represents.','One member in one month.'],
+    ['Data & platform','Cube / mart','A pre-aggregated, report-ready table.','Month × line × region × age × category.'],
+    ['Data & platform','Data lineage','The path data takes from source to report.',''],
+    ['Data & platform','Data contract / schema drift','An agreed list of columns and types; drift is a source changing them without notice.','DQ-024.'],
+    ['Data & platform','Eligibility check','Matching a claim to a member’s coverage on the date of service.','DQ-014.'],
+    ['Data & platform','Quarantine / reject / block','Hold a record aside; drop it; stop the run or report.',''],
+    ['Governance & controls','Control','A repeatable check that reduces a risk and leaves evidence.','16 in the register.'],
+    ['Governance & controls','Four-eyes principle','Two different people must prepare and approve.','CTL-09.'],
+    ['Governance & controls','Reconciliation','Comparing two independent sources of the same number and explaining the difference.',''],
+    ['Governance & controls','Tolerance','The difference accepted without escalation.','0.25% premium; zero for paid.'],
+    ['Governance & controls','SLA','An agreed service level, such as files by 02:30 UTC.',''],
+    ['Governance & controls','SHA-256 hash','A fingerprint of a file. Changes if the file changes.',''],
+    ['Governance & controls','Audit trail','Append-only record of who did what and when.','Run audit log.'],
+    ['Governance & controls','Segregation of duties','No single person controls a process from start to finish.',''],
+    ['Governance & controls','Data owner','The person accountable for a dataset or field.','Shown on rules and records.']
+  ];
+  var gcat='All', cats=['All'].concat(GL.map(function(g){return g[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+  function gloss(){
+    $('#gcat').innerHTML=cats.map(function(c){return '<button type="button" aria-pressed="'+(c===gcat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+    $('#gcat').querySelectorAll('button').forEach(function(b){b.onclick=function(){gcat=b.dataset.c;gloss()}});
+    var q=$('#gsearch').value.trim().toLowerCase();
+    var rows=GL.filter(function(g){return (gcat==='All'||g[0]===gcat)&&(!q||(g[1]+' '+g[2]+' '+g[3]).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a[1].localeCompare(b[1])});
+    $('#gcount').textContent=rows.length+' of '+GL.length+' terms';
+    $('#terms').innerHTML=rows.length?rows.map(function(g){return '<div class="term"><div class="cat">'+g[0]+'</div><h4>'+esc(g[1])+'</h4><p>'+esc(g[2])+'</p>'+(g[3]?'<div class="eg">'+esc(g[3])+'</div>':'')+'</div>'}).join(''):'<p class="muted">No terms match. Try a shorter word.</p>';
+  }
+  $('#gsearch').oninput=gloss;
+  gloss();
+})();
+</script>
+

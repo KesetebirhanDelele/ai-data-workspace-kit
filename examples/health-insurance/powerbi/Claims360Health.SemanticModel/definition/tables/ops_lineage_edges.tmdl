@@ -1,0 +1,18 @@
+/// Data lineage edges loaded from ops_lineage_edges.csv via the shared DataFolder parameter.
+table ops_lineage_edges
+	lineageTag: b700d2b5-a3e6-4e02-8b62-69408531ecbc
+
+	column source_node
+		dataType: string
+		lineageTag: 0b8f8102-0e7b-449a-93fa-a4f7a47410f8
+		sourceColumn: source_node
+
+	column target_node
+		dataType: string
+		lineageTag: 3c0f4369-fc24-44dc-a722-9f9a4fd6109d
+		sourceColumn: target_node
+
+	partition ops_lineage_edges = m
+		mode: import
+		source = let Source = LoadCsv("ops_lineage_edges.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"source_node", type text}, {"target_node", type text}}) in Typed
+

@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- ai-data-workspace-kit ----
+# Generated CSV exports (rebuild with the export scripts)
+examples/health-insurance/powerbi/data/
+my-kit/data/
+preview-template/data/
+
+# Power BI local cache and machine settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Local credentials: never commit
+.env
+*.env
+!.env.example
+profiles.yml
+.dbt/
+*.p8
+*.pem
+service-account*.json
+
+# Local warehouses built by reference builds
+*.duckdb
+*.duckdb.wal

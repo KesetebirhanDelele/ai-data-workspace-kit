@@ -1,0 +1,48 @@
+/// Report version metadata loaded from ops_report_versions.csv via the shared DataFolder parameter.
+table ops_report_versions
+	lineageTag: 2aecd218-9aef-4ccb-88d0-bfbc8e45ca32
+
+	column report_id
+		dataType: string
+		lineageTag: 15e7a43f-3d6b-4f4b-9d37-2e37ffdb2385
+		sourceColumn: report_id
+
+	column month_start
+		dataType: dateTime
+		lineageTag: b23b75be-d593-4d01-851f-365bff53ad8e
+		sourceColumn: month_start
+
+	column version
+		dataType: int64
+		lineageTag: 7e737d51-3449-411b-a649-f696902990b6
+		sourceColumn: version
+
+	column status
+		dataType: string
+		lineageTag: 1fa33666-e950-4a75-a6fc-c79f775c41c6
+		sourceColumn: status
+
+	column generated_date
+		dataType: dateTime
+		lineageTag: 839c3c92-e505-412a-a156-a6ebabde5f27
+		sourceColumn: generated_date
+
+	column rows
+		dataType: int64
+		lineageTag: 65fdbdd3-f2b0-4cae-803c-19f4815aaab0
+		sourceColumn: rows
+
+	column sha256
+		dataType: string
+		lineageTag: 0c13d8fb-0cb9-4ab5-b452-eadbac496483
+		sourceColumn: sha256
+
+	column note
+		dataType: string
+		lineageTag: 80af854a-9ee1-47eb-836f-65bdd2735905
+		sourceColumn: note
+
+	partition ops_report_versions = m
+		mode: import
+		source = let Source = LoadCsv("ops_report_versions.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"report_id", type text}, {"month_start", type date}, {"version", Int64.Type}, {"status", type text}, {"generated_date", type date}, {"rows", Int64.Type}, {"sha256", type text}, {"note", type text}}) in Typed
+

@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightline Data Platform · Brightline Outfitters (preview)</title>
+<style>
+/* Preview engine styles. Based on the Claims360 Health console (examples/health-insurance). Do not edit per kit; brand colours can be changed in the :root block. */
+:root {
+  color-scheme: light;
+  --page: #f4f4f1; --surface: #fcfcfb; --surface-2: #f4f4f0; --ink: #0b0b0b; --ink-2: #52514e; --ink-3: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, .10); --accent: #0f7f8c; --accent-ink: #0a5a64; --accent-wash: #e1f3f5;
+  --s1: #0f7f8c; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948;
+  --good: #0ca30c; --good-ink: #006300; --warn: #fab219; --warn-ink: #8a5a00; --serious: #ec835a; --crit: #d03b3b; --crit-ink: #a52626;
+  --good-wash: #e5f4e5; --warn-wash: #fdf1d6; --crit-wash: #fae5e5; --info-wash: #e1f3f5;
+  --side: #14171c; --side-ink: #c9ccd2; --side-dim: #7d828c; --shadow: 0 1px 2px rgba(11, 11, 11, .06), 0 4px 14px rgba(11, 11, 11, .05);
+  --seq-1: #cdeef1; --seq-2: #98d8de; --seq-3: #4fb5c0; --seq-4: #1a8896; --seq-5: #0b5560;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { color-scheme: dark; --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --ink: #fff; --ink-2: #c3c2b7; --ink-3: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, .10); --accent: #35b6c3; --accent-ink: #8fdbe4; --accent-wash: #12303a; --s1: #35b6c3; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s7: #9085e9; --s8: #e66767; --good-ink: #0ca30c; --warn-ink: #fab219; --crit-ink: #ec6b6b; --good-wash: #14291a; --warn-wash: #2e2610; --crit-wash: #331818; --info-wash: #12303a; --side: #0a0b0d; --shadow: none; --seq-1: #0a5a64; --seq-2: #1a8896; --seq-3: #35b6c3; --seq-4: #6fcbd5; --seq-5: #b8e6eb; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --ink: #fff; --ink-2: #c3c2b7; --ink-3: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, .10); --accent: #35b6c3; --accent-ink: #8fdbe4; --accent-wash: #12303a; --s1: #35b6c3; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s7: #9085e9; --s8: #e66767; --good-ink: #0ca30c; --warn-ink: #fab219; --crit-ink: #ec6b6b; --good-wash: #14291a; --warn-wash: #2e2610; --crit-wash: #331818; --info-wash: #12303a; --side: #0a0b0d; --shadow: none; --seq-1: #0a5a64; --seq-2: #1a8896; --seq-3: #35b6c3; --seq-4: #6fcbd5; --seq-5: #b8e6eb; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--ink); }
+a { color: var(--accent-ink); text-decoration: none; } a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
+.app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+.side { background: var(--side); color: var(--side-ink); padding: 18px 12px; position: sticky; top: 0; height: 100vh; overflow: auto; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; color: #fff; font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.brand i { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #0f7f8c, #7bc043); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.brand small { display: block; font-weight: 400; font-size: 11px; color: var(--side-dim); letter-spacing: 0; }
+.navgrp { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--side-dim); padding: 14px 10px 6px; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--side-ink); font-size: 13.5px; }
+.nav a:hover { background: rgba(255, 255, 255, .06); text-decoration: none; }
+.nav a.on { background: rgba(53, 182, 195, .2); color: #fff; }
+.nav a .ico { width: 18px; text-align: center; opacity: .9; }
+.nav a .dot { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+.sidefoot { margin-top: auto; padding: 14px 8px 0; font-size: 11.5px; color: var(--side-dim); }
+.main { min-width: 0; }
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; padding: 12px 28px; border-bottom: 1px solid var(--border); }
+.crumbs { font-size: 13px; color: var(--ink-3); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.crumbs b { color: var(--ink); font-weight: 600; } .crumbs a { color: var(--ink-2); }
+.top .sp { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--surface); white-space: nowrap; }
+.pill.syn { background: var(--warn-wash); color: var(--warn-ink); border-color: transparent; }
+.btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow); }
+.btn:hover { background: var(--surface-2); } .btn.pri { background: var(--accent); color: #fff; border-color: transparent; } .btn.pri:hover { filter: brightness(1.08); }
+.btn.sm { padding: 3px 9px; font-size: 12px; } .btn[disabled] { opacity: .55; cursor: default; }
+.page { padding: 22px 28px 60px; max-width: 1480px; }
+.ph { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.ph h1 { font-size: 24px; } .ph p { margin: 4px 0 0; color: var(--ink-2); max-width: 760px; }
+.ph .sp { flex: 1; }
+.grid { display: grid; gap: 16px; } .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .g12 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+@media (max-width: 1100px) { .g4, .g5, .g3, .g2, .g21, .g12 { grid-template-columns: 1fr 1fr; } .app { grid-template-columns: 70px 1fr; } .side .nav span.t, .brand span, .navgrp, .sidefoot { display: none; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+.card > h3 { font-size: 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.card > .sub { color: var(--ink-3); font-size: 12.5px; margin-bottom: 12px; }
+.card h3 .sp, .row .sp { flex: 1; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kpi { cursor: default; position: relative; }
+.kpi .l { font-size: 12px; color: var(--ink-2); display: flex; gap: 6px; align-items: center; }
+.kpi .v { font-size: 28px; font-weight: 650; letter-spacing: -.02em; margin: 4px 0 2px; }
+.kpi .d { font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.kpi[data-go]:hover { border-color: var(--accent); cursor: pointer; }
+.delta { font-weight: 600; } .delta.up-good, .delta.dn-good { color: var(--good-ink); } .delta.up-bad, .delta.dn-bad { color: var(--crit-ink); } .delta.flat { color: var(--ink-3); }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.ok, .badge.success, .badge.pass, .badge.Approved, .badge.Submitted, .badge.Healthy { background: var(--good-wash); color: var(--good-ink); }
+.badge.warn, .badge.warning, .badge.tol { background: var(--warn-wash); color: var(--warn-ink); }
+.badge.fail, .badge.failed, .badge.breach, .badge.Critical { background: var(--crit-wash); color: var(--crit-ink); }
+.badge.skipped, .badge.Superseded, .badge.Minor { background: var(--surface-2); color: var(--ink-3); } .badge.Major { background: var(--warn-wash); color: var(--warn-ink); }
+.badge.run, .badge.info { background: var(--info-wash); color: var(--accent-ink); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; font-size: 12px; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid var(--axis); white-space: nowrap; user-select: none; background: var(--surface); }
+th[data-sort] { cursor: pointer; } th[data-sort]:hover { color: var(--ink); } th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+tbody tr:hover td { background: var(--surface-2); } tr[data-go] { cursor: pointer; } tr[data-go]:hover td { background: var(--accent-wash); }
+tfoot td { font-weight: 650; border-top: 1px solid var(--axis); border-bottom: 0; }
+.tw { overflow: auto; max-height: 520px; } .tw.tall { max-height: 680px; } .tw th { position: sticky; top: 0; z-index: 1; }
+.muted { color: var(--ink-3); } td .mono { white-space: nowrap; } .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; padding-top: 10px; font-size: 12.5px; color: var(--ink-2); }
+.search { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; color: var(--ink); min-width: 190px; }
+select.search { min-width: 0; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--accent-wash); color: var(--accent-ink); border-radius: 99px; font-size: 12.5px; font-weight: 500; border: 0; }
+.chip b { font-weight: 700; } .chip.x { cursor: pointer; } .chip.x:hover { filter: brightness(.95); }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--axis); margin-bottom: 16px; flex-wrap: wrap; }
+.tabs a { padding: 8px 14px; color: var(--ink-2); font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: 13.5px; }
+.tabs a:hover { text-decoration: none; color: var(--ink); } .tabs a.on { color: var(--accent-ink); border-color: var(--accent); }
+.alert { display: flex; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); align-items: flex-start; }
+.alert[data-go]:hover { border-color: var(--accent); cursor: pointer; }
+.alert .ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; margin-top: 1px; }
+.alert.warn .ic { background: var(--warn-wash); color: var(--warn-ink); } .alert.crit .ic { background: var(--crit-wash); color: var(--crit-ink); } .alert.info .ic { background: var(--info-wash); color: var(--accent-ink); } .alert.ok .ic { background: var(--good-wash); color: var(--good-ink); }
+.alert b { display: block; font-size: 13.5px; } .alert span { color: var(--ink-2); font-size: 12.5px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 6px 0 0; } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+svg.ch { width: 100%; height: auto; display: block; overflow: visible; } svg.ch text { fill: var(--ink-3); font-size: 11px; font-family: inherit; } svg.ch .grid line { stroke: var(--grid); } svg.ch .axis { stroke: var(--axis); }
+svg.ch .hv .ln { opacity: 0; stroke: var(--axis); } svg.ch .hv:hover .ln, svg.ch .hv:hover .pt { opacity: 1; } svg.ch .hv .pt { opacity: 0; stroke: var(--surface); stroke-width: 2; }
+svg.ch .hv rect.hit { fill: transparent; } svg.ch .hv[data-go] { cursor: pointer; } svg.ch .bar { cursor: default; } svg.ch .bar[data-go] { cursor: pointer; } svg.ch .bar:hover { filter: brightness(1.12); } svg.ch text.vl { fill: var(--ink-2); font-weight: 600; } svg.ch text.cl { fill: var(--ink-2); font-size: 12px; }
+.tip { position: fixed; z-index: 100; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); max-width: 320px; display: none; }
+.tip b { display: block; margin-bottom: 3px; } .tip .r { display: flex; justify-content: space-between; gap: 18px; color: var(--ink-2); } .tip .r span:last-child { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.drawer-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); z-index: 60; }
+.drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(620px, 96vw); background: var(--surface); z-index: 61; box-shadow: -10px 0 40px rgba(0, 0, 0, .25); overflow: auto; padding: 22px 24px 40px; animation: slide .18s ease-out; }
+@keyframes slide { from { transform: translateX(30px); opacity: .4; } to { transform: none; opacity: 1; } }
+.drawer h2 { font-size: 20px; } .drawer .x { position: absolute; right: 16px; top: 14px; }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 13px; margin: 14px 0; } .kv dt { color: var(--ink-3); } .kv dd { margin: 0; }
+.stagebar { display: flex; gap: 6px; flex-wrap: wrap; } .stg { flex: 1; min-width: 86px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12px; } .stg b { display: block; font-size: 12px; margin-bottom: 2px; } .stg.success { border-left: 3px solid var(--good); } .stg.warning { border-left: 3px solid var(--warn); background: var(--warn-wash); } .stg.failed { border-left: 3px solid var(--crit); background: var(--crit-wash); } .stg.skipped { opacity: .55; border-left: 3px solid var(--axis); } .stg.running { border-left: 3px solid var(--accent); background: var(--info-wash); } .stg.pending { opacity: .5; }
+.stg[data-go] { cursor: pointer; } .stg[data-go]:hover { outline: 2px solid var(--accent); }
+.log { background: #0e1013; color: #cfd3da; border-radius: 10px; padding: 12px 14px; font: 12px/1.6 ui-monospace, Consolas, monospace; max-height: 300px; overflow: auto; } .log .WARN { color: #fab219; } .log .ERROR { color: #ff7b7b; } .log .t { color: #7d828c; }
+.gantt { position: relative; } .gantt .bar { fill: var(--s1); }
+.lineage-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); } .lineage-wrap svg { display: block; }
+.ln-node { cursor: pointer; } .ln-node rect.b { fill: var(--surface); stroke: var(--axis); stroke-width: 1.2; } .ln-node:hover rect.b { stroke: var(--accent); } .ln-node.sel rect.b { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-wash); } .ln-node.dim { opacity: .22; } .ln-node text { fill: var(--ink); font-size: 12px; } .ln-node text.k { fill: var(--ink-3); font-size: 10.5px; }
+.ln-edge { fill: none; stroke: var(--axis); stroke-width: 1.3; } .ln-edge.hl { stroke: var(--accent); stroke-width: 2.4; } .ln-edge.dim { opacity: .12; } .ln-edge.up { stroke: var(--s2); stroke-width: 2.4; } .ln-edge.down { stroke: var(--s1); stroke-width: 2.4; }
+pre.sql { background: #0e1013; color: #cfd3da; border-radius: 10px; padding: 12px 14px; font: 12px/1.55 ui-monospace, Consolas, monospace; overflow: auto; margin: 8px 0 0; white-space: pre; } pre.sql .k { color: #7db4ff; } pre.sql .c { color: #7d828c; }
+.steps { counter-reset: s; display: flex; flex-direction: column; gap: 0; } .steps .st { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 0 0 14px; position: relative; } .steps .st::before { content: ''; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--axis); } .steps .st:last-child::before { display: none; } .steps .n { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-wash); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.life { display: flex; gap: 0; margin: 4px 0; } .life .ls { flex: 1; text-align: center; font-size: 12px; position: relative; padding-top: 28px; color: var(--ink-3); } .life .ls::before { content: '✓'; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--axis); color: #fff; display: grid; place-items: center; font-size: 12px; z-index: 1; } .life .ls::after { content: ''; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: var(--axis); } .life .ls:first-child::after { display: none; } .life .ls.done { color: var(--ink); } .life .ls.done::before, .life .ls.done::after { background: var(--good); } .life .ls.cur::before { background: var(--accent); content: '•'; } .life .ls b { display: block; font-weight: 600; color: var(--ink); } .life .ls.cur::after { background: var(--good); }
+.heat td.hc { padding: 8px 2px; font-size: 12.5px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; cursor: pointer; border-bottom: 2px solid var(--surface); border-right: 2px solid var(--surface); } .heat td.hc:hover { outline: 2px solid var(--ink); }
+.guide { position: fixed; right: 20px; bottom: 20px; width: 360px; z-index: 50; } .guide .card { box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+.progress { height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; } .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.meter { height: 6px; border-radius: 99px; background: var(--grid); overflow: hidden; min-width: 80px; } .meter i { display: block; height: 100%; }
+.big-status { display: flex; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); flex-wrap: wrap; }
+.big-status .ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; } .big-status .ring.ok { background: var(--good); } .big-status .ring.warn { background: var(--warn); color: #3b2a00; } .big-status .ring.fail { background: var(--crit); }
+.big-status h2 { font-size: 18px; } .big-status .meta { display: flex; gap: 28px; flex-wrap: wrap; margin-left: auto; } .big-status .meta div { font-size: 12px; color: var(--ink-3); } .big-status .meta b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; }
+.notice { font-size: 12px; color: var(--ink-3); margin-top: 24px; }
+@media print { .side, .top, .guide { display: none !important; } .app { display: block; } }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--side-ink); font-size: 11.5px; text-decoration: underline; cursor: pointer; }
+/* guided tour */
+#tour .t-back { position: fixed; inset: 0; z-index: 200; }
+#tour .t-spot { position: fixed; z-index: 201; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(8, 10, 14, .58), 0 0 0 3px var(--accent); pointer-events: none; transition: all .22s ease; }
+#tour .t-pop { position: fixed; z-index: 202; width: 340px; max-width: calc(100vw - 24px); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 16px 18px 14px; box-shadow: 0 14px 50px rgba(0, 0, 0, .35); border: 1px solid var(--border); }
+#tour .t-pop h4 { margin: 0 0 4px; font-size: 15px; } #tour .t-pop p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; line-height: 1.5; }
+#tour .t-meta { font-size: 11.5px; color: var(--ink-3); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+#tour .t-act { display: flex; gap: 8px; align-items: center; } #tour .t-act .sp { flex: 1; }
+#tour .t-dots { display: flex; gap: 4px; margin-bottom: 12px; } #tour .t-dots i { height: 4px; flex: 1; border-radius: 4px; background: var(--grid); } #tour .t-dots i.on { background: var(--accent); }
+.guide { width: 400px; } .guide .opt { display: flex; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface); cursor: pointer; text-align: left; width: 100%; } .guide .opt:hover { border-color: var(--accent); background: var(--accent-wash); }
+.guide .opt .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-wash); color: var(--accent-ink); display: grid; place-items: center; font-size: 16px; flex: none; } .guide .opt b { display: block; font-size: 13.5px; } .guide .opt span { font-size: 12px; color: var(--ink-2); } .guide .opt .done { margin-left: auto; color: var(--good-ink); font-size: 12px; font-weight: 600; white-space: nowrap; align-self: center; }
+.guide h5 { margin: 12px 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); font-weight: 600; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 150; display: grid; place-items: center; } .modal { background: var(--surface); border-radius: 14px; padding: 24px 26px; width: min(520px, 94vw); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); } .modal h2 { font-size: 20px; margin-bottom: 4px; }
+.vis .vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 8px; } .vis .vgrid b { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; } .vis .vgrid p { margin: 4px 0 0; color: var(--ink); font-size: 13px; line-height: 1.5; }
+@media (max-width: 1100px) { .vis .vgrid { grid-template-columns: 1fr 1fr; } }
+/* ---- additions for the kit preview engine ---- */
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.fl { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--ink-3); }
+.fl select { min-width: 150px; }
+.prose { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.prose p { margin: 6px 0 10px; } .prose ul, .prose ol { margin: 6px 0 10px; padding-left: 22px; } .prose li { margin: 3px 0; }
+.prose h4 { margin: 14px 0 4px; font-size: 13.5px; } .prose table { margin: 8px 0 12px; }
+.livev { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+button.alert { font: inherit; color: inherit; cursor: pointer; } button.alert:hover:not([disabled]) { border-color: var(--accent); } button.alert[disabled] { cursor: default; }
+button.alert.ok { border-color: var(--good); background: var(--good-wash); } button.alert.crit { border-color: var(--crit); background: var(--crit-wash); }
+.alert.ok .ic, button.alert .ic { background: var(--surface-2); color: var(--ink-2); }
+button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } button.alert.crit .ic { background: var(--crit-wash); color: var(--crit-ink); }
+.badge.info { background: var(--info-wash); color: var(--accent-ink); } .badge.running { background: var(--info-wash); color: var(--accent-ink); }
+.stg.running { border-left: 3px solid var(--accent); background: var(--info-wash); }
+
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px">Loading the preview…</p></div>
+<!-- Engine core first, then the kit (config, learning content, generator), then the engine UI. Order matters. -->
+<script>
+/* js/engine/core.js */
+/* Preview engine core: seeded random numbers, months, formatting, filtering and metric evaluation.
+ * Runs in the browser and in Node (the export script loads it), so it must not touch the DOM.
+ * Do not edit per kit. Kit-specific content lives in js/kit/. */
+(function () {
+  const E = (globalThis.ENGINE = globalThis.ENGINE || {});
+
+  // ---------- seeded random numbers (mulberry32): same seed, same data, every time ----------
+  E.rng = function (seed) {
+    let a = seed >>> 0;
+    const r = function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    r.int = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+    r.pick = (arr) => arr[Math.floor(r() * arr.length)];
+    r.chance = (p) => r() < p;
+    r.normal = () => { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    /** pairs: [[value, weight], ...] */
+    r.weighted = (pairs) => { const tot = pairs.reduce((s, p) => s + p[1], 0); let x = r() * tot; for (const [v, w] of pairs) { if ((x -= w) <= 0) return v; } return pairs[pairs.length - 1][0]; };
+    return r;
+  };
+
+  // ---------- months and days (strings, no time zones) ----------
+  E.addMonths = (ym, k) => { const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) + k; return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`; };
+  E.months = (start, n) => Array.from({ length: n }, (_, i) => E.addMonths(start, i));
+  E.monthsBetween = (a, b) => { const [y1, m1] = a.split('-').map(Number), [y2, m2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+  E.daysIn = (ym) => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+  E.day = (ym, d) => `${ym}-${String(d).padStart(2, '0')}`;
+  E.addDays = (iso, k) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  E.monthLabel = (ym) => { const [y, m] = ym.split('-'); return `${MN[Number(m) - 1]} ${y.slice(2)}`; };
+  E.monthLong = (ym) => { const [y, m] = ym.split('-'); return `${MN[Number(m) - 1]} ${y}`; };
+  E.dayLabel = (iso) => { const [y, m, d] = iso.split('-'); return `${Number(d)} ${MN[Number(m) - 1]} ${y}`; };
+
+  // ---------- formatting ----------
+  const F = (E.fmt = {});
+  F.money = (n, d) => { if (n == null || isNaN(n)) return '–'; const a = Math.abs(n), s = n < 0 ? '-' : ''; if (a >= 1e9) return `${s}$${(a / 1e9).toFixed(2)}B`; if (a >= 1e6) return `${s}$${(a / 1e6).toFixed(d ?? 2)}M`; if (a >= 1e4) return `${s}$${(a / 1e3).toFixed(0)}K`; if (a >= 1e3) return `${s}$${(a / 1e3).toFixed(1)}K`; return `${s}$${Math.round(a)}`; };
+  F.usd = (n) => (n == null || isNaN(n) ? '–' : (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'));
+  F.usd2 = (n) => (n == null || isNaN(n) ? '–' : (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  F.pct = (x, d = 1) => (x == null || isNaN(x) ? '–' : (x * 100).toFixed(d) + '%');
+  F.num = (n) => (n == null || isNaN(n) ? '–' : Math.round(n).toLocaleString('en-US'));
+  F.dec = (n, d = 2) => (n == null || isNaN(n) ? '–' : Number(n).toFixed(d));
+  F.dur = (s) => (s >= 3600 ? `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m` : s >= 60 ? `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s` : `${Math.round(s)}s`);
+  E.format = (fmt, v) => (F[fmt] || F.num)(v);
+
+  // ---------- data loading ----------
+  /** Builds the kit's data once. KIT.build() is defined in js/kit/generator.js. */
+  E.load = function () {
+    const K = globalThis.KIT;
+    if (!K || typeof K.build !== 'function') throw new Error('KIT.build() is missing: check js/kit/generator.js');
+    if (!E.D) {
+      E.D = K.build();
+      E.D.tables = E.D.tables || {};
+      E.D.ops = E.D.ops || {};
+      const all = new Set();
+      for (const rows of Object.values(E.D.tables)) for (const r of rows) if (r.month) all.add(r.month);
+      E.allMonths = [...all].sort();
+      E.lastMonth = K.meta.asOfMonth || E.allMonths[E.allMonths.length - 1];
+    }
+    return E.D;
+  };
+
+  // ---------- periods ----------
+  /** period: 'L12' (last 12 months), 'P12' (the 12 before that), 'M' (latest month), 'MLY' (same month last year), 'ALL', or 'YYYY-MM' */
+  E.periodMonths = function (period) {
+    const last = E.lastMonth;
+    if (period === 'M') return [last];
+    if (period === 'MLY') return [E.addMonths(last, -12)];
+    if (period === 'L12') return E.months(E.addMonths(last, -11), 12);
+    if (period === 'P12') return E.months(E.addMonths(last, -23), 12);
+    if (period === 'ALL') return E.allMonths.slice();
+    if (/^\d{4}-\d{2}$/.test(period)) return [period];
+    return E.months(E.addMonths(last, -11), 12);
+  };
+  E.periodLabel = function (period) {
+    const ms = E.periodMonths(period);
+    return ms.length === 1 ? E.monthLong(ms[0]) : `${E.monthLabel(ms[0])} to ${E.monthLabel(ms[ms.length - 1])}`;
+  };
+
+  // ---------- filtering ----------
+  /** A filter is { months: [...], <column>: value, ... }. It applies to a table only if the table has that column.
+   *  Metric functions receive V: { <table>: filteredRows, __all: unfiltered tables, __f: the filter }. */
+  const memo = new Map();
+  E.view = function (f) {
+    const D = E.load();
+    const key = JSON.stringify(f, Object.keys(f).sort());
+    if (memo.has(key)) return memo.get(key);
+    const V = { __all: D.tables, __f: f };
+    const mset = f.months ? new Set(f.months) : null;
+    const dimKeys = Object.keys(f).filter((k) => k !== 'months' && f[k] != null && f[k] !== '');
+    for (const [name, rows] of Object.entries(D.tables)) {
+      if (!rows.length) { V[name] = rows; continue; }
+      const sample = rows[0];
+      const useM = mset && 'month' in sample;
+      const keys = dimKeys.filter((k) => k in sample);
+      if (!useM && !keys.length) { V[name] = rows; continue; }
+      V[name] = rows.filter((r) => (!useM || mset.has(r.month)) && keys.every((k) => String(r[k]) === String(f[k])));
+    }
+    if (memo.size > 400) memo.clear();
+    memo.set(key, V);
+    return V;
+  };
+  /** Does a row match the filter's dimension columns (ignoring months)? For metrics that need their own date basis. */
+  E.matchDims = (r, f) => Object.keys(f).every((k) => k === 'months' || f[k] == null || f[k] === '' || !(k in r) || String(r[k]) === String(f[k]));
+  E.clearCache = () => memo.clear();
+
+  // ---------- metrics ----------
+  E.metric = function (id, f) {
+    const m = globalThis.KIT.metrics[id];
+    if (!m) throw new Error('Unknown metric: ' + id);
+    const v = m.calc(E.view(f), f);
+    return v;
+  };
+  E.metricFmt = (id, v) => E.format(globalThis.KIT.metrics[id].fmt, v);
+  E.sum = (rows, f) => { let s = 0; for (const r of rows) s += typeof f === 'string' ? Number(r[f]) || 0 : f(r); return s; };
+  E.count = (rows, pred) => { if (!pred) return rows.length; let n = 0; for (const r of rows) if (pred(r)) n++; return n; };
+  E.distinct = (rows, k) => { const s = new Set(); for (const r of rows) if (r[k] != null && r[k] !== '') s.add(r[k]); return s.size; };
+  E.div = (a, b) => (b ? a / b : null);
+
+  /** Distinct values of a dimension column across all tables (for filter lists). */
+  E.dimValues = function (col) {
+    const KD = globalThis.KIT.dims[col];
+    if (KD && KD.values) return KD.values;
+    const s = new Set();
+    for (const rows of Object.values(E.load().tables)) { if (rows.length && col in rows[0]) for (const r of rows) if (r[col] != null && r[col] !== '') s.add(r[col]); }
+    return [...s].sort();
+  };
+
+  // ---------- answer key and checks (shared by the Verification page and tools/export-kit.js) ----------
+  E.answerKey = function () {
+    const K = globalThis.KIT;
+    return (K.answerKey || []).map((a) => {
+      const f = Object.assign({ months: E.periodMonths(a.period || 'L12') }, a.filter || {});
+      const v = E.metric(a.metric, f);
+      return { label: a.label || K.metrics[a.metric].label, metric: a.metric, period: E.periodLabel(a.period || 'L12'), filter: a.filter || null, value: v, shown: E.metricFmt(a.metric, v) };
+    });
+  };
+  E.runChecks = function () {
+    const K = globalThis.KIT, D = E.load();
+    return (K.checks || []).map((c) => {
+      let res;
+      try { res = c.run(D, E); } catch (err) { res = { pass: false, detail: 'Check crashed: ' + err.message }; }
+      return { id: c.id, name: c.name, why: c.why || '', pass: !!res.pass, detail: res.detail || '' };
+    });
+  };
+  E.runRules = function () {
+    const K = globalThis.KIT, D = E.load();
+    if (E._rules) return E._rules;
+    E._rules = (K.rules || []).map((rule) => {
+      const rows = D.tables[rule.table] || [];
+      const ctx = rule.setup ? rule.setup(D, E) : null;
+      const bad = [];
+      for (const r of rows) if (!rule.test(r, ctx)) bad.push(r);
+      const status = bad.length === 0 ? 'pass' : rule.severity === 'error' ? 'fail' : rule.severity === 'info' ? 'info' : 'warn';
+      return Object.assign({}, rule, { checked: rows.length, failed: bad.length, sample: bad.slice(0, 25), status });
+    });
+    return E._rules;
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = E;
+})();
+
+</script>
+<script>
+/* js/kit/kit.js */
+/* DEMO KIT configuration: Brightline Outfitters, Analytics Engineer (Snowflake, dbt, Airflow, Tableau).
+ * The build file (BUILD-KIT.md, stage 5) rewrites this file, generator.js and learn.js for each student's job description.
+ * Everything here is content; the engine in js/engine/ draws it. Contract: preview-template/README.md. */
+(function () {
+  const E = globalThis.ENGINE;
+  const inMonths = (f, col) => { const s = new Set(f.months); return (r) => s.has(r[col]) && E.matchDims(r, f); };
+
+  globalThis.KIT = {
+    meta: {
+      product: 'Brightline Data Platform', company: 'Brightline Outfitters', brandLetter: 'B',
+      industry: 'outdoor clothing retail (online nationwide and 6 stores)',
+      role: 'Analytics Engineer', roleFamily: 'analytics-engineer',
+      stack: { Ingestion: 'Fivetran', Warehouse: 'Snowflake', Transformation: 'dbt Core', Orchestration: 'Airflow', Dashboards: 'Tableau', 'Version control': 'GitHub' },
+      asOf: '2026-09-30', asOfMonth: '2026-09', seed: 20260930, version: '1.0',
+      jobDescription: 'job-description/examples/analytics-engineer-ecommerce-snowflake.md',
+    },
+
+    dims: {
+      channel: { label: 'Channel', values: ['Web', 'App', 'Store'] },
+      region: { label: 'Region', values: ['West', 'Mountain', 'Midwest', 'South', 'Northeast'] },
+      category: { label: 'Category', values: ['Jackets', 'Footwear', 'Packs', 'Base layers', 'Camping', 'Accessories'] },
+      segment: { label: 'Customer', values: ['Loyalty', 'Standard', 'Walk-in'] },
+    },
+
+    // calc(V, f): V holds the tables filtered by the period and dimension filters; f is the filter itself.
+    metrics: {
+      gross_sales: { label: 'Gross sales', fmt: 'money', good: 'up', definition: 'List price times quantity for every order line, before any discount or return.', formula: 'SUM(fact_order_line.gross_sales)', calc: (V) => E.sum(V.fact_order_line, 'gross_sales') },
+      discounts: { label: 'Discounts', fmt: 'money', good: 'down', definition: 'Promotions and markdowns taken off gross sales.', formula: 'SUM(fact_order_line.discount)', calc: (V) => E.sum(V.fact_order_line, 'discount') },
+      net_sales: { label: 'Net sales', fmt: 'money', good: 'up', owner: 'Finance', definition: 'What customers paid at checkout: gross sales less discounts, counted in the month of the order. Before returns.', formula: 'SUM(fact_order_line.net_sales)', basis: 'Order month.', trap: 'Merchandising often says "sales" meaning gross sales; finance means net revenue (after returns). Always ask which one.', calc: (V) => E.sum(V.fact_order_line, 'net_sales') },
+      refunds_processed: { label: 'Refunds processed', fmt: 'money', good: 'down', owner: 'Finance', definition: 'Refunds for returns received in the period, whatever month the item was sold in. This is how finance books returns.', formula: 'SUM(fact_return.refund_amount) by return_month', basis: 'Return month.', calc: (V, f) => E.sum(V.__all.fact_return.filter(inMonths(f, 'return_month')), 'refund_amount') },
+      refunds_by_sale_month: { label: 'Refunds (sale-month basis)', fmt: 'money', good: 'down', definition: 'Refunds for items sold in the period, whenever they came back. Used to measure how much of each month\'s sales is returned.', formula: 'SUM(fact_return.refund_amount) by sale month', basis: 'Sale month (cohort).', trap: 'Recent months are incomplete: returns keep arriving for up to 90 days. September looks better than it will end up.', calc: (V) => E.sum(V.fact_return, 'refund_amount') },
+      net_revenue: { label: 'Net revenue', fmt: 'money', good: 'up', owner: 'Finance', definition: 'Net sales less refunds processed in the same period. This is the revenue line in the month-end pack and must tie to the general ledger.', formula: 'net_sales − refunds_processed', basis: 'Order month for sales, return month for refunds (finance basis).', trap: 'The Tableau trading dashboard used to subtract refunds by sale month instead. Both are "right", but only this one ties to finance.', calc: (V, f) => E.sum(V.fact_order_line, 'net_sales') - E.sum(V.__all.fact_return.filter(inMonths(f, 'return_month')), 'refund_amount') },
+      cogs_net: { label: 'Cost of goods sold (net of returns)', fmt: 'money', good: 'down', definition: 'Unit cost of items sold, less the cost of returned items put back into stock. Defective returns are not restocked, so their cost stays in.', formula: 'SUM(cogs) − SUM(cogs_returned by return_month)', calc: (V, f) => E.sum(V.fact_order_line, 'cogs') - E.sum(V.__all.fact_return.filter(inMonths(f, 'return_month')), 'cogs_returned') },
+      gross_margin: { label: 'Gross margin', fmt: 'money', good: 'up', owner: 'Finance', definition: 'Net revenue less net cost of goods sold.', formula: 'net_revenue − cogs_net', calc: (V, f) => { const M = globalThis.KIT.metrics; return M.net_revenue.calc(V, f) - M.cogs_net.calc(V, f); } },
+      gm_pct: { label: 'Gross margin %', fmt: 'pct', good: 'up', owner: 'Finance', definition: 'Gross margin as a share of net revenue.', formula: 'gross_margin ÷ net_revenue', trap: 'Some teams divide by net sales (before returns), which gives a lower %. Finance divides by net revenue.', calc: (V, f) => { const M = globalThis.KIT.metrics; return E.div(M.gross_margin.calc(V, f), M.net_revenue.calc(V, f)); } },
+      orders: { label: 'Orders', fmt: 'num', good: 'up', definition: 'Distinct orders. One order can have several lines.', formula: 'COUNT(DISTINCT order_id)', trap: 'Counting rows of fact_order_line gives lines, not orders: about 1.6 times too many.', calc: (V) => E.distinct(V.fact_order_line, 'order_id') },
+      units: { label: 'Units sold', fmt: 'num', good: 'up', definition: 'Items sold.', formula: 'SUM(qty)', calc: (V) => E.sum(V.fact_order_line, 'qty') },
+      aov: { label: 'Average order value', fmt: 'usd2', good: 'up', definition: 'Net sales per order.', formula: 'net_sales ÷ orders', trap: 'Dividing by order lines instead of orders understates it by about 40%.', calc: (V) => E.div(E.sum(V.fact_order_line, 'net_sales'), E.distinct(V.fact_order_line, 'order_id')) },
+      return_rate: { label: 'Return rate', fmt: 'pct', good: 'down', owner: 'Merchandising', definition: 'Refunds on items sold in the period, as a share of their net sales (sale-month basis).', formula: 'refunds_by_sale_month ÷ net_sales', trap: 'For the latest two or three months this is understated, because many returns have not arrived yet. Compare mature months only.', calc: (V) => E.div(E.sum(V.fact_return, 'refund_amount'), E.sum(V.fact_order_line, 'net_sales')) },
+      discount_rate: { label: 'Discount rate', fmt: 'pct', good: 'down', definition: 'Discounts as a share of gross sales.', formula: 'discounts ÷ gross_sales', calc: (V) => E.div(E.sum(V.fact_order_line, 'discount'), E.sum(V.fact_order_line, 'gross_sales')) },
+      customers: { label: 'Active customers', fmt: 'num', good: 'up', definition: 'Distinct identified customers who ordered in the period. Store walk-ins without a loyalty card are not identified and not counted.', formula: "COUNT(DISTINCT customer_id) where customer_id <> ''", calc: (V) => E.distinct(V.fact_order_line, 'customer_id') },
+    },
+
+    // Data quality rules (shown as dbt tests). test(row) returns true when the row is fine.
+    rules: [
+      { id: 'DQ-01', name: 'order_id is never empty', table: 'fact_order_line', kind: 'not_null', severity: 'error', owner: 'Analytics engineering', why: 'Every line must belong to an order, or order counts and average order value break.', test: (r) => !!r.order_id },
+      { id: 'DQ-02', name: 'line_id is unique', table: 'fact_order_line', kind: 'unique', severity: 'error', owner: 'Analytics engineering', why: 'A duplicate line double-counts sales. Fivetran re-syncs can create duplicates in RAW; staging removes them.', setup: (D) => { const c = new Map(); for (const r of D.tables.fact_order_line) c.set(r.line_id, (c.get(r.line_id) || 0) + 1); return c; }, test: (r, c) => c.get(r.line_id) === 1, sql: 'select line_id, count(*) from fact_order_line group by 1 having count(*) > 1' },
+      { id: 'DQ-03', name: 'channel is Web, App or Store', table: 'fact_order_line', kind: 'accepted_values', severity: 'error', owner: 'Analytics engineering', why: 'A new channel (for example a marketplace) must be added on purpose, not appear silently.', test: (r) => ['Web', 'App', 'Store'].includes(r.channel) },
+      { id: 'DQ-04', name: 'every sku exists in dim_product', table: 'fact_order_line', kind: 'relationships', severity: 'error', owner: 'Merchandising', why: 'Sales on an unknown product fall out of category reports.', setup: (D) => new Set(D.tables.dim_product.map((p) => p.sku)), test: (r, s) => s.has(r.sku) },
+      { id: 'DQ-05', name: 'every return matches an order line', table: 'fact_return', kind: 'relationships', severity: 'error', owner: 'Customer service', why: 'An unmatched return cannot be given a category or sale month.', setup: (D) => new Set(D.tables.fact_order_line.map((l) => l.line_id)), test: (r, s) => s.has(r.line_id) },
+      { id: 'DQ-06', name: 'refund is not more than the line paid', table: 'fact_return', kind: 'expression', severity: 'warn', owner: 'Customer service', why: 'Refunds above what the customer paid usually mean shipping was refunded on the item line. Finance books shipping separately, so these lines overstate product refunds. Ask customer service to code shipping refunds correctly.', setup: (D) => new Map(D.tables.fact_order_line.map((l) => [l.line_id, l])), test: (r, m) => { const l = m.get(r.line_id); return !l || r.refund_amount <= (l.net_sales * r.qty) / l.qty + 0.01; }, sql: 'select r.* from fact_return r join fact_order_line l using (line_id)\nwhere r.refund_amount > l.net_sales * r.qty / l.qty + 0.01' },
+      { id: 'DQ-07', name: 'unit cost below list price', table: 'dim_product', kind: 'expression', severity: 'warn', owner: 'Merchandising', why: 'A product costing more than its price sells at a loss. Here they are two clearance items: real, but merchandising should confirm.', test: (r) => r.unit_cost < r.list_price },
+      { id: 'DQ-08', name: 'store sales without a customer (walk-ins)', table: 'fact_order_line', kind: 'not_null (store only)', severity: 'info', owner: 'Retail operations', why: 'About 30% of store sales have no loyalty card. That is expected, but those sales cannot be used in customer counts or retention.', test: (r) => r.channel !== 'Store' || !!r.customer_id },
+      { id: 'DQ-09', name: 'net sales not negative', table: 'fact_order_line', kind: 'expression', severity: 'error', owner: 'Analytics engineering', why: 'Negative sales on an order line mean a discount larger than the price.', test: (r) => r.net_sales >= 0 },
+      { id: 'DQ-10', name: 'no orders after the as-of date', table: 'fact_order_line', kind: 'expression', severity: 'error', owner: 'Analytics engineering', why: 'Future-dated orders mean a time zone or parsing bug.', test: (r) => r.order_date <= '2026-09-30' },
+    ],
+
+    // Integrity checks: prove the generated data hangs together. Also run by tools/export-kit.js.
+    checks: [
+      { id: 'C01', name: 'Net sales = gross sales − discount on every line', run: (D) => { let worst = 0; for (const l of D.tables.fact_order_line) worst = Math.max(worst, Math.abs(l.gross_sales - l.discount - l.net_sales)); return { pass: worst < 0.011, detail: `largest difference $${worst.toFixed(2)}` }; } },
+      { id: 'C02', name: 'Every return links to an order line', run: (D) => { const s = new Set(D.tables.fact_order_line.map((l) => l.line_id)); const n = D.tables.fact_return.filter((r) => !s.has(r.line_id)).length; return { pass: n === 0, detail: `${n} unmatched returns` }; } },
+      { id: 'C03', name: 'Returned quantity is not more than sold', run: (D) => { const m = new Map(D.tables.fact_order_line.map((l) => [l.line_id, l.qty])); const n = D.tables.fact_return.filter((r) => r.qty > m.get(r.line_id)).length; return { pass: n === 0, detail: `${n} over-returned lines` }; } },
+      { id: 'C04', name: 'Returns are dated after the sale and not after the as-of date', run: (D) => { const m = new Map(D.tables.fact_order_line.map((l) => [l.line_id, l.order_date])); const n = D.tables.fact_return.filter((r) => r.return_date < m.get(r.line_id) || r.return_date > '2026-09-30').length; return { pass: n === 0, detail: `${n} badly dated returns` }; } },
+      { id: 'C05', name: 'Monthly net sales add up to the 12-month total', run: (D, E) => { const tot = E.metric('net_sales', { months: E.periodMonths('L12') }); const sum = E.periodMonths('L12').reduce((s, m) => s + E.metric('net_sales', { months: [m] }), 0); return { pass: Math.abs(tot - sum) < 1, detail: `difference $${Math.abs(tot - sum).toFixed(2)}` }; } },
+      { id: 'C06', name: 'Channels add up to the total (no line in two channels)', run: (D, E) => { const f = { months: E.periodMonths('L12') }; const tot = E.metric('net_sales', f); const parts = ['Web', 'App', 'Store'].reduce((s, c) => s + E.metric('net_sales', Object.assign({}, f, { channel: c })), 0); return { pass: Math.abs(tot - parts) < 1, detail: `difference $${Math.abs(tot - parts).toFixed(2)}` }; } },
+      { id: 'C07', name: 'Store lines carry a store ID; web and app lines do not', run: (D) => { const n = D.tables.fact_order_line.filter((l) => (l.channel === 'Store') !== !!l.store_id).length; return { pass: n === 0, detail: `${n} inconsistent lines` }; } },
+      { id: 'C08', name: 'Gross margin % is in a believable range for apparel (35% to 60%)', run: (D, E) => { const v = E.metric('gm_pct', { months: E.periodMonths('L12') }); return { pass: v > 0.35 && v < 0.6, detail: E.fmt.pct(v) }; } },
+      { id: 'C09', name: 'Return rate is in a believable range for online apparel (5% to 20%)', run: (D, E) => { const v = E.metric('return_rate', { months: E.periodMonths('P12') }); return { pass: v > 0.05 && v < 0.2, detail: `${E.fmt.pct(v)} on the prior 12 months (mature)` }; } },
+    ],
+
+    // The figures the student's real build must reproduce (written to expected-totals.json by tools/export-kit.js).
+    answerKey: [
+      { metric: 'net_sales', period: 'L12' }, { metric: 'net_sales', period: 'M' },
+      { metric: 'refunds_processed', period: 'L12' }, { metric: 'net_revenue', period: 'L12' },
+      { metric: 'gross_margin', period: 'L12' }, { metric: 'gm_pct', period: 'L12' },
+      { metric: 'orders', period: 'L12' }, { metric: 'units', period: 'L12' }, { metric: 'aov', period: 'L12' },
+      { metric: 'return_rate', period: 'P12', label: 'Return rate (mature months)' },
+      { metric: 'customers', period: 'L12' },
+      { metric: 'net_sales', period: 'L12', filter: { channel: 'Web' } },
+      { metric: 'net_sales', period: 'L12', filter: { category: 'Jackets' } },
+    ],
+
+    tables: {
+      fact_order_line: { desc: 'One row per order line from web, app and stores.', grain: 'order line', columns: { order_id: 'Order number', line_id: 'Order line number (unique)', order_date: 'Date ordered', month: 'Order month (YYYY-MM)', channel: 'Web, App or Store', region: 'Where the sale happened: store region for store sales, customer home region online', store_id: 'Store, for store sales only', customer_id: 'Customer ID; empty for store walk-ins', segment: 'Loyalty, Standard or Walk-in', sku: 'Product code', category: 'Product category', qty: 'Units', gross_sales: 'List price × qty', discount: 'Promotion or markdown', net_sales: 'Gross sales − discount', cogs: 'Unit cost × qty' } },
+      fact_return: { desc: 'One row per returned order line.', grain: 'returned line', columns: { return_id: 'Return number', line_id: 'Original order line', order_id: 'Original order', return_date: 'Date the item was received back', return_month: 'Month of return_date (finance basis)', month: 'Month of the original sale (cohort basis)', qty: 'Units returned', refund_amount: 'Refund paid', cogs_returned: 'Cost put back into stock (0 for defective items)', reason: 'Return reason' } },
+      dim_product: { desc: 'Products: 240 items in 6 categories.', grain: 'product', columns: { sku: 'Product code', product_name: 'Name', category: 'Category', list_price: 'Current list price', unit_cost: 'Current unit cost', launched_month: 'Launch month' } },
+      dim_store: { desc: 'The 6 stores (4 in the Mountain region, 2 in the West).', grain: 'store', columns: { store_id: 'Store code', store_name: 'Name', region: 'Region', opened_month: 'Opening month' } },
+      dim_customer: { desc: 'Customers by ID only. Analytics never holds names or contact details.', grain: 'customer', columns: { customer_id: 'Customer ID', home_region: 'Region', loyalty_member: 'Yes or No', first_order_month: 'First order in the data (empty if none in the last 24 months)' } },
+    },
+
+    // The model behind the dashboards. Here: dbt marts in Snowflake with metrics defined once in SQL, read by Tableau.
+    // In a Power BI kit this would be the semantic model with DAX measures; in Fabric, the semantic model on the Lakehouse.
+    semantic: {
+      tool: 'dbt marts in Snowflake, published to Tableau as one data source', language: 'SQL (Snowflake)',
+      desc: 'Defined once in dbt, so the Trading, Returns and month-end views all use the same formulas.',
+      tables: [
+        { name: 'fact_order_line', role: 'fact', grain: 'order line', key: 'line_id', desc: 'Every line of every order: what was sold, where, at what price and cost.' },
+        { name: 'fact_return', role: 'fact', grain: 'returned line', key: 'return_id', desc: 'Every returned line, with both the sale month and the return month.' },
+        { name: 'dim_product', role: 'dimension', grain: 'product', key: 'sku', desc: 'Products, categories, prices and costs.' },
+        { name: 'dim_store', role: 'dimension', grain: 'store', key: 'store_id', desc: 'The 6 stores.' },
+        { name: 'dim_customer', role: 'dimension', grain: 'customer', key: 'customer_id', desc: 'Customers by ID, region and loyalty status.' },
+      ],
+      relationships: [
+        { from: 'fact_order_line', fromCol: 'sku', to: 'dim_product', toCol: 'sku', card: 'many-to-one', active: true, note: 'Category and price for every line' },
+        { from: 'fact_order_line', fromCol: 'store_id', to: 'dim_store', toCol: 'store_id', card: 'many-to-one', active: true, note: 'Store sales only; web and app lines have no store' },
+        { from: 'fact_order_line', fromCol: 'customer_id', to: 'dim_customer', toCol: 'customer_id', card: 'many-to-one', active: true, note: 'Walk-in store sales have no customer' },
+        { from: 'fact_return', fromCol: 'line_id', to: 'fact_order_line', toCol: 'line_id', card: 'many-to-one', active: true, note: 'Each return points to the line it refunds' },
+      ],
+      measures: [
+        { metric: 'gross_sales', folder: 'Sales', expression: 'SUM(fact_order_line.gross_sales)' },
+        { metric: 'discounts', folder: 'Sales', expression: 'SUM(fact_order_line.discount)' },
+        { metric: 'net_sales', folder: 'Sales', expression: 'SUM(fact_order_line.net_sales)' },
+        { metric: 'orders', folder: 'Sales', expression: 'COUNT(DISTINCT fact_order_line.order_id)' },
+        { metric: 'units', folder: 'Sales', expression: 'SUM(fact_order_line.qty)' },
+        { metric: 'aov', folder: 'Sales', expression: 'SUM(net_sales) / COUNT(DISTINCT order_id)' },
+        { metric: 'discount_rate', folder: 'Sales', expression: 'SUM(discount) / SUM(gross_sales)' },
+        { metric: 'customers', folder: 'Customers', expression: "COUNT(DISTINCT customer_id) WHERE customer_id IS NOT NULL" },
+        { metric: 'refunds_processed', folder: 'Returns', expression: 'SUM(fact_return.refund_amount) by return_month' },
+        { metric: 'refunds_by_sale_month', folder: 'Returns', expression: 'SUM(fact_return.refund_amount) by month (sale month)' },
+        { metric: 'return_rate', folder: 'Returns', expression: 'SUM(refund_amount by sale month) / SUM(net_sales)' },
+        { metric: 'net_revenue', folder: 'Finance', expression: '[Net sales] − [Refunds processed]' },
+        { metric: 'cogs_net', folder: 'Finance', expression: 'SUM(fact_order_line.cogs) − SUM(fact_return.cogs_returned by return_month)' },
+        { metric: 'gross_margin', folder: 'Finance', expression: '[Net revenue] − [Cost of goods sold (net of returns)]' },
+        { metric: 'gm_pct', folder: 'Finance', expression: '[Gross margin] / [Net revenue]' },
+      ],
+    },
+
+    // Guided tour: Next / Back through the preview. Bodies may use {{metric:...}} placeholders.
+    tour: {
+      title: 'Brightline preview tour',
+      intro: 'You are the new Analytics Engineer at Brightline Outfitters. This preview shows the data platform you will run and the reports it feeds, on synthetic data. Net sales over the last 12 months: {{metric:net_sales}}.',
+      steps: [
+        { page: 'overview', sel: '.big-status', title: 'Start every day here', body: 'Did last night\'s pipeline run finish, and are any data quality warnings open? This is the first thing you check each morning.' },
+        { page: 'overview', sel: '.grid.g4', title: 'The headline numbers', body: 'Net revenue, gross margin %, orders and average order value for the last 12 months, against the 12 months before. Click a card for its definition.' },
+        { page: 'overview', sel: '.card', text: 'Needs attention', title: 'What needs a person', body: 'Open warnings, each with an owner. Two are planted on purpose so you learn to deal with them.' },
+        { page: 'pipeline', sel: '.stagebar', title: 'The nightly pipeline', body: 'Fivetran loads the sources into Snowflake, dbt builds and tests the models, Tableau refreshes. Each box is one stage.' },
+        { page: 'pipeline', sel: '.card', text: 'Run history', title: 'When a run fails', body: 'The 12 September run failed when the store system was down, and was rerun by hand. Click any run to read its log.' },
+        { page: 'quality', sel: '.card', text: 'Rules', title: 'Data quality rules', body: 'dbt tests checked against the data. Warnings do not stop the pipeline, but someone must own each one.' },
+        { page: 'quality', q: { d: 'rule:DQ-06' }, sel: '.drawer', title: 'Look at the failing rows', body: 'Refunds larger than what the customer paid: shipping refunded on the item line. The data is real; the coding is wrong.' },
+        { page: 'lineage', q: { sel: 'fct_returns', d: 'node:fct_returns' }, sel: '.lineage-wrap', title: 'Trace a table', body: 'Orange feeds the selected table; blue is what breaks if it breaks. The panel shows the dbt code behind it.' },
+        { page: 'semantic', sel: '.lineage-wrap', title: 'The model behind the dashboards', body: 'Two fact tables and three dimensions. Every dashboard reads this model, so a number is defined once.' },
+        { page: 'semantic', sub: 'measures', sel: '.card', title: 'Every measure and its formula', body: 'Each KPI with its formula, description and current value. Click one for its history.' },
+        { page: 'trading', sel: '.filters', title: 'A dashboard', body: 'The Monday trading view (built in Tableau in the real job). Change the period and filters, or click a bar to filter.' },
+        { page: 'returns', sel: '.card', text: 'Return rate by sale month', title: 'A trap you will meet', body: 'September looks great at {{metric:return_rate:M}}, but its returns have not arrived yet. Mature months run at about {{metric:return_rate:P12}}.' },
+        { page: 'close', sel: '.card', text: 'Sales and margin by category', title: 'Month end', body: 'The pack finance ties to the ledger. Refunds are counted in the month they were processed.' },
+        { page: 'metrics', sel: '.card', title: 'One definition per number', body: 'Definitions, formulas, the date basis and the trap for every metric.' },
+        { page: 'verify', sel: '.card', text: 'Answer key', title: 'Your answer key', body: 'Your real build must reproduce these figures. That is how you prove it is right.' },
+        { page: 'business', sel: '.card', title: 'Now read', body: 'The Learn pages explain how Brightline makes money, your role and why numbers disagree. Then the glossary, then the quiz.' },
+      ],
+    },
+
+    pages: [
+      { id: 'overview', group: 'Platform', icon: '◎', title: 'Overview', type: 'overview', intro: 'The state of the data platform and the business this morning.', kpis: ['net_revenue', 'gm_pct', 'orders', 'aov'], charts: [{ kind: 'trend', title: 'Net sales and net revenue', metrics: ['net_sales', 'net_revenue'] }] },
+      { id: 'pipeline', group: 'Platform', icon: '⇉', title: 'Pipeline monitor', type: 'pipeline', intro: 'The nightly Airflow run: Fivetran loads, dbt builds and tests, Tableau refreshes. Press "Run pipeline" to watch a run.' },
+      { id: 'quality', group: 'Platform', icon: '✓', title: 'Data quality', type: 'quality', intro: 'dbt tests on the marts. Warnings do not stop the pipeline, but someone must own them.' },
+      { id: 'lineage', group: 'Platform', icon: '⑂', title: 'Lineage', type: 'lineage', intro: 'Where every table and dashboard gets its data. Click a node to trace it upstream and downstream.', layers: ['Sources', 'Raw', 'Staging', 'Intermediate', 'Marts', 'Dashboards'] },
+      { id: 'trading', group: 'Dashboards', icon: '▤', title: 'Trading', type: 'dashboard', look: 'Tableau', intro: 'The Monday trading meeting view. Click a bar to filter.', filters: ['channel', 'region', 'category', 'segment'], kpis: ['net_sales', 'orders', 'aov', 'discount_rate'], charts: [{ kind: 'trend', title: 'Net sales by month', metrics: ['net_sales'], wide: true }, { kind: 'bars', metric: 'net_sales', by: 'category' }, { kind: 'bars', metric: 'net_sales', by: 'channel' }, { kind: 'bars', metric: 'net_sales', by: 'region' }, { kind: 'bars', metric: 'aov', by: 'channel', title: 'Average order value by channel' }] },
+      { id: 'returns', group: 'Dashboards', icon: '↺', title: 'Returns', type: 'dashboard', look: 'Tableau', intro: 'How much of what is sold comes back, and why the latest months look better than they are.', filters: ['channel', 'category'], kpis: ['return_rate', 'refunds_by_sale_month', 'refunds_processed'], charts: [{ kind: 'trend', title: 'Return rate by sale month', sub: 'The last two or three months are not finished: returns are still arriving', metrics: ['return_rate'], wide: true }, { kind: 'bars', metric: 'return_rate', by: 'category' }, { kind: 'bars', metric: 'return_rate', by: 'channel' }, { kind: 'note', title: 'Two refund figures, both correct', html: '<p>Refunds on items <b>sold</b> in the last 12 months: {{metric:refunds_by_sale_month}}. Refunds <b>processed</b> in the last 12 months: {{metric:refunds_processed}}. Merchandising uses the first to judge products. Finance uses the second, because that is when the money went out. Always say which one you are showing.</p>' }] },
+      { id: 'close', group: 'Dashboards', icon: '☰', title: 'Month-end sales pack', type: 'dashboard', look: 'Snowflake → Excel', period: 'M', intro: 'The table finance ties to the general ledger at month end. Finance basis: refunds by return month.', filters: ['channel'], kpis: ['net_sales', 'refunds_processed', 'net_revenue', 'gm_pct'], charts: [{ kind: 'table', by: 'category', metrics: ['gross_sales', 'discounts', 'net_sales', 'refunds_processed', 'net_revenue', 'cogs_net', 'gross_margin', 'gm_pct'], wide: true, title: 'Sales and margin by category' }, { kind: 'table', by: 'region', metrics: ['net_sales', 'refunds_processed', 'net_revenue', 'gross_margin'], wide: true, title: 'By region' }] },
+      { id: 'model', group: 'Data science view', icon: '◔', title: 'Return-risk model', type: 'model', model: 'return_risk', intro: 'What a data scientist would build on the same marts.' },
+      { id: 'semantic', group: 'Data', icon: '⧉', title: 'Semantic model', type: 'semantic', intro: 'The model behind the dashboards: tables, relationships and every measure with its formula.' },
+      { id: 'explorer', group: 'Data', icon: '⊞', title: 'Data explorer', type: 'explorer', intro: 'The marts your real build loads, with a column dictionary.' },
+      { id: 'metrics', group: 'Data', icon: '∑', title: 'Metric dictionary', type: 'metrics', intro: 'Every number on these pages: definition, formula, basis and trap. Click a metric for its history.' },
+      { id: 'verify', group: 'Data', icon: '⚑', title: 'Verification', type: 'checks', intro: 'Integrity checks on the practice data, and the answer key your real build must match.' },
+      { id: 'business', group: 'Learn', icon: '◧', title: 'How Brightline makes money', type: 'learn', sections: ['business', 'stakeholders'] },
+      { id: 'role', group: 'Learn', icon: '◨', title: 'Your role', type: 'learn', sections: ['day', 'month', 'first90'] },
+      { id: 'confused', group: 'Learn', icon: '?', title: 'When numbers disagree', type: 'learn', sections: ['confused'] },
+      { id: 'glossary', group: 'Learn', icon: 'Aa', title: 'Glossary', type: 'glossary' },
+      { id: 'quiz', group: 'Learn', icon: '✎', title: 'Quiz', type: 'quiz', intro: 'Check you can explain the numbers, not just find them.' },
+    ],
+  };
+})();
+
+</script>
+<script>
+/* js/kit/learn.js */
+/* DEMO KIT learning content: Brightline Outfitters, Analytics Engineer.
+ * HTML is trusted kit content. Write figures as {{metric:<id>:<period>:<col>=<value>}} so they always match the generator,
+ * for example {{metric:net_sales:L12}} or {{metric:return_rate:P12:channel=Web}}. Never type a figure by hand. */
+(function () {
+  globalThis.KIT.learn = {
+    sections: {
+      business: { title: 'How the money moves', html: `
+        <p>Brightline sells outdoor clothing and gear online (website and app), shipping nationwide, and in 6 stores in the Mountain and West regions. Over the last 12 months customers paid {{metric:net_sales:L12}} at checkout (net sales). After {{metric:refunds_processed:L12}} of refunds, net revenue was {{metric:net_revenue:L12}}, and gross margin was {{metric:gm_pct:L12}} of that.</p>
+        <h4>Where money comes in</h4>
+        <ul><li><b>Web</b> is the largest channel ({{metric:net_sales:L12:channel=Web}} over 12 months) and has the most returns.</li><li><b>Stores</b> ({{metric:net_sales:L12:channel=Store}}) return far less, but about 30% of store customers are not identified.</li><li><b>App</b> ({{metric:net_sales:L12:channel=App}}) is small and growing; it behaves like web.</li></ul>
+        <h4>Where money leaks out</h4>
+        <ul><li><b>Discounts</b>: Black Friday in November, holiday in December, a summer sale in July, plus markdowns. Discount rate over 12 months: {{metric:discount_rate:L12}}.</li><li><b>Returns</b>: mostly size and fit on footwear and jackets. Return rate on mature months: {{metric:return_rate:P12}}.</li><li><b>Cost of goods</b>: what Brightline paid suppliers. Returned items go back into stock unless defective.</li></ul>
+        <h4>The calendar that drives everything</h4>
+        <p>November and December are the peak: jackets and base layers sell most, and the business plans all year around them. Camping and packs peak in early summer. A "good" month always means good against the same month last year, never against the month before.</p>` },
+      stakeholders: { title: 'Who uses your data, and what they worry about', html: `
+        <table><thead><tr><th>Who</th><th>What they ask</th><th>What they worry about</th></tr></thead><tbody>
+        <tr><td>Finance director</td><td>Does the sales pack tie to the ledger?</td><td>Any difference at month end, refunds counted in the wrong month</td></tr>
+        <tr><td>Head of merchandising</td><td>Which products sell and which come back?</td><td>Return rates on new lines, too much stock before the season ends</td></tr>
+        <tr><td>Marketing lead</td><td>Did the promotion pay off?</td><td>Discounts that bring sales but no margin; loyalty sign-ups</td></tr>
+        <tr><td>Retail operations</td><td>How are stores doing against last year?</td><td>Store comparisons that ignore new or closed stores</td></tr>
+        <tr><td>BI team</td><td>Can I trust the mart for this dashboard?</td><td>Changes to models without warning; late loads before the Monday meeting</td></tr>
+        </tbody></table>` },
+      day: { title: 'A normal day and week', html: `
+        <h4>Every morning</h4><ul><li>Check the Airflow run finished and dbt tests passed (Pipeline monitor and Data quality pages). If the 06:00 run failed, the Monday trading meeting has stale numbers: fix or warn before 08:30.</li><li>Look at new warnings and decide: fix, ask the owner, or accept with a note.</li></ul>
+        <h4>Every week</h4><ul><li>Monday: be available during the trading meeting for "why is this number different?" questions.</li><li>Review pull requests on the dbt project; every model change needs a test and a description.</li><li>Ship one improvement: a new mart column, a test, a faster model.</li></ul>` },
+      month: { title: 'Month end', html: `
+        <ol><li>Day 1: confirm the last day of the month loaded completely (store POS arrives overnight).</li><li>Day 2: run the month-end sales pack. Net revenue for the month ({{metric:net_revenue:M}} for September) must match finance's ledger to the dollar.</li><li>If it does not tie: check refunds first (return month vs sale month), then late store files, then shipping refunds coded as product refunds (rule DQ-06).</li><li>Day 3: finance signs off. Only then do dashboards show the month as closed.</li></ol>` },
+      first90: { title: 'Your first 30, 60 and 90 days', html: `
+        <h4>First 30 days: learn</h4><ul><li>Ask for: the dbt project, the Airflow DAG list, the last three month-end packs, the metric definitions finance uses.</li><li>Ask your manager: "Which three numbers does leadership look at every Monday?" "What broke last quarter?"</li><li>Shadow the month-end close once.</li></ul>
+        <h4>By 60 days: own something</h4><ul><li>Own the data quality warnings for one area (for example returns).</li><li>Write down one metric that two teams define differently, and get both to agree.</li></ul>
+        <h4>By 90 days: improve something</h4><ul><li>Ship a change that saves someone time every week, with tests.</li><li>Be the person who can explain why two reports disagree.</li></ul>` },
+      confused: { title: 'When two numbers disagree', html: `
+        <p>Most "the dashboard is wrong" questions come from one of these. Each uses the live figures in this preview.</p>
+        <h4>1. "Sales" means three different things</h4><p>Gross sales {{metric:gross_sales:L12}}, net sales {{metric:net_sales:L12}}, net revenue {{metric:net_revenue:L12}}. All are correct for the last 12 months. Ask which one the person means.</p>
+        <h4>2. Refunds by sale month or by return month</h4><p>Refunds on items sold in September: {{metric:refunds_by_sale_month:M}}. Refunds processed in September: {{metric:refunds_processed:M}}. The first will grow over the next 90 days as returns arrive. Finance uses the second.</p>
+        <h4>3. The latest return rate looks great</h4><p>September's return rate is {{metric:return_rate:M}}, against {{metric:return_rate:P12}} for the mature prior year. September is not better: its returns have not arrived yet. Compare months at least three months old.</p>
+        <h4>4. Orders vs order lines</h4><p>{{metric:orders:L12}} orders over 12 months, but many more rows in fact_order_line. Average order value is {{metric:aov:L12}} per order; dividing by lines would understate it.</p>
+        <h4>5. Customer counts that do not add up</h4><p>Active customers ({{metric:customers:L12}}) leave out store walk-ins. A customer count by channel will not add to the total, because one customer can buy in several channels.</p>` },
+    },
+
+    glossary: [
+      { term: 'Gross sales', def: 'List price times quantity, before discounts and returns.', area: 'Finance' },
+      { term: 'Net sales', def: 'Gross sales less discounts: what customers paid at checkout.', area: 'Finance' },
+      { term: 'Net revenue', def: 'Net sales less refunds processed in the period. Ties to the general ledger.', area: 'Finance' },
+      { term: 'Gross margin', def: 'Net revenue less cost of goods sold.', area: 'Finance' },
+      { term: 'COGS', def: 'Cost of goods sold: what Brightline paid for the items it sold.', area: 'Finance' },
+      { term: 'General ledger', def: "Finance's official record of every transaction. The month-end pack must match it.", area: 'Finance' },
+      { term: 'Month-end close', def: 'The first days of each month, when finance finalises the previous month.', area: 'Finance' },
+      { term: 'Average order value (AOV)', def: 'Net sales divided by the number of orders.', area: 'Retail' },
+      { term: 'Markdown', def: 'A permanent price cut on a product, often to clear stock.', area: 'Retail' },
+      { term: 'Promotion', def: 'A temporary, usually site-wide discount, such as Black Friday.', area: 'Retail' },
+      { term: 'Sell-through', def: 'Share of stock received that has sold.', area: 'Retail' },
+      { term: 'Return rate', def: 'Refunds on items sold in a period as a share of their net sales.', area: 'Retail' },
+      { term: 'Bracketing', def: 'Buying the same item in two sizes and returning one. Drives returns on footwear and jackets.', area: 'Retail' },
+      { term: 'Cohort basis', def: 'Grouping by when something started (here, the sale month), not when it happened (the return month).', area: 'Analytics' },
+      { term: 'Mature month', def: 'A month old enough that nearly all its returns have arrived (90 days here).', area: 'Analytics' },
+      { term: 'Comparable (like-for-like) stores', def: 'Stores open in both periods being compared, so new or closed stores do not distort growth.', area: 'Retail' },
+      { term: 'Walk-in', def: 'A store customer with no loyalty card, so not identified in the data.', area: 'Retail' },
+      { term: 'Fivetran', def: 'A tool that copies data from source systems into the warehouse on a schedule.', area: 'Tools' },
+      { term: 'Snowflake', def: 'The cloud data warehouse where all data lands and is modelled.', area: 'Tools' },
+      { term: 'dbt', def: 'A tool for writing SQL models with tests and documentation, run in order.', area: 'Tools' },
+      { term: 'Airflow', def: 'Schedules and runs the nightly pipeline in the right order.', area: 'Tools' },
+      { term: 'Tableau', def: 'The dashboard tool the business uses.', area: 'Tools' },
+      { term: 'RAW layer', def: 'Unchanged copies of source data. Never reported on directly.', area: 'Warehouse' },
+      { term: 'Staging model', def: 'A light clean-up of one source: names, types, duplicates.', area: 'Warehouse' },
+      { term: 'Mart', def: 'A finished table built for reporting, such as fact_order_line.', area: 'Warehouse' },
+      { term: 'Fact table', def: 'A table of events or transactions with numbers to add up.', area: 'Warehouse' },
+      { term: 'Dimension table', def: 'A table describing things (products, stores, customers) used to group facts.', area: 'Warehouse' },
+      { term: 'Grain', def: 'What one row of a table represents. Know it before you sum anything.', area: 'Warehouse' },
+      { term: 'Snapshot (SCD type 2)', def: 'A table that keeps the history of changes, such as old product costs.', area: 'Warehouse' },
+      { term: 'dbt test', def: 'A rule checked on every run, such as "line_id is unique".', area: 'Warehouse' },
+      { term: 'Lineage', def: 'The map of which tables and dashboards feed which.', area: 'Warehouse' },
+      { term: 'Freshness', def: 'How recent the latest loaded data is.', area: 'Warehouse' },
+      { term: 'Idempotent', def: 'A job that gives the same result if run twice. Reruns must not double-count.', area: 'Warehouse' },
+      { term: 'Pull request', def: 'A proposed change to code, reviewed before it is merged.', area: 'Tools' },
+    ],
+
+    quiz: [
+      { q: 'Finance says net revenue for September does not match your dashboard. What do you check first?', options: ['Whether the dashboard subtracts refunds by sale month instead of return month', 'Whether Tableau is up to date', 'Whether orders are counted correctly', 'Whether the product catalog changed'], answer: 0, why: 'Finance books refunds when they are processed (return month). Refunds processed in September were {{metric:refunds_processed:M}}; refunds on September sales so far are {{metric:refunds_by_sale_month:M}}.' },
+      { q: "Merchandising celebrates September's low return rate. What do you say?", options: ['Great news', 'It is not comparable yet: returns for September are still arriving', 'Return rate cannot be measured monthly', 'Store returns are missing'], answer: 1, why: 'September shows {{metric:return_rate:M}}; mature months run at about {{metric:return_rate:P12}}. Compare months at least 90 days old.' },
+      { q: 'Average order value is net sales divided by…', options: ['Order lines', 'Units', 'Distinct orders', 'Customers'], answer: 2, why: 'Distinct orders. Last 12 months: {{metric:aov:L12}}.' },
+      { q: 'A dbt test warns that 9 refunds are larger than the line paid. What is the right action?', options: ['Delete the rows', 'Turn off the test', 'Ask customer service (the owner) why, and note the cause', 'Ignore it, it is only a warning'], answer: 2, why: 'They are shipping refunds coded on the item line. The data is real; the coding is wrong. The owner fixes the source; you keep the test.' },
+      { q: 'Why is September compared with September last year, not with August?', options: ['Because finance requires it', 'Because the business is seasonal: November and December are the peak', 'Because August data is incomplete', 'It does not matter'], answer: 1, why: 'Seasonality. Month-on-month changes mostly show the calendar, not performance.' },
+      { q: 'What is the grain of fact_order_line?', options: ['One row per order', 'One row per order line', 'One row per customer per day', 'One row per product'], answer: 1, why: 'One row per order line. Counting rows counts lines, not orders.' },
+      { q: 'Which layer should a Tableau dashboard read from?', options: ['RAW', 'Staging', 'Marts', 'Any of them'], answer: 2, why: 'Marts are tested and documented. RAW can contain duplicates from re-syncs.' },
+      { q: 'The 06:00 run failed because the store system was down. The trading meeting is at 09:00. What do you do first?', options: ['Wait for tomorrow\'s run', 'Rerun once the source is back, and warn the meeting owner if numbers will be late', 'Load yesterday\'s data again', 'Edit the dashboard numbers by hand'], answer: 1, why: 'Rerun when the source is available and tell people early. The 12 September run in the Pipeline monitor shows exactly this.' },
+    ],
+  };
+})();
+
+</script>
+<script>
+/* js/kit/generator.js */
+/* DEMO KIT generator: Brightline Outfitters (fictional outdoor clothing retailer).
+ * This is the single source of numbers for the preview, the CSV export and the student's real build.
+ * Contract (see preview-template/README.md):
+ *   KIT.build() returns { tables: { name: [row objects] }, ops: { stages, runs, schedule, lineage: {nodes, edges}, models } }
+ *   Every fact row carries `month` ('YYYY-MM') so the engine can filter by period.
+ * Same seed, same output, every time. Never use Math.random() or the current date here. */
+(function () {
+  const E = globalThis.ENGINE, K = globalThis.KIT;
+
+  K.build = function () {
+    const r = E.rng(K.meta.seed);
+    const months = E.months('2024-10', 24);
+    const ASOF = K.meta.asOf;
+    const round2 = (x) => Math.round(x * 100) / 100;
+
+    // ---------- reference lists ----------
+    const REGIONS = [['West', 0.26], ['Mountain', 0.24], ['Midwest', 0.18], ['South', 0.17], ['Northeast', 0.15]];
+    const CHANNELS = [['Web', 0.48], ['App', 0.17], ['Store', 0.35]];
+    // category: avg price, cost ratio, base return rate, monthly seasonality (Jan..Dec)
+    const CATS = {
+      Jackets: { code: 'JK', price: 189, cost: 0.48, ret: 0.11, season: [1.1, 0.8, 0.7, 0.6, 0.5, 0.4, 0.4, 0.5, 0.8, 1.2, 1.6, 1.8] },
+      Footwear: { code: 'FW', price: 139, cost: 0.52, ret: 0.16, season: [0.9, 0.8, 1.0, 1.1, 1.2, 1.1, 1.0, 1.0, 1.0, 1.0, 1.0, 1.1] },
+      Packs: { code: 'PK', price: 119, cost: 0.5, ret: 0.07, season: [0.7, 0.7, 0.9, 1.0, 1.2, 1.4, 1.4, 1.3, 1.0, 0.8, 0.8, 0.9] },
+      'Base layers': { code: 'BL', price: 64, cost: 0.42, ret: 0.08, season: [1.3, 1.1, 0.9, 0.7, 0.5, 0.4, 0.4, 0.5, 0.9, 1.3, 1.5, 1.6] },
+      Camping: { code: 'CP', price: 159, cost: 0.58, ret: 0.05, season: [0.5, 0.5, 0.8, 1.1, 1.5, 1.7, 1.7, 1.4, 1.0, 0.7, 0.6, 0.6] },
+      Accessories: { code: 'AC', price: 32, cost: 0.4, ret: 0.04, season: [0.8, 0.7, 0.8, 0.8, 0.9, 0.9, 0.9, 0.9, 0.9, 1.0, 1.3, 2.0] },
+    };
+    const CATN = Object.keys(CATS);
+    const CAT_MIX = { Jackets: 0.2, Footwear: 0.18, Packs: 0.13, 'Base layers': 0.17, Camping: 0.12, Accessories: 0.2 };
+    const MONTH_SEASON = [0.85, 0.75, 0.9, 0.95, 1.0, 1.05, 1.0, 0.95, 0.9, 1.0, 1.35, 1.7]; // orders, Jan..Dec
+    const PROMO = { 11: 0.25, 12: 0.15, 7: 0.1 }; // site-wide promo depth by calendar month
+    const REASONS = [['Size or fit', 0.38], ['Changed mind', 0.22], ['Not as described', 0.14], ['Defective', 0.12], ['Arrived late', 0.06], ['Other', 0.08]];
+    const ADJ = ['Ridgeline', 'Summit', 'Trailhead', 'Alpine', 'Canyon', 'Granite', 'Timber', 'Northfork', 'Basin', 'Highline'];
+    const NOUN = { Jackets: ['Shell Jacket', 'Down Parka', 'Rain Jacket', 'Fleece Jacket'], Footwear: ['Hiking Boot', 'Trail Runner', 'Approach Shoe', 'Winter Boot'], Packs: ['Daypack 24L', 'Pack 45L', 'Hydration Pack', 'Travel Pack'], 'Base layers': ['Merino Crew', 'Thermal Tight', 'Zip Neck', 'Base Tee'], Camping: ['Tent 2P', 'Sleeping Bag', 'Camp Stove', 'Sleeping Pad'], Accessories: ['Beanie', 'Gloves', 'Socks 3-Pack', 'Water Bottle'] };
+
+    // ---------- dim_product: 40 per category ----------
+    const products = [];
+    for (const c of CATN) {
+      const P = CATS[c];
+      for (let i = 1; i <= 40; i++) {
+        const list = round2(Math.round(P.price * (0.6 + r() * 0.9)) - 0.01);
+        products.push({ sku: `BL-${P.code}-${String(i).padStart(3, '0')}`, product_name: `${r.pick(ADJ)} ${r.pick(NOUN[c])}`, category: c, list_price: list, unit_cost: round2(list * P.cost * (0.9 + r() * 0.2)), launched_month: E.addMonths('2023-01', r.int(0, 30)) });
+      }
+    }
+    // Planted data issue: two clearance products bought in above today's price (DQ-07 warns on these).
+    products[17].unit_cost = round2(products[17].list_price * 1.08);
+    products[133].unit_cost = round2(products[133].list_price * 1.03);
+    const byCat = {}; for (const p of products) (byCat[p.category] = byCat[p.category] || []).push(p);
+
+    // ---------- dim_store: 6 stores (4 Mountain, 2 West); online ships nationwide ----------
+    const STORE_DEF = [['Denver', 'Mountain', 0.24], ['Boulder', 'Mountain', 0.18], ['Salt Lake City', 'Mountain', 0.17], ['Boise', 'Mountain', 0.12], ['Portland', 'West', 0.16], ['Sacramento', 'West', 0.13]];
+    const stores = STORE_DEF.map(([city, reg], i) => ({ store_id: `S${String(i + 1).padStart(2, '0')}`, store_name: `Brightline ${city}`, region: reg, opened_month: E.addMonths('2014-03', r.int(0, 110)) }));
+    const STORE_W = stores.map((s, i) => [s, STORE_DEF[i][2]]);
+
+    // ---------- dim_customer: 14,000 (IDs only, no names) ----------
+    const customers = [];
+    for (let i = 1; i <= 14000; i++) customers.push({ customer_id: `C${String(i).padStart(5, '0')}`, home_region: r.weighted(REGIONS), loyalty_member: r.chance(0.35) ? 'Yes' : 'No', first_order_month: null });
+
+    // ---------- fact_order_line and fact_return ----------
+    const lines = [], returns = [], scoreBank = [];
+    let orderSeq = 0, lineSeq = 0, retSeq = 0;
+    months.forEach((ym, mi) => {
+      const cal = Number(ym.slice(5));
+      const growth = 1 + 0.09 * (mi / 12);
+      const nOrders = Math.round(2400 * MONTH_SEASON[cal - 1] * growth * (0.97 + r() * 0.06));
+      const days = E.daysIn(ym);
+      const catW = CATN.map((c) => [c, CAT_MIX[c] * CATS[c].season[cal - 1]]);
+      for (let o = 0; o < nOrders; o++) {
+        orderSeq++;
+        const order_id = `O${String(orderSeq).padStart(6, '0')}`;
+        const channel = r.weighted(CHANNELS);
+        const day = Math.min(days, 1 + Math.floor(r() * days));
+        const order_date = E.day(ym, day);
+        // region = where the sale happened: the store's region for store sales, the customer's home region online
+        let cust = null, region;
+        const store = channel === 'Store' ? r.weighted(STORE_W) : null;
+        if (!(channel === 'Store' && r.chance(0.3))) { cust = customers[Math.floor(r() * customers.length)]; if (!cust.first_order_month) cust.first_order_month = ym; }
+        region = store ? store.region : cust.home_region;
+        const nLines = 1 + (r.chance(0.42) ? 1 : 0) + (r.chance(0.12) ? 1 : 0) + (r.chance(0.04) ? 1 : 0);
+        const promo = PROMO[cal] || 0;
+        for (let l = 0; l < nLines; l++) {
+          lineSeq++;
+          const cat = r.weighted(catW);
+          const p = r.pick(byCat[cat]);
+          const qty = r.chance(0.03) ? 3 : r.chance(0.15) ? 2 : 1;
+          const markdown = r.chance(0.25) ? r.pick([0.1, 0.2, 0.3]) : 0;
+          const dRate = Math.max(promo, markdown);
+          const gross = round2(p.list_price * qty);
+          const discount = round2(gross * dRate);
+          const net = round2(gross - discount);
+          const line = { order_id, line_id: `L${String(lineSeq).padStart(7, '0')}`, order_date, month: ym, channel, region, store_id: store ? store.store_id : '', customer_id: cust ? cust.customer_id : '', segment: !cust ? 'Walk-in' : cust.loyalty_member === 'Yes' ? 'Loyalty' : 'Standard', sku: p.sku, category: cat, qty, gross_sales: gross, discount, net_sales: net, cogs: round2(p.unit_cost * qty) };
+          lines.push(line);
+          // return probability: category x channel x discount x loyalty x multi-line ("bracketing" sizes)
+          const pRet = Math.min(0.6, CATS[cat].ret * { Web: 1.25, App: 1.1, Store: 0.55 }[channel] * (dRate >= 0.2 ? 1.1 : 1) * (line.segment === 'Loyalty' ? 0.85 : 1) * (nLines >= 3 ? 1.2 : 1));
+          const returned = r() < pRet;
+          const lag = Math.min(90, 3 + Math.round(-14 * Math.log(1 - r() * 0.999)));
+          const retDate = E.addDays(order_date, lag);
+          if (ym >= '2026-01' && ym <= '2026-06') scoreBank.push({ pTrue: pRet, y: returned ? 1 : 0, noise: r.normal() });
+          if (returned && retDate <= ASOF) {
+            retSeq++;
+            const rq = qty > 1 && r.chance(0.4) ? r.int(1, qty - 1) : qty;
+            const reason = r.weighted(cat === 'Footwear' || cat === 'Jackets' ? [['Size or fit', 0.55], ['Changed mind', 0.17], ['Not as described', 0.1], ['Defective', 0.1], ['Arrived late', 0.04], ['Other', 0.04]] : REASONS);
+            returns.push({ return_id: `R${String(retSeq).padStart(6, '0')}`, line_id: line.line_id, order_id, return_date: retDate, return_month: retDate.slice(0, 7), month: ym, channel, region, category: cat, segment: line.segment, qty: rq, refund_amount: round2((net * rq) / qty), cogs_returned: reason === 'Defective' ? 0 : round2(p.unit_cost * rq), reason });
+          }
+        }
+      }
+    });
+    // Planted data issue: shipping refunded on top of the item on a few web returns (DQ-06 warns).
+    const lineById = new Map(lines.map((l) => [l.line_id, l]));
+    let planted = 0;
+    for (const rt of returns) { if (planted >= 9) break; if (rt.channel === 'Web' && rt.return_month >= '2026-08' && rt.qty === lineById.get(rt.line_id).qty) { rt.refund_amount = round2(rt.refund_amount + 7.95); planted++; } }
+
+    // ---------- ops: pipeline stages and 30 daily runs ----------
+    const stages = [
+      { id: 'extract', name: 'Fivetran sync', tool: 'Fivetran', desc: 'Copies new orders (Shopify), store sales (POS) and returns (WMS) into Snowflake RAW.' },
+      { id: 'raw', name: 'Land in RAW', tool: 'Snowflake', desc: 'Raw tables, unchanged from the source. Never reported on directly.' },
+      { id: 'staging', name: 'dbt staging', tool: 'dbt', desc: 'Renames columns, fixes types, removes duplicate rows from re-syncs.' },
+      { id: 'snapshot', name: 'dbt snapshots', tool: 'dbt', desc: 'Keeps the history of product prices and costs (slowly changing dimension).' },
+      { id: 'marts', name: 'dbt marts', tool: 'dbt', desc: 'Builds fact_order_line, fact_return and the dimensions the dashboards use.' },
+      { id: 'tests', name: 'dbt tests', tool: 'dbt', desc: 'Runs the data quality rules. Warnings do not stop the run; errors do.', quality: true },
+      { id: 'tableau', name: 'Tableau refresh', tool: 'Tableau', desc: 'Refreshes the Trading and Returns dashboard extracts.' },
+      { id: 'notify', name: 'Slack summary', tool: 'Airflow', desc: 'Posts the run result to #data-alerts.' },
+    ];
+    const base = { extract: 420, raw: 35, staging: 140, snapshot: 45, marts: 310, tests: 95, tableau: 260, notify: 4 };
+    const runs = [];
+    const septDays = E.daysIn('2026-09');
+    const dayRows = {}; for (const l of lines) if (l.month === '2026-09' || l.month === '2026-08') dayRows[l.order_date] = (dayRows[l.order_date] || 0) + 1;
+    for (let d = septDays; d >= 1; d--) {
+      const date = E.day('2026-09', d), prev = E.addDays(date, -1);
+      const rows = dayRows[prev] || 300;
+      const fail = d === 12, warn = d >= 26 || d === 19 || d === 5;
+      const mk = (id) => Math.round(base[id] * (0.85 + r() * 0.35) * (id === 'extract' || id === 'marts' ? rows / 330 : 1));
+      const st = [], log = []; let t = 0, status = 'success';
+      for (const s of stages) {
+        if (status === 'failed') { st.push({ id: s.id, status: 'skipped' }); continue; }
+        const sec = mk(s.id); t += sec;
+        let ss = 'success', msg = null;
+        if (fail && s.id === 'extract') { ss = 'failed'; msg = 'POS connector timed out after 3 retries (vendor maintenance window).'; status = 'failed'; }
+        if (!fail && warn && s.id === 'tests') { ss = 'warning'; msg = 'DQ-06 warned: refund greater than line net sales.'; status = 'warning'; }
+        st.push({ id: s.id, status: ss, sec, rows: s.id === 'extract' || s.id === 'raw' || s.id === 'marts' ? rows : null, msg });
+        const hh = `06:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+        log.push([hh, ss === 'failed' ? 'ERROR' : ss === 'warning' ? 'WARN' : 'INFO', `${s.name}: ${msg || 'completed'}${s.id === 'extract' && ss !== 'failed' ? `, ${rows} new order lines` : ''}`]);
+      }
+      runs.push({ id: `run-${date.replace(/-/g, '')}`, start: `${date}T06:00:00`, trigger: 'Scheduled (Airflow)', status, durationSec: t, rows: status === 'failed' ? 0 : rows, stages: st, log });
+      if (fail) {
+        const st2 = stages.map((s) => ({ id: s.id, status: 'success', sec: mk(s.id), rows: s.id === 'extract' || s.id === 'raw' || s.id === 'marts' ? rows : null }));
+        const tt = st2.reduce((a, b) => a + b.sec, 0);
+        runs.splice(runs.length - 1, 0, { id: `run-${date.replace(/-/g, '')}-r1`, start: `${date}T09:40:00`, trigger: 'Manual rerun (on-call)', status: 'success', durationSec: tt, rows, stages: st2, log: [['09:40:00', 'INFO', 'Rerun after POS vendor maintenance ended.'], ['09:58:10', 'INFO', 'All stages completed.']] });
+      }
+    }
+
+    // ---------- ops: lineage ----------
+    const N = (id, name, layer, kind, desc, extra) => Object.assign({ id, name, layer, kind, desc }, extra || {});
+    const nodes = [
+      N('src_shopify', 'Shopify', 'Sources', 'Web and app orders', 'The online store. Orders and refunds arrive every 15 minutes.'),
+      N('src_pos', 'Store POS', 'Sources', 'Point of sale', 'Store tills. Sent once a night after stores close.'),
+      N('src_wms', 'Warehouse system', 'Sources', 'Returns and stock', 'Records returned items when they are received and inspected.'),
+      N('src_pim', 'Product catalog', 'Sources', 'Products and costs', 'Merchandising keeps prices and unit costs here.'),
+      N('raw_orders', 'raw.shopify_orders', 'Raw', 'Snowflake table', 'Unchanged copy of Shopify orders. Can contain duplicates after a re-sync.'),
+      N('raw_pos', 'raw.pos_transactions', 'Raw', 'Snowflake table', 'Unchanged copy of store sales.'),
+      N('raw_returns', 'raw.wms_returns', 'Raw', 'Snowflake table', 'Unchanged copy of returns.'),
+      N('raw_products', 'raw.product_catalog', 'Raw', 'Snowflake table', 'Unchanged copy of the catalog.'),
+      N('stg_orders', 'stg_order_lines', 'Staging', 'dbt model (view)', 'One row per order line from web, app and stores, with consistent column names. Duplicates removed.', { sql: "with web as (\n  select * from {{ source('shopify', 'orders') }}\n), pos as (\n  select * from {{ source('pos', 'transactions') }}\n)\nselect line_id, order_id, order_date, channel, sku, qty,\n       gross_sales, discount, gross_sales - discount as net_sales\nfrom web\nunion all\nselect line_id, order_id, order_date, 'Store', sku, qty,\n       gross_sales, discount, gross_sales - discount\nfrom pos\nqualify row_number() over (partition by line_id order by _loaded_at desc) = 1" }),
+      N('stg_returns', 'stg_returns', 'Staging', 'dbt model (view)', 'Returns with the original line ID and the date the item was received.'),
+      N('stg_products', 'stg_products', 'Staging', 'dbt model (view)', 'Products with current price and cost.'),
+      N('snap_products', 'snap_products', 'Staging', 'dbt snapshot', 'History of price and cost changes, so margin uses the cost at the time of sale.'),
+      N('int_lines', 'int_order_lines_costed', 'Intermediate', 'dbt model', 'Order lines joined to the cost that was valid on the order date.'),
+      N('fct_lines', 'fact_order_line', 'Marts', 'dbt model (table)', 'One row per order line. Net sales {{metric:net_sales}} over the last 12 months.', { table: 'fact_order_line', owner: 'Analytics engineering' }),
+      N('fct_returns', 'fact_return', 'Marts', 'dbt model (table)', 'One row per returned line, with the sale month and the return month.', { table: 'fact_return', owner: 'Analytics engineering', sql: "select r.return_id, r.line_id, l.order_id,\n       r.received_date as return_date,\n       date_trunc('month', l.order_date) as sale_month,\n       date_trunc('month', r.received_date) as return_month,\n       r.qty, r.refund_amount,\n       iff(r.reason = 'Defective', 0, r.qty * l.unit_cost) as cogs_returned\nfrom {{ ref('stg_returns') }} r\njoin {{ ref('int_order_lines_costed') }} l using (line_id)" }),
+      N('dim_prod', 'dim_product', 'Marts', 'dbt model (table)', 'Products and categories.', { table: 'dim_product' }),
+      N('dim_cust', 'dim_customer', 'Marts', 'dbt model (table)', 'Customers by ID only (no names in analytics).', { table: 'dim_customer' }),
+      N('dim_store', 'dim_store', 'Marts', 'dbt model (table)', 'Stores and regions.', { table: 'dim_store' }),
+      N('bi_trading', 'Trading dashboard', 'Dashboards', 'Tableau workbook', 'Weekly trading meeting, Monday 9am.'),
+      N('bi_returns', 'Returns dashboard', 'Dashboards', 'Tableau workbook', 'Used by merchandising and customer service.'),
+      N('bi_close', 'Month-end sales pack', 'Dashboards', 'Excel export for finance', 'Must tie to the general ledger to the dollar.'),
+    ];
+    const edges = [['src_shopify', 'raw_orders'], ['src_pos', 'raw_pos'], ['src_wms', 'raw_returns'], ['src_pim', 'raw_products'], ['raw_orders', 'stg_orders'], ['raw_pos', 'stg_orders'], ['raw_returns', 'stg_returns'], ['raw_products', 'stg_products'], ['raw_products', 'snap_products'], ['stg_orders', 'int_lines'], ['snap_products', 'int_lines'], ['int_lines', 'fct_lines'], ['stg_returns', 'fct_returns'], ['int_lines', 'fct_returns'], ['stg_products', 'dim_prod'], ['stg_orders', 'dim_cust'], ['raw_pos', 'dim_store'], ['fct_lines', 'bi_trading'], ['dim_prod', 'bi_trading'], ['dim_store', 'bi_trading'], ['fct_returns', 'bi_returns'], ['fct_lines', 'bi_returns'], ['fct_lines', 'bi_close'], ['fct_returns', 'bi_close']];
+
+    // ---------- ops: a return-risk model (data science view) ----------
+    const logit = (p) => Math.log(p / (1 - p)), sig = (x) => 1 / (1 + Math.exp(-x));
+    const scores = scoreBank.filter((_, i) => i % 9 === 0).map((s) => ({ p: Math.round(sig(logit(s.pTrue) + 0.55 * s.noise) * 1000) / 1000, y: s.y }));
+    const models = {
+      return_risk: {
+        name: 'Return-risk score', target: 'Line returned within 90 days', threshold: 0.2,
+        desc: `Scores each order line on how likely it is to be returned. Test set: order lines from Jan to Jun 2026 (old enough for returns to have arrived), ${E.fmt.num(scores.length)} lines.`,
+        features: [{ name: 'Category', importance: 0.38, note: 'Footwear and jackets are returned most (size and fit)' }, { name: 'Channel', importance: 0.29, note: 'Web returns are about twice store returns' }, { name: 'Order has 3+ lines', importance: 0.12, note: 'Customers buy two sizes and return one' }, { name: 'Discount depth', importance: 0.11 }, { name: 'Loyalty member', importance: 0.1 }],
+        scores,
+        notes: '<ul><li>Only lines at least 90 days old are scored, because a newer line may still be returned. Scoring recent lines would make the model look better than it is.</li><li>Importance figures describe how the practice data was generated. In a real job they come from the trained model and must be re-checked after every retrain.</li><li>A score is a probability for a group of similar lines, not a prediction about one customer.</li></ul>',
+      },
+    };
+
+    return {
+      tables: { dim_product: products, dim_store: stores, dim_customer: customers, fact_order_line: lines, fact_return: returns },
+      ops: { stages, runs, schedule: 'Daily 06:00 UTC', lineage: { nodes, edges }, models },
+    };
+  };
+})();
+
+</script>
+<script>
+/* js/engine/ui.js */
+/* Preview engine UI toolkit: SVG charts, tables, tooltip, drawer, router, theme.
+ * Adapted from the Claims360 Health console (examples/health-insurance). Do not edit per kit. */
+(function () {
+  const E = globalThis.ENGINE;
+  const U = (globalThis.UI = {});
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  U.esc = esc;
+  Object.assign(U, E.fmt);
+
+  const ICON = { ok: '✓', success: '✓', pass: '✓', warn: '!', warning: '!', fail: '✕', failed: '✕', skipped: '–', info: 'i', running: '●' };
+  const LABEL = { ok: 'OK', success: 'Success', pass: 'Pass', warn: 'Warning', warning: 'Warning', fail: 'Fail', failed: 'Failed', skipped: 'Skipped', info: 'Info', running: 'Running' };
+  U.badge = (s, label) => `<span class="badge ${esc(s)}">${ICON[s] ? `<span aria-hidden="true">${ICON[s]}</span>` : ''}${esc(label ?? LABEL[s] ?? s)}</span>`;
+  U.delta = (cur, prev, opts = {}) => {
+    if (prev == null || cur == null || prev === 0) return '';
+    const ch = opts.pts ? cur - prev : (cur - prev) / Math.abs(prev), up = ch >= 0;
+    const good = opts.invert ? !up : up, flat = Math.abs(ch) < 0.002;
+    const txt = opts.pts ? `${up ? '+' : '−'}${Math.abs(ch * 100).toFixed(1)} pts` : `${up ? '+' : '−'}${Math.abs(ch * 100).toFixed(1)}%`;
+    return `<span class="delta ${flat ? 'flat' : (up ? 'up' : 'dn') + '-' + (good ? 'good' : 'bad')}">${flat ? '▬' : up ? '▲' : '▼'} ${txt}</span>`;
+  };
+
+  // ---------- charts ----------
+  const SC = (U.SC = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--s6)', 'var(--s7)', 'var(--s8)']);
+  function nice(max, n = 4) {
+    if (!(max > 0)) return { max: 1, step: 0.25 };
+    const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+    return { max: Math.ceil(max / step) * step, step };
+  }
+  const tipAttr = (html) => (html ? ` data-tip="${esc(html)}"` : '');
+  U.tipRows = (title, rows) => `<b>${esc(title)}</b>` + rows.map(([c, l, v]) => `<div class="r"><span>${c ? `<i style="background:${c}"></i>` : ''}${esc(l)}</span><span>${esc(v)}</span></div>`).join('');
+
+  /** series:[{name,color,dash,pts:[y|null],fmt}] labels:[x] o:{h,yFmt,min,go:(i)=>hash} */
+  U.line = function (labels, series, o = {}) {
+    const W = 760, H = o.h || 240, m = { l: 56, r: 14, t: 12, b: 28 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const all = series.flatMap((s) => s.pts).filter((v) => v != null);
+    if (!all.length) return '<p class="muted">No data for this selection.</p>';
+    const lo = o.min ?? Math.min(0, ...all), sc = nice(Math.max(...all) - lo), hi = lo + sc.max;
+    const yf = o.yFmt || U.money;
+    const x = (i) => m.l + (labels.length === 1 ? iw / 2 : (iw * i) / (labels.length - 1)), y = (v) => m.t + ih - ((v - lo) / (hi - lo)) * ih;
+    let g = '';
+    for (let v = lo; v <= hi + 1e-9; v += sc.step) g += `<g class="grid"><line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/></g><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    const every = Math.ceil(labels.length / (o.maxTicks || 12));
+    labels.forEach((l, i) => { if (i % every === 0 || i === labels.length - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`; });
+    let paths = '';
+    series.forEach((s, si) => {
+      const pts = s.pts.map((v, i) => (v == null ? null : [x(i), y(v)]));
+      let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
+      if (o.area && si === 0 && d) paths += `<path d="${d}L${x(labels.length - 1)} ${y(lo)}L${x(0)} ${y(lo)}Z" fill="${s.color}" opacity=".10"/>`;
+      paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    });
+    const slot = iw / Math.max(1, labels.length - 1);
+    let hv = '';
+    labels.forEach((l, i) => {
+      const dots = series.map((s) => (s.pts[i] == null ? '' : `<circle class="pt" cx="${x(i)}" cy="${y(s.pts[i])}" r="4.5" fill="${s.color}"/>`)).join('');
+      const tip = U.tipRows(l, series.map((s) => [s.color, s.name, (s.fmt || yf)(s.pts[i])]));
+      hv += `<g class="hv"${o.go ? ` data-go="${esc(o.go(i))}"` : ''}${tipAttr(tip)}><line class="ln" x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${m.t + ih}"/>${dots}<rect class="hit" x="${x(i) - slot / 2}" y="${m.t}" width="${slot}" height="${ih}"/></g>`;
+    });
+    const legend = series.length > 1 ? `<div class="legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '';
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'line chart')}">${g}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${y(lo)}" y2="${y(lo)}"/>${paths}${hv}</svg>${legend}`;
+  };
+
+  /** items:[{label,value,color,tip,go}] */
+  U.cols = function (items, o = {}) {
+    if (!items.length) return '<p class="muted">No data for this selection.</p>';
+    const W = 760, H = o.h || 200, m = { l: 52, r: 10, t: 10, b: 26 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const sc = nice(Math.max(...items.map((d) => d.value || 0), 0.0001)), y = (v) => m.t + ih - (v / sc.max) * ih;
+    const yf = o.yFmt || U.num;
+    let g = ''; for (let v = 0; v <= sc.max + 1e-9; v += sc.step) g += `<g class="grid"><line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/></g><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${yf(v)}</text>`;
+    const bw = iw / items.length, w = Math.min(28, bw * 0.62), every = Math.ceil(items.length / (o.maxTicks || 15));
+    items.forEach((d, i) => {
+      const cx = m.l + bw * i + bw / 2, h = Math.max(1, ((d.value || 0) / sc.max) * ih);
+      g += `<rect class="bar"${d.go ? ` data-go="${esc(d.go)}"` : ''}${tipAttr(d.tip)} x="${cx - w / 2}" y="${y(d.value || 0)}" width="${w}" height="${h}" rx="3" fill="${d.color || 'var(--s1)'}"/>`;
+      if (i % every === 0) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`;
+    });
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'column chart')}">${g}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}"/></svg>`;
+  };
+
+  /** items:[{label,value,color,tip,go,text}] */
+  U.hbars = function (items, o = {}) {
+    if (!items.length) return '<p class="muted">No data for this selection.</p>';
+    const rowH = o.rowH || 28, W = o.W || 420, lw = o.labelW || 150, vw = 64, H = items.length * rowH + 6, max = Math.max(...items.map((d) => Math.abs(d.value || 0)), 0.0001);
+    let g = '';
+    items.forEach((d, i) => {
+      const yy = i * rowH + 3, bw = Math.max(2, (Math.abs(d.value || 0) / max) * (W - lw - vw));
+      g += `<g class="bar"${d.go ? ` data-go="${esc(d.go)}"` : ''}${tipAttr(d.tip)}><rect x="0" y="${yy}" width="${W}" height="${rowH - 2}" fill="transparent"/><text class="cl" x="0" y="${yy + rowH / 2 + 3}">${esc(d.label.length > 22 ? d.label.slice(0, 21) + '…' : d.label)}</text><rect x="${lw}" y="${yy + 5}" width="${bw}" height="${rowH - 12}" rx="3" fill="${d.color || 'var(--s1)'}"/><text class="vl" x="${lw + bw + 6}" y="${yy + rowH / 2 + 3}">${esc(d.text ?? (o.fmt || U.money)(d.value))}</text></g>`;
+    });
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'bar chart')}">${g}</svg>`;
+  };
+
+  U.spark = function (vals, color = 'var(--s1)', w = 96, h = 26) {
+    const v = vals.filter((x) => x != null); if (v.length < 2) return '';
+    const lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+    const pts = v.map((x, i) => `${((i / (v.length - 1)) * (w - 4) + 2).toFixed(1)},${(h - 3 - ((x - lo) / r) * (h - 6)).toFixed(1)}`);
+    const [lx, ly] = pts[pts.length - 1].split(',');
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="2.5" fill="${color}"/></svg>`;
+  };
+  U.meter = (v, color) => `<div class="meter"><i style="width:${Math.max(0, Math.min(1, v || 0)) * 100}%;background:${color || 'var(--s1)'}"></i></div>`;
+
+  // ---------- table ----------
+  const T = (U.tstate = {});
+  U._csv = {};
+  /** cols:[{k,label,num,fmt(row)->html,sort(row),csv(row)}] rows:[obj] o:{id,pageSize,go(row),search:[keys],foot,csv,tall} */
+  U.table = function (cols, rows, o) {
+    const st = (T[o.id] = T[o.id] || { sort: o.sort || null, dir: o.dir || -1, page: 0, q: '' });
+    let data = rows;
+    if (o.search && st.q) { const q = st.q.toLowerCase(); data = data.filter((r) => o.search.some((k) => String(r[k] ?? '').toLowerCase().includes(q))); }
+    if (st.sort) { const c = cols.find((c) => c.k === st.sort); if (c) { const g = c.sort || ((r) => r[c.k]); data = [...data].sort((a, b) => { const x = g(a), y = g(b); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; }); } }
+    const ps = o.pageSize || 15, pages = Math.max(1, Math.ceil(data.length / ps)); if (st.page >= pages) st.page = 0;
+    const slice = data.slice(st.page * ps, (st.page + 1) * ps);
+    const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}" data-sort="${esc(c.k)}" data-t="${o.id}" title="Sort">${esc(c.label)}${st.sort === c.k ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+    const body = slice.map((r) => `<tr${o.go ? ` data-go="${esc(o.go(r))}"` : ''}>${cols.map((c) => `<td class="${c.num ? 'num' : ''} ${c.cls || ''}">${c.fmt ? c.fmt(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="muted" style="padding:20px;text-align:center">No rows match.</td></tr>`;
+    const tools = `${o.search ? `<input class="search" id="q-${o.id}" data-tq="${o.id}" placeholder="Search…" value="${esc(st.q)}">` : ''}<span class="muted" style="font-size:12.5px">${U.num(data.length)} rows</span><span class="sp"></span>${o.csv ? `<button class="btn sm" data-csv="${o.id}">⬇ Export CSV</button>` : ''}`;
+    U._csv[o.id] = { cols, rows: data };
+    return `${o.search || o.csv ? `<div class="row" style="margin-bottom:10px">${tools}</div>` : ''}<div class="tw ${o.tall ? 'tall' : ''}"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${o.foot ? `<tfoot>${o.foot}</tfoot>` : ''}</table></div>${pages > 1 ? `<div class="pager"><span>Page ${st.page + 1} of ${pages}</span><button class="btn sm" data-pg="${o.id}:-1" ${st.page === 0 ? 'disabled' : ''}>‹ Prev</button><button class="btn sm" data-pg="${o.id}:1" ${st.page >= pages - 1 ? 'disabled' : ''}>Next ›</button></div>` : ''}`;
+  };
+  U.downloadCSV = function (name, cols, rows) {
+    const q = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const txt = [cols.map((c) => q(c.label)).join(',')].concat(rows.map((r) => cols.map((c) => q(c.csv ? c.csv(r) : r[c.k])).join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  // ---------- router ----------
+  const App = (U.App = { types: {}, drawers: {}, sim: null });
+  App.parse = function () {
+    const K = globalThis.KIT;
+    const h = location.hash.replace(/^#\/?/, '') || K.pages[0].id;
+    const [path, qs] = h.split('?'); const [view, ...sub] = path.split('/');
+    const q = {}; (qs || '').split('&').filter(Boolean).forEach((p) => { const [k, v] = p.split('='); q[k] = decodeURIComponent(v || ''); });
+    return { view, sub: sub.join('/'), q, hash: '#/' + h };
+  };
+  App.hash = (view, sub, q) => { const qq = Object.entries(q || {}).filter(([, v]) => v != null && v !== ''); return `#/${view}${sub ? '/' + sub : ''}${qq.length ? '?' + qq.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&') : ''}`; };
+  App.go = (h) => { if (location.hash === h) App.render(); else location.hash = h; };
+  App.withQ = (ctx, patch) => App.hash(ctx.view, ctx.sub, Object.assign({}, ctx.q, patch));
+  App.page = (id) => globalThis.KIT.pages.find((p) => p.id === id);
+
+  App.render = function () {
+    const K = globalThis.KIT, M = K.meta;
+    const ctx = App.parse(); const page = App.page(ctx.view);
+    if (!page) { location.hash = '#/' + K.pages[0].id; return; }
+    const type = App.types[page.type];
+    App.ctx = ctx; ctx.page = page;
+    const groups = [];
+    for (const p of K.pages) { if (p.hidden) continue; let g = groups.find((x) => x[0] === (p.group || '')); if (!g) groups.push((g = [p.group || '', []])); g[1].push(p); }
+    const warnDot = (p) => p.type === 'quality' && E.runRules().some((r) => r.status === 'warn' || r.status === 'fail');
+    const nav = groups.map(([g, items]) => (g ? `<div class="navgrp">${esc(g)}</div>` : '') + items.map((p) => `<a href="#/${p.id}" class="${ctx.view === p.id ? 'on' : ''}"><span class="ico">${p.icon || '•'}</span><span class="t">${esc(p.title)}</span>${warnDot(p) ? '<span class="dot" title="Warnings open"></span>' : ''}</a>`).join('')).join('');
+    let body;
+    try { body = type ? type.render(page, ctx) : `<div class="card">Unknown page type "${esc(page.type)}".</div>`; }
+    catch (err) { body = `<div class="alert crit"><div class="ic">✕</div><div><b>This page failed to render</b><span>${esc(err.message)}</span></div></div>`; console.error(err); }
+    const hasRun = K.pages.some((p) => p.type === 'pipeline');
+    document.getElementById('app').innerHTML = `
+      <div class="app">
+        <aside class="side"><div class="brand"><i>${esc(M.brandLetter || M.company[0])}</i><span>${esc(M.product)}<small>${esc(M.company)}</small></span></div><nav class="nav">${nav}</nav>
+          <div class="sidefoot"><button class="linkbtn" data-about>About this preview</button><br>${esc(M.role)} · v${esc(M.version || '1.0')}</div></aside>
+        <div class="main"><header class="top"><div class="crumbs"><span>${esc(page.group || '')}</span>${page.group ? '<span>›</span>' : ''}<b>${esc(page.title)}</b>${ctx.sub ? `<span>›</span><b>${esc(ctx.sub)}</b>` : ''}</div><span class="sp"></span>
+          <span class="pill syn" title="All data is synthetic">Preview · synthetic data</span>
+          <button class="btn" id="b-tour" title="A step-by-step walk through this preview">▶ Guided tour</button>
+          ${hasRun ? `<button class="btn pri" id="b-run" ${App.sim ? 'disabled' : ''}>${App.sim ? 'Pipeline running…' : '⟳ Run pipeline'}</button>` : ''}
+          <button class="btn" id="b-theme" title="Toggle light / dark">◐</button></header>
+          <div class="page">${body}</div></div></div>
+      <div id="drawer"></div><div id="modal"></div>`;
+    if (ctx.q.d) drawer(ctx);
+    if (App.showAbout) about();
+    document.title = `${page.title} · ${M.product}`;
+    if (type && type.after) type.after(page, ctx);
+    if (App.afterRender) App.afterRender();
+    if (App._focus) { const el = document.getElementById(App._focus.id); if (el) { el.focus(); el.setSelectionRange(App._focus.pos, App._focus.pos); } App._focus = null; }
+  };
+  function drawer(ctx) {
+    const [kind, ...rest] = ctx.q.d.split(':'); const fn = App.drawers[kind]; if (!fn) return;
+    const close = App.withQ(ctx, { d: null });
+    document.getElementById('drawer').innerHTML = `<div class="drawer-bg" data-go="${close}"></div><aside class="drawer" role="dialog" aria-modal="true"><button class="btn sm x" data-go="${close}">✕ Close</button>${fn(rest.join(':'), ctx)}</aside>`;
+  }
+  function about() {
+    const K = globalThis.KIT, M = K.meta;
+    const st = M.stack || {};
+    document.getElementById('modal').innerHTML = `<div class="modal-bg" data-about-x><div class="modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <h2>About this preview</h2>
+      <p class="muted" style="margin:0 0 12px">${esc(M.product)} for ${esc(M.company)}, a fictional ${esc(M.industry)} organisation.</p>
+      <p>This is <b>part 5 of your kit: the interactive preview</b>. It shows what the finished ${esc(M.role)} work looks like before you build it. The real build (part 6) runs in your own tools; it must produce the same numbers shown here.</p>
+      <dl class="kv">${Object.entries(st).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}<dt>Data as of</dt><dd>${esc(E.dayLabel(M.asOf))}</dd><dt>Seed</dt><dd class="mono">${esc(M.seed)}</dd></dl>
+      <p class="muted" style="font-size:12.5px">All names, figures and records are synthetic, generated from the seed above. Nothing here describes a real company.</p>
+      <div class="row"><span class="sp"></span><button class="btn pri" data-about-x>Close</button></div></div></div>`;
+  }
+
+  // ---------- global events ----------
+  const tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
+  document.addEventListener('mousemove', (e) => {
+    const t = e.target.closest && e.target.closest('[data-tip]');
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
+    const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('#b-theme')) { const d = document.documentElement; const cur = d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', nx); try { localStorage.setItem('kit-theme', nx); } catch (_) {} return; }
+    if (t.closest('#b-run')) { App.runPipeline && App.runPipeline(); return; }
+    if (t.closest('[data-about-x]')) { App.showAbout = false; document.getElementById('modal').innerHTML = ''; return; }
+    if (t.closest('[data-about]')) { App.showAbout = true; about(); return; }
+    const act = t.closest('[data-act]'); if (act && App.actions[act.dataset.act]) { App.actions[act.dataset.act](act); return; }
+    const sort = t.closest('th[data-sort]'); const pg = t.closest('[data-pg]'); const csv = t.closest('[data-csv]'); const go = t.closest('[data-go]');
+    if (sort) { const s = (T[sort.dataset.t] = T[sort.dataset.t] || { dir: -1, page: 0, q: '' }); if (s.sort === sort.dataset.sort) s.dir *= -1; else { s.sort = sort.dataset.sort; s.dir = -1; } App.render(); return; }
+    if (pg) { const [id, d] = pg.dataset.pg.split(':'); T[id].page += +d; App.render(); return; }
+    if (csv) { const x = U._csv[csv.dataset.csv]; U.downloadCSV(`${csv.dataset.csv}.csv`, x.cols.filter((c) => !c.nocsv), x.rows); return; }
+    if (go) { e.preventDefault(); App.go(go.dataset.go); }
+  });
+  App.actions = {};
+  let qt; document.addEventListener('input', (e) => {
+    const i = e.target.closest && e.target.closest('[data-tq]'); if (!i) return;
+    clearTimeout(qt); qt = setTimeout(() => { T[i.dataset.tq] = T[i.dataset.tq] || { dir: -1, page: 0, q: '' }; T[i.dataset.tq].q = i.value; T[i.dataset.tq].page = 0; App._focus = { id: i.id, pos: i.selectionStart }; App.render(); }, 180);
+  });
+  document.addEventListener('change', (e) => { const s = e.target.closest && e.target.closest('[data-sel]'); if (s) App.go(s.value); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && App.ctx && App.ctx.q.d) App.go(App.withQ(App.ctx, { d: null })); });
+  window.addEventListener('hashchange', () => App.render());
+
+  U.start = function () {
+    try { const t = localStorage.getItem('kit-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (_) {}
+    try { E.load(); } catch (err) { document.getElementById('app').innerHTML = `<div style="padding:40px"><h2>The preview could not load its data</h2><p>${esc(err.message)}</p><p>Check js/kit/generator.js and js/kit/kit.js.</p></div>`; throw err; }
+    App.render();
+    if (App.maybeWelcome) App.maybeWelcome();
+  };
+})();
+
+</script>
+<script>
+/* js/engine/pages.js */
+/* Preview engine page types. A kit's pages (js/kit/kit.js, KIT.pages) pick one of these types by name.
+ * Types: overview, dashboard, pipeline, quality, lineage, model, explorer, metrics, checks, learn, glossary, quiz.
+ * Do not edit per kit; add a new type here only if no existing type fits, and document it in preview-template/README.md. */
+(function () {
+  const E = globalThis.ENGINE, U = globalThis.UI, App = U.App, esc = U.esc;
+  const K = () => globalThis.KIT;
+  const T = App.types;
+
+  // ---------- shared helpers ----------
+  const PERIODS = [['L12', 'Last 12 months'], ['M', 'Latest month'], ['ALL', 'All months']];
+  function filterOf(page, ctx) {
+    const f = { months: E.periodMonths(ctx.q.period || page.period || 'L12') };
+    for (const d of page.filters || []) if (ctx.q[d]) f[d] = ctx.q[d];
+    return f;
+  }
+  function priorOf(page, ctx) {
+    const p = ctx.q.period || page.period || 'L12';
+    const prev = p === 'M' ? 'MLY' : p === 'L12' ? 'P12' : null;
+    if (!prev) return null;
+    const f = filterOf(page, ctx); f.months = E.periodMonths(prev); return f;
+  }
+  function filterBar(page, ctx) {
+    const per = ctx.q.period || page.period || 'L12';
+    const sel = (key, label, opts, cur) => `<label class="fl"><span>${esc(label)}</span><select class="search" data-sel>${opts.map(([v, t]) => `<option value="${esc(App.withQ(ctx, { [key]: v }))}" ${String(cur || '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    let h = sel('period', 'Period', PERIODS, per);
+    for (const d of page.filters || []) {
+      const dim = K().dims[d] || { label: d };
+      h += sel(d, dim.label, [['', 'All']].concat(E.dimValues(d).map((v) => [v, v])), ctx.q[d]);
+    }
+    const chips = (page.filters || []).filter((d) => ctx.q[d]).map((d) => `<button class="chip x" data-go="${esc(App.withQ(ctx, { [d]: null }))}">${esc((K().dims[d] || {}).label || d)}: <b>${esc(ctx.q[d])}</b> ✕</button>`).join('');
+    return `<div class="filters">${h}</div>${chips ? `<div class="chips">${chips}<span class="muted" style="font-size:12px">Click a chip to remove the filter.</span></div>` : ''}`;
+  }
+  function head(page, extra) {
+    return `<div class="ph"><div><h1>${esc(page.title)}</h1>${page.intro ? `<p>${page.intro}</p>` : ''}</div><span class="sp"></span>${extra || ''}</div>`;
+  }
+  function kpiCard(id, f, prior) {
+    const m = K().metrics[id]; const v = E.metric(id, f);
+    const pv = prior ? E.metric(id, prior) : null;
+    const d = pv != null ? U.delta(v, pv, { pts: m.fmt === 'pct', invert: m.good === 'down' }) : '';
+    return `<div class="card kpi" data-go="${esc(metricLink(id))}" title="Open in the metric dictionary"><div class="l">${esc(m.label)}</div><div class="v">${E.metricFmt(id, v)}</div><div class="d">${d}${d ? `<span>vs ${prior.months.length === 1 ? 'same month last year' : 'prior 12 months'}</span>` : ''}</div></div>`;
+  }
+  function metricLink(id) { const p = K().pages.find((x) => x.type === 'metrics'); return p ? `#/${p.id}?d=metric:${id}` : '#/'; }
+  /** Replace {{metric:id}}, {{metric:id:PERIOD}}, {{metric:id:PERIOD:col=value}} in kit-written HTML with live values. */
+  function live(html) {
+    return String(html || '').replace(/\{\{metric:(\w+)(?::(\w+))?(?::([^}]+))?\}\}/g, (_, id, per, flt) => {
+      const f = { months: E.periodMonths(per || 'L12') };
+      if (flt) flt.split(',').forEach((kv) => { const [k, v] = kv.split('='); f[k] = v; });
+      try { return `<b class="livev" title="Live value from the generator">${E.metricFmt(id, E.metric(id, f))}</b>`; } catch (err) { return `[unknown metric ${esc(id)}]`; }
+    });
+  }
+  App.live = live;
+  const kgrid = (n) => (n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'g3' : 'g2');
+
+  function chart(c, page, ctx, f) {
+    const M = K().metrics;
+    if (c.kind === 'trend') {
+      const months = E.allMonths.slice(-(c.months || 24));
+      const base = Object.assign({}, f); delete base.months;
+      const series = c.metrics.map((id, i) => ({ name: M[id].label, color: U.SC[i], fmt: (v) => E.metricFmt(id, v), pts: months.map((m) => E.metric(id, Object.assign({}, base, { months: [m] }))) }));
+      const fmt = M[c.metrics[0]].fmt;
+      return `<div class="card"><h3>${esc(c.title || 'Trend')}</h3><div class="sub">${esc(c.sub || 'Monthly, ' + E.monthLabel(months[0]) + ' to ' + E.monthLabel(months[months.length - 1]))}</div>${U.line(months.map(E.monthLabel), series, { yFmt: (v) => E.format(fmt, v), area: series.length === 1, min: c.min })}</div>`;
+    }
+    if (c.kind === 'bars') {
+      const vals = E.dimValues(c.by).map((v) => ({ label: String(v), value: E.metric(c.metric, Object.assign({}, f, { [c.by]: v })) }));
+      if (c.sort !== false) vals.sort((a, b) => (b.value || 0) - (a.value || 0));
+      const items = vals.map((d, i) => ({ ...d, color: c.color || U.SC[c.colorBy ? i % 8 : 0], text: E.metricFmt(c.metric, d.value), tip: U.tipRows(d.label, [[null, M[c.metric].label, E.metricFmt(c.metric, d.value)]]) + '<div class="muted">Click to filter</div>', go: (page.filters || []).includes(c.by) ? App.withQ(ctx, { [c.by]: d.label }) : null }));
+      return `<div class="card"><h3>${esc(c.title || M[c.metric].label + ' by ' + ((K().dims[c.by] || {}).label || c.by))}</h3><div class="sub">${esc(c.sub || E.periodLabel(ctx.q.period || page.period || 'L12'))}</div>${U.hbars(items, { fmt: (v) => E.metricFmt(c.metric, v) })}</div>`;
+    }
+    if (c.kind === 'table') {
+      const vals = E.dimValues(c.by);
+      const rows = vals.map((v) => { const r = { k: v }; for (const id of c.metrics) r[id] = E.metric(id, Object.assign({}, f, { [c.by]: v })); return r; });
+      const tot = { k: 'Total' }; for (const id of c.metrics) tot[id] = E.metric(id, f);
+      const cols = [{ k: 'k', label: (K().dims[c.by] || {}).label || c.by }].concat(c.metrics.map((id) => ({ k: id, label: M[id].label, num: true, fmt: (r) => E.metricFmt(id, r[id]), csv: (r) => r[id] })));
+      const foot = `<tr>${cols.map((col, i) => `<td class="${i ? 'num' : ''}">${i ? E.metricFmt(col.k, tot[col.k]) : 'Total'}</td>`).join('')}</tr>`;
+      return `<div class="card"><h3>${esc(c.title || 'Breakdown')}</h3><div class="sub">${esc(c.sub || E.periodLabel(ctx.q.period || page.period || 'L12'))}</div>${U.table(cols, rows, { id: page.id + '-' + c.by, pageSize: 20, csv: true, sort: c.metrics[0], foot, go: (page.filters || []).includes(c.by) ? (r) => App.withQ(ctx, { [c.by]: r.k }) : null })}</div>`;
+    }
+    if (c.kind === 'note') return `<div class="card"><h3>${esc(c.title || 'Note')}</h3><div class="prose">${live(c.html)}</div></div>`;
+    return `<div class="card">Unknown chart kind "${esc(c.kind)}"</div>`;
+  }
+  function layout(cards, cols) { return `<div class="grid ${cols === 1 ? '' : 'g2'}" style="margin-top:16px">${cards.join('')}</div>`; }
+
+  // ---------- overview ----------
+  T.overview = {
+    render(page, ctx) {
+      const D = E.load(), runs = D.ops.runs || [], last = runs[0];
+      const rules = E.runRules(), warn = rules.filter((r) => r.status === 'warn').length, fail = rules.filter((r) => r.status === 'fail').length;
+      const f = filterOf(page, ctx), pr = priorOf(page, ctx);
+      const ring = last ? (last.status === 'failed' ? 'fail' : last.status === 'warning' || warn ? 'warn' : 'ok') : warn ? 'warn' : 'ok';
+      const pipePage = K().pages.find((p) => p.type === 'pipeline'), dqPage = K().pages.find((p) => p.type === 'quality');
+      const status = `<div class="big-status"><div class="ring ${ring}">${ring === 'ok' ? '✓' : ring === 'warn' ? '!' : '✕'}</div><div><h2>${last ? (last.status === 'failed' ? 'Last run failed' : 'Data is ready, ' + (warn ? warn + ' warning' + (warn > 1 ? 's' : '') + ' open' : 'no open warnings')) : 'Data loaded'}</h2><span class="muted">Data as of ${esc(E.dayLabel(K().meta.asOf))}</span></div>
+        <div class="meta">${last ? `<div>Last run<b>${esc(last.start.replace('T', ' ').slice(0, 16))} UTC</b></div><div>Duration<b>${E.fmt.dur(last.durationSec)}</b></div>` : ''}<div>Data quality<b>${rules.length - warn - fail} of ${rules.length} rules pass</b></div></div></div>`;
+      const kpis = `<div class="grid ${kgrid((page.kpis || []).length)}" style="margin-top:16px">${(page.kpis || []).map((id) => kpiCard(id, f, pr)).join('')}</div>`;
+      const att = [];
+      if (last && last.status === 'failed') att.push(['crit', 'Last pipeline run failed', last.stages.find((s) => s.status === 'failed')?.msg || 'See the run log', pipePage ? `#/${pipePage.id}?d=run:${last.id}` : null]);
+      for (const r of rules.filter((x) => x.status === 'warn' || x.status === 'fail')) att.push([r.status === 'fail' ? 'crit' : 'warn', `${r.id}: ${r.name}`, `${E.fmt.num(r.failed)} of ${E.fmt.num(r.checked)} rows. ${r.owner ? 'Owner: ' + r.owner + '.' : ''}`, dqPage ? `#/${dqPage.id}?d=rule:${r.id}` : null]);
+      for (const a of K().attention ? K().attention(E) : []) att.push(a);
+      const attention = `<div class="card"><h3>Needs attention</h3><div class="sub">Open items a person must look at</div><div class="stack">${att.length ? att.map(([lv, t, s, go]) => `<div class="alert ${lv}"${go ? ` data-go="${esc(go)}"` : ''}><div class="ic">${lv === 'crit' ? '✕' : lv === 'warn' ? '!' : 'i'}</div><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('') : '<div class="alert ok"><div class="ic">✓</div><div><b>Nothing open</b><span>All rules pass.</span></div></div>'}</div></div>`;
+      const charts = (page.charts || []).map((c) => chart(c, page, ctx, f));
+      return head(page) + status + kpis + `<div class="grid g21" style="margin-top:16px">${charts[0] || ''}${attention}</div>` + (charts.length > 1 ? layout(charts.slice(1)) : '');
+    },
+  };
+
+  // ---------- dashboard ----------
+  T.dashboard = {
+    render(page, ctx) {
+      const f = filterOf(page, ctx), pr = priorOf(page, ctx);
+      const look = page.look ? `<span class="pill" title="In your real build this page is made in ${esc(page.look)}">Built in ${esc(page.look)}</span>` : '';
+      const kpis = (page.kpis || []).length ? `<div class="grid ${kgrid(page.kpis.length)}">${page.kpis.map((id) => kpiCard(id, f, pr)).join('')}</div>` : '';
+      const charts = (page.charts || []).map((c) => chart(c, page, ctx, f));
+      const full = charts.filter((_, i) => (page.charts[i].wide)), half = charts.filter((_, i) => !page.charts[i].wide);
+      return head(page, look) + filterBar(page, ctx) + kpis + full.map((c) => `<div style="margin-top:16px">${c}</div>`).join('') + (half.length ? layout(half) : '');
+    },
+  };
+
+  // ---------- pipeline ----------
+  const stageBar = (stages, run, go) => `<div class="stagebar">${stages.map((s) => { const rs = run.stages.find((x) => x.id === s.id) || { status: 'pending' }; return `<div class="stg ${rs.status}"${go ? ` data-go="${esc(go)}"` : ''} title="${esc(s.desc || '')}"><b>${esc(s.name)}</b>${esc(s.tool || '')}<br><span class="muted">${rs.sec != null ? E.fmt.dur(rs.sec) : rs.status}</span>${rs.rows != null ? ` · ${E.fmt.num(rs.rows)} rows` : ''}</div>`; }).join('')}</div>`;
+  T.pipeline = {
+    render(page, ctx) {
+      const D = E.load(), stages = D.ops.stages || [], runs = D.ops.runs || [];
+      if (!runs.length) return head(page) + '<div class="card">No pipeline runs in this kit.</div>';
+      const cur = App.sim ? App.sim.run : runs[0];
+      const ok = runs.filter((r) => r.status !== 'failed').length;
+      const top = `<div class="card"><h3>${App.sim ? 'Run in progress' : 'Latest run'} <span class="sp"></span>${U.badge(cur.status)}</h3><div class="sub">${esc(cur.id)} · ${esc(cur.trigger)} · started ${esc(cur.start.replace('T', ' ').slice(0, 16))} UTC</div>${stageBar(stages, cur, App.sim ? null : App.withQ(ctx, { d: 'run:' + cur.id }))}</div>`;
+      const durs = runs.slice(0, 30).reverse().map((r) => ({ label: r.start.slice(5, 10), value: r.durationSec / 60, color: r.status === 'failed' ? 'var(--crit)' : r.status === 'warning' ? 'var(--warn)' : 'var(--s1)', tip: U.tipRows(r.id, [[null, 'Status', r.status], [null, 'Duration', E.fmt.dur(r.durationSec)]]), go: App.withQ(ctx, { d: 'run:' + r.id }) }));
+      const stats = `<div class="grid g4" style="margin-top:16px"><div class="card kpi"><div class="l">Runs (last 30)</div><div class="v">${Math.min(30, runs.length)}</div></div><div class="card kpi"><div class="l">Success rate</div><div class="v">${E.fmt.pct(ok / runs.length)}</div></div><div class="card kpi"><div class="l">Median duration</div><div class="v">${E.fmt.dur([...runs].map((r) => r.durationSec).sort((a, b) => a - b)[Math.floor(runs.length / 2)])}</div></div><div class="card kpi"><div class="l">Schedule</div><div class="v" style="font-size:18px;margin-top:10px">${esc(D.ops.schedule || 'Daily')}</div></div></div>`;
+      const chartCard = `<div class="card" style="margin-top:16px"><h3>Run duration (minutes)</h3><div class="sub">Red = failed, amber = finished with warnings. Click a bar for the run log.</div>${U.cols(durs, { yFmt: (v) => v.toFixed(0) })}</div>`;
+      const cols = [{ k: 'id', label: 'Run', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'start', label: 'Started (UTC)', fmt: (r) => esc(r.start.replace('T', ' ').slice(0, 16)) }, { k: 'trigger', label: 'Trigger' }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status) }, { k: 'durationSec', label: 'Duration', num: true, fmt: (r) => E.fmt.dur(r.durationSec) }, { k: 'rows', label: 'Rows loaded', num: true, fmt: (r) => E.fmt.num(r.rows) }];
+      const hist = `<div class="card" style="margin-top:16px"><h3>Run history</h3><div class="sub">Click a run to see each stage and the log</div>${U.table(cols, runs, { id: 'runs', pageSize: 10, go: (r) => App.withQ(ctx, { d: 'run:' + r.id }) })}</div>`;
+      const stageCols = [{ k: 'name', label: 'Stage' }, { k: 'tool', label: 'Tool' }, { k: 'desc', label: 'What it does' }];
+      const stageCard = `<div class="card" style="margin-top:16px"><h3>Stages</h3><div class="sub">What each step of the pipeline does</div>${U.table(stageCols, stages, { id: 'stages', pageSize: 20 })}</div>`;
+      return head(page) + top + stats + chartCard + hist + stageCard;
+    },
+  };
+  App.drawers.run = (id) => {
+    const D = E.load(), run = (D.ops.runs || []).find((r) => r.id === id); if (!run) return '<p>Run not found.</p>';
+    const log = (run.log || []).map(([t, lv, msg]) => `<div><span class="t">${esc(t)}</span> <span class="${lv}">${esc(lv)}</span> ${esc(msg)}</div>`).join('');
+    return `<h2>${esc(run.id)}</h2><p class="muted">${esc(run.trigger)} · ${U.badge(run.status)}</p><dl class="kv"><dt>Started</dt><dd>${esc(run.start.replace('T', ' '))} UTC</dd><dt>Duration</dt><dd>${E.fmt.dur(run.durationSec)}</dd><dt>Rows loaded</dt><dd>${E.fmt.num(run.rows)}</dd></dl>${stageBar(D.ops.stages, run)}<h3 style="margin:18px 0 8px">Log</h3><div class="log">${log || 'No log lines.'}</div>`;
+  };
+  App.runPipeline = function () {
+    if (App.sim) return;
+    const D = E.load(), stages = D.ops.stages || [], runs = D.ops.runs || []; if (!stages.length) return;
+    const pipe = K().pages.find((p) => p.type === 'pipeline');
+    const warn = E.runRules().some((r) => r.status === 'warn');
+    const now = new Date(), start = now.toISOString().slice(0, 19);
+    const base = runs.find((r) => r.status !== 'failed') || runs[0];
+    const run = { id: 'run-manual-' + String(runs.length + 1).padStart(3, '0'), start, trigger: 'Manual (preview)', status: 'running', durationSec: 0, rows: base.rows, stages: [], log: [] };
+    App.sim = { run, i: 0 }; location.hash = '#/' + pipe.id;
+    const tick = () => {
+      const s = stages[App.sim.i];
+      if (!s) { run.status = warn ? 'warning' : 'success'; run.log.push([start.slice(11), warn ? 'WARN' : 'INFO', warn ? 'Finished with data quality warnings. See the Data quality page.' : 'Finished successfully.']); runs.unshift(run); App.sim = null; App.go(App.hash(pipe.id, '', { d: 'run:' + run.id })); return; }
+      const b = base.stages.find((x) => x.id === s.id) || { sec: 30, rows: null };
+      const st = s.quality && warn ? 'warning' : 'success';
+      run.stages.push({ id: s.id, status: st, sec: b.sec, rows: b.rows });
+      run.durationSec += b.sec;
+      run.log.push([start.slice(11), st === 'warning' ? 'WARN' : 'INFO', `${s.name}: ${st === 'warning' ? 'completed with warnings' : 'completed'}${b.rows != null ? ', ' + E.fmt.num(b.rows) + ' rows' : ''}`]);
+      App.sim.i++; App.render(); setTimeout(tick, 550);
+    };
+    App.render(); setTimeout(tick, 400);
+  };
+
+  // ---------- data quality ----------
+  T.quality = {
+    render(page, ctx) {
+      const rules = E.runRules();
+      const n = (s) => rules.filter((r) => r.status === s).length;
+      const kp = `<div class="grid g4"><div class="card kpi"><div class="l">Rules</div><div class="v">${rules.length}</div></div><div class="card kpi"><div class="l">Pass</div><div class="v" style="color:var(--good-ink)">${n('pass')}</div></div><div class="card kpi"><div class="l">Warnings</div><div class="v" style="color:var(--warn-ink)">${n('warn')}</div></div><div class="card kpi"><div class="l">Failures</div><div class="v" style="color:var(--crit-ink)">${n('fail')}</div></div></div>`;
+      const cols = [{ k: 'id', label: 'Rule', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'name', label: 'Check' }, { k: 'table', label: 'Table', fmt: (r) => `<span class="mono">${esc(r.table)}</span>` }, { k: 'kind', label: 'Type' }, { k: 'severity', label: 'Severity' }, { k: 'checked', label: 'Rows checked', num: true, fmt: (r) => E.fmt.num(r.checked) }, { k: 'failed', label: 'Rows failing', num: true, fmt: (r) => E.fmt.num(r.failed) }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status) }];
+      return head(page) + kp + `<div class="card" style="margin-top:16px"><h3>Rules</h3><div class="sub">Each rule runs against the generated data every time the page loads. Click a rule for the failing rows.</div>${U.table(cols, rules, { id: 'rules', pageSize: 25, search: ['id', 'name', 'table'], sort: 'failed', go: (r) => App.withQ(ctx, { d: 'rule:' + r.id }) })}</div>`;
+    },
+  };
+  App.drawers.rule = (id) => {
+    const r = E.runRules().find((x) => x.id === id); if (!r) return '<p>Rule not found.</p>';
+    const keys = r.sample.length ? Object.keys(r.sample[0]).slice(0, 9) : [];
+    const tbl = r.sample.length ? `<div class="tw"><table><thead><tr>${keys.map((k) => `<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${r.sample.map((row) => `<tr>${keys.map((k) => `<td>${esc(row[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">No failing rows.</p>';
+    return `<h2>${esc(r.id)}: ${esc(r.name)}</h2><p>${U.badge(r.status)}</p><dl class="kv"><dt>Table</dt><dd class="mono">${esc(r.table)}</dd><dt>Type</dt><dd>${esc(r.kind || '')}</dd><dt>Severity</dt><dd>${esc(r.severity)}</dd><dt>Owner</dt><dd>${esc(r.owner || '–')}</dd><dt>Rows failing</dt><dd>${E.fmt.num(r.failed)} of ${E.fmt.num(r.checked)}</dd></dl><div class="prose">${live(r.why || '')}</div>${r.sql ? `<pre class="sql">${esc(r.sql)}</pre>` : ''}<h3 style="margin:18px 0 8px">Failing rows (first 25)</h3>${tbl}`;
+  };
+
+  // ---------- lineage ----------
+  T.lineage = {
+    render(page, ctx) {
+      const L = E.load().ops.lineage || { nodes: [], edges: [] };
+      const layers = page.layers || [...new Set(L.nodes.map((n) => n.layer))];
+      const colW = 210, rowH = 54, nodeW = 170, nodeH = 38, pad = 20;
+      const pos = {};
+      let maxRows = 0;
+      layers.forEach((ly, ci) => { const ns = L.nodes.filter((n) => n.layer === ly); maxRows = Math.max(maxRows, ns.length); ns.forEach((n, ri) => { pos[n.id] = { x: pad + ci * colW, y: 40 + ri * rowH }; }); });
+      const W = pad * 2 + layers.length * colW, H = 50 + maxRows * rowH;
+      const sel = ctx.q.sel;
+      const up = new Set(), down = new Set();
+      if (sel) { const walk = (id, dir, set) => { for (const [a, b] of L.edges) { const nx = dir === 'up' ? (b === id ? a : null) : a === id ? b : null; if (nx && !set.has(nx)) { set.add(nx); walk(nx, dir, set); } } }; walk(sel, 'up', up); walk(sel, 'down', down); }
+      let svg = layers.map((ly, ci) => `<text x="${pad + ci * colW}" y="22" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;fill:var(--ink-3)">${esc(ly)}</text>`).join('');
+      for (const [a, b] of L.edges) { const p = pos[a], q = pos[b]; if (!p || !q) continue; const x1 = p.x + nodeW, y1 = p.y + nodeH / 2, x2 = q.x, y2 = q.y + nodeH / 2, mx = (x1 + x2) / 2; const cls = !sel ? '' : (a === sel || down.has(a)) && (b === sel || down.has(b)) ? 'down' : (b === sel || up.has(b)) && (a === sel || up.has(a)) ? 'up' : 'dim'; svg += `<path class="ln-edge ${cls}" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`; }
+      for (const n of L.nodes) { const p = pos[n.id]; if (!p) continue; const cls = !sel ? '' : n.id === sel ? 'sel' : up.has(n.id) || down.has(n.id) ? '' : 'dim'; svg += `<g class="ln-node ${cls}" data-go="${esc(App.withQ(ctx, { sel: n.id, d: 'node:' + n.id }))}"><rect class="b" x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="8"/><text x="${p.x + 10}" y="${p.y + 16}">${esc(n.name.length > 22 ? n.name.slice(0, 21) + '…' : n.name)}</text><text class="k" x="${p.x + 10}" y="${p.y + 30}">${esc(n.kind || '')}</text></g>`; }
+      return head(page, sel ? `<button class="btn" data-go="${esc(App.withQ(ctx, { sel: null, d: null }))}">Clear selection</button>` : '') + `<div class="legend" style="margin-bottom:10px"><span><i style="background:var(--s2)"></i>Upstream (feeds the selected node)</span><span><i style="background:var(--s1)"></i>Downstream (affected if it breaks)</span></div><div class="lineage-wrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
+    },
+  };
+  App.drawers.node = (id) => {
+    const D = E.load(), L = D.ops.lineage, n = L.nodes.find((x) => x.id === id); if (!n) return '<p>Not found.</p>';
+    const ups = L.edges.filter(([, b]) => b === id).map(([a]) => a), downs = L.edges.filter(([a]) => a === id).map(([, b]) => b);
+    const nm = (x) => (L.nodes.find((k) => k.id === x) || { name: x }).name;
+    const rows = n.table && D.tables[n.table] ? D.tables[n.table].length : n.rows;
+    return `<h2>${esc(n.name)}</h2><p class="muted">${esc(n.kind || '')} · ${esc(n.layer)}</p><div class="prose">${live(n.desc || '')}</div><dl class="kv">${rows != null ? `<dt>Rows</dt><dd>${E.fmt.num(rows)}</dd>` : ''}${n.owner ? `<dt>Owner</dt><dd>${esc(n.owner)}</dd>` : ''}<dt>Reads from</dt><dd>${ups.map(nm).map(esc).join(', ') || '–'}</dd><dt>Feeds</dt><dd>${downs.map(nm).map(esc).join(', ') || '–'}</dd></dl>${n.sql ? `<h3 style="margin:14px 0 4px">Code</h3><pre class="sql">${esc(n.sql)}</pre>` : ''}`;
+  };
+
+  // ---------- model (data science) ----------
+  function auc(scores) {
+    const s = [...scores].sort((a, b) => a.p - b.p); let rank = 0, sumPos = 0, nPos = 0, nNeg = 0;
+    for (let i = 0; i < s.length; ) { let j = i; while (j < s.length && s[j].p === s[i].p) j++; const avg = (i + 1 + j) / 2; for (let k = i; k < j; k++) { if (s[k].y) { sumPos += avg; nPos++; } else nNeg++; } i = j; rank = j; }
+    return nPos && nNeg ? (sumPos - (nPos * (nPos + 1)) / 2) / (nPos * nNeg) : null;
+  }
+  T.model = {
+    render(page, ctx) {
+      const md = (E.load().ops.models || {})[page.model]; if (!md) return head(page) + '<div class="card">Model not found in the generator output.</div>';
+      const t = Number(ctx.q.t || md.threshold || 0.5);
+      const S = md.scores, n = S.length, pos = S.filter((s) => s.y).length;
+      let tp = 0, fp = 0, fn = 0, tn = 0; for (const s of S) { const pr = s.p >= t; if (pr && s.y) tp++; else if (pr) fp++; else if (s.y) fn++; else tn++; }
+      const A = auc(S);
+      const sorted = [...S].sort((a, b) => b.p - a.p), dec = [];
+      for (let d = 0; d < 10; d++) { const part = sorted.slice(Math.floor((d * n) / 10), Math.floor(((d + 1) * n) / 10)); const rate = part.filter((s) => s.y).length / part.length; dec.push({ d: d + 1, n: part.length, rate, lift: rate / (pos / n), minP: part[part.length - 1].p }); }
+      const thr = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5].map((v) => [String(v), 'Threshold ' + v]);
+      const sel = `<label class="fl"><span>Flag when score ≥</span><select class="search" data-sel>${thr.map(([v, l]) => `<option value="${esc(App.withQ(ctx, { t: v }))}" ${Number(v) === t ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
+      const k = (l, v, s) => `<div class="card kpi"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d">${esc(s || '')}</div></div>`;
+      const kp = `<div class="grid g5">${k('AUC', E.fmt.dec(A, 3), '0.5 = guessing, 1.0 = perfect')}${k('Base rate', E.fmt.pct(pos / n), md.target)}${k('Precision', E.fmt.pct(tp / (tp + fp || 1)), 'Of flagged, share that were positive')}${k('Recall', E.fmt.pct(tp / (tp + fn || 1)), 'Of positives, share that were flagged')}${k('Flagged', E.fmt.pct((tp + fp) / n), E.fmt.num(tp + fp) + ' of ' + E.fmt.num(n))}</div>`;
+      const cm = `<div class="card"><h3>Confusion matrix</h3><div class="sub">Test set, ${E.fmt.num(n)} rows, threshold ${t}</div><table><thead><tr><th></th><th class="num">Predicted yes</th><th class="num">Predicted no</th></tr></thead><tbody><tr><td><b>Actual yes</b></td><td class="num">${E.fmt.num(tp)}</td><td class="num">${E.fmt.num(fn)}</td></tr><tr><td><b>Actual no</b></td><td class="num">${E.fmt.num(fp)}</td><td class="num">${E.fmt.num(tn)}</td></tr></tbody></table><p class="muted" style="font-size:12.5px">Raising the threshold flags fewer rows: precision usually rises and recall falls. The business decides the trade-off, not the model.</p></div>`;
+      const fi = `<div class="card"><h3>What drives the score</h3><div class="sub">Relative importance of each input</div>${U.hbars(md.features.map((f, i) => ({ label: f.name, value: f.importance, text: E.fmt.pct(f.importance, 0), color: U.SC[0], tip: f.note ? U.tipRows(f.name, [[null, 'Note', f.note]]) : null })), { fmt: (v) => E.fmt.pct(v, 0) })}</div>`;
+      const lift = `<div class="card"><h3>Lift by score decile</h3><div class="sub">Decile 1 = the 10% of rows with the highest scores</div>${U.cols(dec.map((d) => ({ label: 'D' + d.d, value: d.lift, tip: U.tipRows('Decile ' + d.d, [[null, 'Positive rate', E.fmt.pct(d.rate)], [null, 'Lift', E.fmt.dec(d.lift) + '×'], [null, 'Lowest score', E.fmt.dec(d.minP, 3)]]) })), { yFmt: (v) => v.toFixed(1) + '×' })}</div>`;
+      const notes = md.notes ? `<div class="card"><h3>Read before trusting this model</h3><div class="prose">${live(md.notes)}</div></div>` : '';
+      return head(page, sel) + `<p class="muted" style="margin-top:-8px">${esc(md.desc || '')}</p>` + kp + layout([cm, fi, lift, notes].filter(Boolean));
+    },
+  };
+
+  // ---------- data explorer ----------
+  T.explorer = {
+    render(page, ctx) {
+      const D = E.load(), meta = K().tables || {};
+      const names = page.tables || Object.keys(D.tables);
+      const cur = ctx.sub && names.includes(ctx.sub) ? ctx.sub : names[0];
+      const rows = D.tables[cur] || [], m = meta[cur] || {};
+      const keys = rows.length ? Object.keys(rows[0]) : [];
+      const tabs = `<div class="tabs">${names.map((nm) => `<a href="${esc(App.hash(page.id, nm))}" class="${nm === cur ? 'on' : ''}">${esc(nm)} <span class="muted">${E.fmt.num((D.tables[nm] || []).length)}</span></a>`).join('')}</div>`;
+      const dict = keys.map((k) => ({ col: k, desc: (m.columns || {})[k] || '', ex: rows[0][k] }));
+      const info = `<div class="card"><h3 class="mono">${esc(cur)}</h3><div class="sub">${esc(m.desc || '')}${m.grain ? ' Grain: ' + esc(m.grain) + '.' : ''}</div>${U.table([{ k: 'col', label: 'Column', fmt: (r) => `<span class="mono">${esc(r.col)}</span>` }, { k: 'desc', label: 'Meaning' }, { k: 'ex', label: 'Example' }], dict, { id: 'dict-' + cur, pageSize: 40 })}</div>`;
+      const cols = keys.map((k) => ({ k, label: k, num: typeof rows[0][k] === 'number', fmt: (r) => esc(typeof r[k] === 'number' && !Number.isInteger(r[k]) ? r[k].toFixed(2) : r[k]) }));
+      const data = `<div class="card" style="margin-top:16px"><h3>Rows</h3><div class="sub">Search, sort and export. This is the same data your real build loads.</div>${U.table(cols, rows, { id: 'ex-' + cur, pageSize: 15, search: keys.slice(0, 6), csv: true })}</div>`;
+      return head(page) + tabs + info + data;
+    },
+  };
+
+  // ---------- metric dictionary ----------
+  T.metrics = {
+    render(page, ctx) {
+      const M = K().metrics, ids = page.metrics || Object.keys(M);
+      const f = { months: E.periodMonths('L12') };
+      const rows = ids.map((id) => ({ id, label: M[id].label, def: M[id].definition || '', v: E.metric(id, f), trap: M[id].trap ? 'Yes' : '' }));
+      const cols = [{ k: 'label', label: 'Metric', fmt: (r) => `<b>${esc(r.label)}</b>` }, { k: 'def', label: 'Definition' }, { k: 'v', label: 'Last 12 months', num: true, fmt: (r) => E.metricFmt(r.id, r.v) }, { k: 'trap', label: 'Has a trap', fmt: (r) => (r.trap ? U.badge('warn', 'Trap') : '') }];
+      return head(page) + `<div class="card">${U.table(cols, rows, { id: 'metrics', pageSize: 40, search: ['label', 'def'], go: (r) => App.withQ(ctx, { d: 'metric:' + r.id }) })}</div>`;
+    },
+  };
+  App.drawers.metric = (id) => {
+    const m = K().metrics[id]; if (!m) return '<p>Unknown metric.</p>';
+    const months = E.allMonths.slice(-24), vals = months.map((mm) => E.metric(id, { months: [mm] }));
+    const tbl = `<div class="tw"><table><thead><tr><th>Month</th><th class="num">${esc(m.label)}</th></tr></thead><tbody>${months.map((mm, i) => `<tr><td>${E.monthLong(mm)}</td><td class="num">${E.metricFmt(id, vals[i])}</td></tr>`).reverse().join('')}</tbody></table></div>`;
+    return `<h2>${esc(m.label)}</h2><p class="muted">${esc(m.owner ? 'Owner: ' + m.owner : '')}</p><div class="prose"><p>${live(m.definition || '')}</p>${m.formula ? `<p><b>Formula.</b> <span class="mono">${esc(m.formula)}</span></p>` : ''}${m.basis ? `<p><b>Basis.</b> ${live(m.basis)}</p>` : ''}${m.trap ? `<div class="alert warn" style="margin:10px 0"><div class="ic">!</div><div><b>Trap</b><span>${live(m.trap)}</span></div></div>` : ''}</div><div class="card" style="margin:12px 0">${U.line(months.map(E.monthLabel), [{ name: m.label, color: 'var(--s1)', pts: vals, fmt: (v) => E.metricFmt(id, v) }], { yFmt: (v) => E.metricFmt(id, v), h: 180, area: true })}</div>${tbl}`;
+  };
+
+  // ---------- verification ----------
+  T.checks = {
+    render(page) {
+      const checks = E.runChecks(), key = E.answerKey();
+      const pass = checks.filter((c) => c.pass).length;
+      const ring = pass === checks.length ? 'ok' : 'fail';
+      const st = `<div class="big-status"><div class="ring ${ring}">${ring === 'ok' ? '✓' : '✕'}</div><div><h2>${pass} of ${checks.length} integrity checks pass</h2><span class="muted">The same checks run in tools/export-kit.js on every export.</span></div></div>`;
+      const cc = [{ k: 'id', label: 'Check', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'name', label: 'What it proves' }, { k: 'detail', label: 'Result' }, { k: 'pass', label: 'Status', fmt: (r) => U.badge(r.pass ? 'pass' : 'fail') }];
+      const kc = [{ k: 'label', label: 'Figure' }, { k: 'period', label: 'Period' }, { k: 'filter', label: 'Filter', fmt: (r) => (r.filter ? esc(Object.entries(r.filter).map(([a, b]) => a + ' = ' + b).join(', ')) : 'None') }, { k: 'shown', label: 'Expected value', num: true, fmt: (r) => `<b>${esc(r.shown)}</b>` }, { k: 'value', label: 'Exact', num: true, fmt: (r) => `<span class="mono">${esc(typeof r.value === 'number' ? (Number.isInteger(r.value) ? r.value : r.value.toFixed(4)) : r.value)}</span>`, csv: (r) => r.value }];
+      return head(page) + st + `<div class="card" style="margin-top:16px"><h3>Integrity checks</h3><div class="sub">Prove the generated data hangs together before anyone builds on it</div>${U.table(cc, checks, { id: 'checks', pageSize: 30 })}</div>` + `<div class="card" style="margin-top:16px"><h3>Answer key for your build</h3><div class="sub">Your real pipeline, model or dashboard must reproduce these figures. Compare to the exact value: a difference larger than rounding means something in your build differs.</div>${U.table(kc, key, { id: 'answer', pageSize: 40, csv: true })}</div>`;
+    },
+  };
+
+  // ---------- semantic model (the model behind the warehouse and dashboards) ----------
+  /* KIT.semantic = { tool, language, desc,
+       tables: [{ name, role: 'fact'|'dimension', grain, key, desc }],
+       relationships: [{ from, fromCol, to, toCol, card: 'many-to-one'|'one-to-one'|'many-to-many', active, note }],
+       measures: [{ metric, name?, folder, expression, format? }] }   metric = id in KIT.metrics (definition, formula, value) */
+  T.semantic = {
+    render(page, ctx) {
+      const S = K().semantic; if (!S) return head(page) + '<div class="card">No semantic model defined in this kit (KIT.semantic).</div>';
+      const D = E.load(), M = K().metrics, tab = ctx.sub || 'diagram';
+      const tabs = `<div class="tabs">${[['diagram', 'Diagram'], ['measures', `Measures (${S.measures.length})`], ['tables', `Tables (${S.tables.length})`], ['relationships', `Relationships (${S.relationships.length})`]].map(([id, t]) => `<a href="${esc(App.hash(page.id, id))}" class="${tab === id ? 'on' : ''}">${esc(t)}</a>`).join('')}</div>`;
+      const info = `<div class="row" style="margin:-6px 0 14px"><span class="pill">${esc(S.tool || 'Semantic model')}</span>${S.language ? `<span class="pill">Measures written in ${esc(S.language)}</span>` : ''}<span class="muted" style="font-size:12.5px">${esc(S.desc || '')}</span></div>`;
+      let body = '';
+      if (tab === 'diagram') {
+        const facts = S.tables.filter((t) => t.role === 'fact'), dims = S.tables.filter((t) => t.role !== 'fact');
+        const bw = 210, bh = 62, W = 860, colX = { L: 20, C: (W - bw) / 2, R: W - bw - 20 }, pos = {};
+        facts.forEach((t, i) => { pos[t.name] = { x: colX.C, y: 30 + i * 170 }; });
+        const left = dims.filter((_, i) => i % 2 === 0), right = dims.filter((_, i) => i % 2 === 1);
+        const H = Math.max(30 + facts.length * 170, 30 + Math.max(left.length, right.length) * 100) + 10;
+        left.forEach((t, i) => { pos[t.name] = { x: colX.L, y: 20 + i * 100 }; });
+        right.forEach((t, i) => { pos[t.name] = { x: colX.R, y: 20 + i * 100 }; });
+        let svg = '';
+        for (const r of S.relationships) {
+          const a = pos[r.from], b = pos[r.to]; if (!a || !b) continue;
+          const ax = a.x + (b.x > a.x ? bw : b.x < a.x ? 0 : bw / 2), ay = a.y + (b.x === a.x ? (b.y > a.y ? bh : 0) : bh / 2);
+          const bx = b.x + (a.x > b.x ? bw : a.x < b.x ? 0 : bw / 2), by = b.y + (b.x === a.x ? (b.y > a.y ? 0 : bh) : bh / 2);
+          const many = r.card === 'one-to-one' ? '1' : '*', one = r.card === 'many-to-many' ? '*' : '1';
+          svg += `<g data-tip="${esc(U.tipRows(r.from + ' → ' + r.to, [[null, 'Join', `${r.fromCol} = ${r.toCol}`], [null, 'Cardinality', r.card], [null, 'Active', r.active === false ? 'No (used only when a measure asks for it)' : 'Yes']]) + (r.note ? '<div class="muted">' + esc(r.note) + '</div>' : ''))}"><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="var(--axis)" stroke-width="2"${r.active === false ? ' stroke-dasharray="6 5"' : ''}/><line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="transparent" stroke-width="12"/><text x="${ax + (bx - ax) * 0.12}" y="${ay + (by - ay) * 0.12 - 5}" style="font-weight:700;fill:var(--ink-2)">${many}</text><text x="${ax + (bx - ax) * 0.88}" y="${ay + (by - ay) * 0.88 - 5}" style="font-weight:700;fill:var(--ink-2)">${one}</text></g>`;
+        }
+        for (const t of S.tables) {
+          const p = pos[t.name], rows = (D.tables[t.name] || []).length, fact = t.role === 'fact';
+          svg += `<g class="ln-node" data-go="${esc(App.hash(page.id, 'tables', { d: 'stable:' + t.name }))}"><rect class="b" x="${p.x}" y="${p.y}" width="${bw}" height="${bh}" rx="10" style="${fact ? 'fill:var(--accent-wash);stroke:var(--accent)' : ''}"/><text x="${p.x + 12}" y="${p.y + 22}" style="font-weight:650">${esc(t.name)}</text><text class="k" x="${p.x + 12}" y="${p.y + 38}">${fact ? 'Fact' : 'Dimension'} · ${E.fmt.num(rows)} rows</text><text class="k" x="${p.x + 12}" y="${p.y + 52}">Key: ${esc(t.key || '')}</text></g>`;
+        }
+        body = `<div class="card"><h3>How the tables connect</h3><div class="sub">Facts (shaded) hold the events to add up; dimensions describe them. * = many, 1 = one. Dashed = inactive relationship. Hover a line for the join; click a table for its detail.</div><div class="lineage-wrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%">${svg}</svg></div></div>
+          <div class="card" style="margin-top:16px"><h3>Measures by folder</h3><div class="sub">Every KPI on the dashboards is one of these measures. Click a measure for its definition and history.</div>${folders(S, M)}</div>`;
+      } else if (tab === 'measures') {
+        const f = { months: E.periodMonths('L12') };
+        const rows = S.measures.map((m) => ({ id: m.metric, name: m.name || M[m.metric].label, folder: m.folder || '', expr: m.expression, desc: M[m.metric].definition || '', v: E.metric(m.metric, f) }));
+        const cols = [{ k: 'folder', label: 'Folder' }, { k: 'name', label: 'Measure', fmt: (r) => `<b>${esc(r.name)}</b>` }, { k: 'expr', label: `Formula (${S.language || 'expression'})`, fmt: (r) => `<code class="mono" style="white-space:pre-wrap">${esc(r.expr)}</code>` }, { k: 'desc', label: 'Description' }, { k: 'v', label: 'Last 12 months', num: true, fmt: (r) => E.metricFmt(r.id, r.v) }];
+        body = `<div class="card">${U.table(cols, rows, { id: 'sem-measures', pageSize: 50, search: ['name', 'folder', 'expr', 'desc'], go: (r) => App.withQ(ctx, { d: 'metric:' + r.id }) })}</div>`;
+      } else if (tab === 'tables') {
+        const rows = S.tables.map((t) => ({ name: t.name, role: t.role === 'fact' ? 'Fact' : 'Dimension', grain: t.grain || '', key: t.key || '', rows: (D.tables[t.name] || []).length, cols: (D.tables[t.name] || [{}])[0] ? Object.keys((D.tables[t.name] || [{}])[0]).length : 0, desc: t.desc || '' }));
+        const cols = [{ k: 'name', label: 'Table', fmt: (r) => `<span class="mono">${esc(r.name)}</span>` }, { k: 'role', label: 'Type' }, { k: 'grain', label: 'Grain (one row per…)' }, { k: 'key', label: 'Key', fmt: (r) => `<span class="mono">${esc(r.key)}</span>` }, { k: 'rows', label: 'Rows', num: true, fmt: (r) => E.fmt.num(r.rows) }, { k: 'cols', label: 'Columns', num: true }, { k: 'desc', label: 'What it holds' }];
+        body = `<div class="card">${U.table(cols, rows, { id: 'sem-tables', pageSize: 30, go: (r) => App.withQ(ctx, { d: 'stable:' + r.name }) })}</div>`;
+      } else {
+        const cols = [{ k: 'from', label: 'From (many side)', fmt: (r) => `<span class="mono">${esc(r.from)}.${esc(r.fromCol)}</span>` }, { k: 'to', label: 'To (one side)', fmt: (r) => `<span class="mono">${esc(r.to)}.${esc(r.toCol)}</span>` }, { k: 'card', label: 'Cardinality' }, { k: 'active', label: 'Active', fmt: (r) => (r.active === false ? U.badge('skipped', 'Inactive') : U.badge('ok', 'Active')) }, { k: 'note', label: 'Why' }];
+        body = `<div class="card">${U.table(cols, S.relationships, { id: 'sem-rel', pageSize: 30 })}<p class="muted" style="font-size:12.5px;margin-top:10px">Filters flow from the one side to the many side. Avoid many-to-many and two-way filters unless there is no other way; they make totals hard to explain.</p></div>`;
+      }
+      return head(page) + info + tabs + body;
+    },
+  };
+  function folders(S, M) {
+    const by = {}; for (const m of S.measures) (by[m.folder || 'Measures'] = by[m.folder || 'Measures'] || []).push(m);
+    const metricsPage = K().pages.find((p) => p.type === 'metrics');
+    return `<div class="grid g3">${Object.entries(by).map(([f, ms]) => `<div><div class="navgrp" style="padding-left:0;color:var(--ink-3)">📁 ${esc(f)}</div>${ms.map((m) => `<div class="alert info" style="margin-bottom:6px"${metricsPage ? ` data-go="${esc(App.hash(App.ctx.view, App.ctx.sub, { d: 'metric:' + m.metric }))}"` : ''}><div class="ic">Σ</div><div><b>${esc(m.name || M[m.metric].label)}</b><span class="mono">${esc(m.expression.length > 60 ? m.expression.slice(0, 59) + '…' : m.expression)}</span></div></div>`).join('')}</div>`).join('')}</div>`;
+  }
+  App.drawers.stable = (name) => {
+    const S = K().semantic, t = S.tables.find((x) => x.name === name), D = E.load(); if (!t) return '<p>Not found.</p>';
+    const rows = D.tables[name] || [], meta = (K().tables || {})[name] || {};
+    const cols = rows.length ? Object.keys(rows[0]) : [];
+    const rels = S.relationships.filter((r) => r.from === name || r.to === name);
+    const exp = K().pages.find((p) => p.type === 'explorer');
+    return `<h2 class="mono">${esc(name)}</h2><p class="muted">${t.role === 'fact' ? 'Fact table' : 'Dimension table'} · ${E.fmt.num(rows.length)} rows</p><div class="prose"><p>${esc(t.desc || meta.desc || '')}</p></div><dl class="kv"><dt>Grain</dt><dd>${esc(t.grain || meta.grain || '')}</dd><dt>Key</dt><dd class="mono">${esc(t.key || '')}</dd><dt>Relationships</dt><dd>${rels.map((r) => esc(`${r.from}.${r.fromCol} → ${r.to}.${r.toCol} (${r.card}${r.active === false ? ', inactive' : ''})`)).join('<br>') || '–'}</dd></dl><h3 style="margin:14px 0 6px">Columns</h3><div class="tw"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>${cols.map((c) => `<tr><td class="mono">${esc(c)}</td><td>${esc((meta.columns || {})[c] || '')}</td></tr>`).join('')}</tbody></table></div>${exp ? `<p style="margin-top:12px"><a href="${esc(App.hash(exp.id, name))}">Browse the rows in the data explorer ›</a></p>` : ''}`;
+  };
+
+  // ---------- learn, glossary, quiz ----------
+  T.learn = {
+    render(page) {
+      const S = (K().learn || {}).sections || {};
+      const ids = page.sections || Object.keys(S);
+      return head(page) + `<div class="stack" style="gap:16px">${ids.map((id) => S[id] ? `<div class="card prose"><h3>${esc(S[id].title)}</h3>${live(S[id].html)}</div>` : `<div class="card">Missing section ${esc(id)}</div>`).join('')}</div>`;
+    },
+  };
+  T.glossary = {
+    render(page) {
+      const G = (K().learn || {}).glossary || [];
+      return head(page) + `<div class="card">${U.table([{ k: 'term', label: 'Term', fmt: (r) => `<b>${esc(r.term)}</b>` }, { k: 'def', label: 'Meaning' }, { k: 'area', label: 'Area' }], G, { id: 'gloss', pageSize: 50, search: ['term', 'def', 'area'], sort: 'term', dir: 1 })}</div>`;
+    },
+  };
+  const QA = (App.quiz = {});
+  App.actions.quiz = (el) => { QA[el.dataset.q] = Number(el.dataset.o); App.render(); };
+  App.actions.quizReset = () => { for (const k of Object.keys(QA)) delete QA[k]; App.render(); };
+  T.quiz = {
+    render(page) {
+      const Q = (K().learn || {}).quiz || [];
+      const done = Q.filter((_, i) => QA[i] != null).length, right = Q.filter((q, i) => QA[i] === q.answer).length;
+      const items = Q.map((q, i) => {
+        const a = QA[i];
+        return `<div class="card"><h3>${i + 1}. ${esc(q.q)}</h3><div class="stack" style="margin-top:10px">${q.options.map((o, j) => { const cls = a == null ? '' : j === q.answer ? 'ok' : j === a ? 'crit' : ''; return `<button class="alert ${cls}" data-act="quiz" data-q="${i}" data-o="${j}" style="text-align:left;width:100%"${a != null ? ' disabled' : ''}><div class="ic">${String.fromCharCode(65 + j)}</div><div><b style="font-weight:500">${esc(o)}</b></div></button>`; }).join('')}</div>${a != null ? `<p class="${a === q.answer ? '' : ''}" style="margin:10px 0 0"><b>${a === q.answer ? 'Correct.' : 'Not quite.'}</b> ${live(q.why || '')}</p>` : ''}</div>`;
+      }).join('');
+      return head(page, `<span class="pill">${right} of ${done} correct · ${Q.length} questions</span><button class="btn" data-act="quizReset">Start again</button>`) + `<div class="stack" style="gap:16px">${items}</div>`;
+    },
+  };
+})();
+
+</script>
+<script>
+/* js/engine/tour.js */
+/* Preview engine guided tour: a Next / Back walkthrough of the whole preview, with a spotlight on each part.
+ * Adapted from the Claims360 Health console tours. Do not edit per kit.
+ * A kit defines its tour in KIT.tour = { title, intro, steps: [{ page, q?, sel?, text?, title, body }] }.
+ *   page: page id to open; q: optional query (e.g. { d: 'rule:DQ-06' } opens a drawer); sel: CSS selector to highlight;
+ *   text: only highlight an element whose heading contains this text; body may use {{metric:...}} placeholders.
+ * Without KIT.tour, a default tour is built: one step per page, using the page's title and intro. */
+(function () {
+  const E = globalThis.ENGINE, U = globalThis.UI, App = U.App, esc = U.esc;
+  const K = () => globalThis.KIT;
+  const key = () => 'kit-tour-seen-' + (K().meta.company || 'kit').replace(/\W+/g, '-').toLowerCase();
+
+  const TYPE_TEXT = {
+    overview: 'The first screen of the day: platform status, the headline numbers with their change, and what needs attention.',
+    dashboard: 'A report page. Change the period and filters at the top; click a bar to filter the whole page.',
+    pipeline: 'The pipeline monitor: every scheduled run, each stage, and the log. Press "Run pipeline" to watch one run.',
+    quality: 'Data quality rules checked against the data. Click a rule to see the rows that fail it.',
+    lineage: 'Where every table and report gets its data. Click a box to trace it upstream and downstream.',
+    semantic: 'The model behind the dashboards: tables, relationships and every measure with its formula.',
+    model: 'A predictive model built on the same data, with how well it performs.',
+    explorer: 'The tables themselves, with a column dictionary. This is the data your real build loads.',
+    metrics: 'Every number defined once: formula, basis and the trap to avoid.',
+    checks: 'The checks that prove the data hangs together, and the answer key your real build must match.',
+    learn: 'Reading material for your first weeks in the role.',
+    glossary: 'The words you will hear in meetings, explained.',
+    quiz: 'Check you can explain the numbers, not just find them.',
+  };
+
+  function steps() {
+    const T = K().tour;
+    if (T && T.steps && T.steps.length) return T.steps;
+    const s = [];
+    for (const p of K().pages) {
+      if (p.hidden) continue;
+      if (['learn', 'glossary', 'quiz'].includes(p.type) && s.some((x) => x._learn)) continue; // one stop for the reading pages
+      s.push({ page: p.id, sel: '.ph', title: ['learn', 'glossary', 'quiz'].includes(p.type) ? 'Reading, glossary and quiz' : p.title, body: (p.intro ? p.intro.replace(/<[^>]+>/g, '') + ' ' : '') + (TYPE_TEXT[p.type] || ''), _learn: ['learn', 'glossary', 'quiz'].includes(p.type) });
+    }
+    return s;
+  }
+  const box = () => { let b = document.getElementById('tour'); if (!b) { b = document.createElement('div'); b.id = 'tour'; document.body.appendChild(b); } return b; };
+  const markSeen = () => { try { localStorage.setItem(key(), '1'); } catch (_) {} };
+  const seen = () => { try { return localStorage.getItem(key()) === '1'; } catch (_) { return false; } };
+
+  function find(st) {
+    if (!st.sel) return null;
+    let els = [...document.querySelectorAll(st.sel)];
+    if (st.text) els = els.filter((e) => { const h = e.querySelector('h1,h2,h3'); return !!h && h.textContent.includes(st.text); });
+    return els[0] || null;
+  }
+  const route = (st) => App.hash(st.page, st.sub || '', st.q || {});
+
+  App.tour = null;
+  App.startTour = function () {
+    closeWelcome();
+    App.tour = { steps: steps(), i: 0 };
+    go();
+  };
+  function endTour(done) {
+    App.tour = null; box().innerHTML = ''; markSeen();
+    if (done) finish();
+  }
+  function go() {
+    const t = App.tour; if (!t) return; const st = t.steps[t.i];
+    if (App.parse().hash !== route(st)) { App._tourNav = true; location.hash = route(st); return; }
+    setTimeout(place, 30);
+  }
+  function place() {
+    const t = App.tour; if (!t) return;
+    const st = t.steps[t.i], el = find(st), b = box(), last = t.i === t.steps.length - 1;
+    let spot, r = null;
+    if (el) {
+      el.style.scrollMarginTop = '84px';
+      el.scrollIntoView({ block: el.getBoundingClientRect().height > innerHeight * 0.6 ? 'start' : 'center' });
+      r = el.getBoundingClientRect();
+      const x = Math.max(4, r.left - 6), y = Math.max(4, r.top - 6), w = Math.min(innerWidth - 8, r.right + 6) - x, h = Math.min(innerHeight - 8, r.bottom + 6) - y;
+      spot = `<div class="t-spot" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
+    } else spot = '<div class="t-spot" style="left:50%;top:50%;width:0;height:0"></div>';
+    const dots = `<div class="t-dots">${t.steps.map((_, i) => `<i class="${i <= t.i ? 'on' : ''}"></i>`).join('')}</div>`;
+    b.innerHTML = `<div class="t-back"></div>${spot}<div class="t-pop" role="dialog" aria-label="Guided tour"><div class="t-meta"><span>${esc((K().tour || {}).title || 'Guided tour')}</span><span>Step ${t.i + 1} of ${t.steps.length}</span></div>${dots}<h4>${esc(st.title)}</h4><p>${App.live ? App.live(st.body) : esc(st.body)}</p><div class="t-act"><button class="btn sm" data-tour-end>Exit</button><span class="sp"></span>${t.i ? '<button class="btn sm" data-tour-prev>Back</button>' : ''}<button class="btn sm pri" data-tour-next>${last ? 'Finish' : 'Next ›'}</button></div></div>`;
+    const pop = b.querySelector('.t-pop'), pr = pop.getBoundingClientRect(); let px, py;
+    if (r) {
+      px = Math.min(Math.max(12, r.left), innerWidth - pr.width - 12);
+      if (r.bottom + pr.height + 16 < innerHeight) py = r.bottom + 14;
+      else if (r.top - pr.height - 16 > 0) py = r.top - pr.height - 14;
+      else { py = Math.max(12, innerHeight - pr.height - 16); const sp = b.querySelector('.t-spot'); sp.style.height = Math.max(40, py - 12 - parseFloat(sp.style.top)) + 'px'; }
+    } else { px = (innerWidth - pr.width) / 2; py = (innerHeight - pr.height) / 2; }
+    pop.style.left = px + 'px'; pop.style.top = py + 'px';
+  }
+  App.afterRender = function () {
+    const t = App.tour; if (!t) return;
+    if (App.parse().hash !== route(t.steps[t.i])) { if (!App._tourNav) endTour(false); return; }
+    App._tourNav = false;
+    setTimeout(place, 30);
+  };
+
+  // ---------- welcome (first visit) and finish ----------
+  function modal(html) { let m = document.getElementById('tour-modal'); if (!m) { m = document.createElement('div'); m.id = 'tour-modal'; document.body.appendChild(m); } m.innerHTML = `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`; }
+  function closeWelcome() { const m = document.getElementById('tour-modal'); if (m) m.innerHTML = ''; }
+  App.maybeWelcome = function () {
+    if (seen() || App.tour) return;
+    const M = K().meta, n = steps().length, T = K().tour || {};
+    modal(`<h2>Welcome to the ${esc(M.product)} preview</h2><p class="muted" style="margin:4px 0 12px">${esc(M.company)} · ${esc(M.role)}</p>
+      <p>${T.intro ? (App.live ? App.live(T.intro) : esc(T.intro)) : `This preview shows what the finished work for this role looks like, before you build it on your own computer. Everything runs on synthetic data.`}</p>
+      <p><b>Suggested order:</b> take the guided tour (${n} steps, about ${Math.max(3, Math.round(n * 0.4))} minutes), then read the Learn pages and the glossary, then try the quiz. After that, start the real build.</p>
+      <div class="row" style="margin-top:14px"><button class="btn" data-tour-skip>Skip for now</button><span class="sp"></span><button class="btn pri" data-tour-go>▶ Start the guided tour</button></div>`);
+  };
+  function finish() {
+    const learn = K().pages.filter((p) => ['learn', 'glossary', 'quiz'].includes(p.type));
+    modal(`<h2>Tour complete</h2><p>You have seen every part of the preview. Next:</p><ol>${learn.map((p) => `<li><a href="#/${esc(p.id)}" data-tour-close>${esc(p.title)}</a></li>`).join('')}<li>Then go back to your AI assistant and say "continue" to start the real build.</li></ol><p class="muted" style="font-size:12.5px">You can replay the tour at any time with the ▶ Guided tour button.</p><div class="row"><span class="sp"></span><button class="btn pri" data-tour-close>Close</button></div>`);
+  }
+
+  // ---------- events (capture phase, before the app's own handlers) ----------
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest('#b-tour') || t.closest('[data-tour-go]')) { e.stopPropagation(); App.startTour(); return; }
+    if (t.closest('[data-tour-skip]')) { e.stopPropagation(); markSeen(); closeWelcome(); return; }
+    if (t.closest('[data-tour-close]')) { closeWelcome(); return; }
+    if (!App.tour) return;
+    if (t.closest('[data-tour-next]')) { e.stopPropagation(); const T = App.tour; if (T.i >= T.steps.length - 1) { endTour(true); return; } T.i++; go(); return; }
+    if (t.closest('[data-tour-prev]')) { e.stopPropagation(); App.tour.i--; go(); return; }
+    if (t.closest('[data-tour-end]')) { e.stopPropagation(); endTour(false); return; }
+    if (t.closest('.t-back')) { e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (!App.tour) return;
+    if (e.key === 'Escape') { e.stopPropagation(); endTour(false); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); const T = App.tour; if (T.i >= T.steps.length - 1) endTour(true); else { T.i++; go(); } }
+    else if (e.key === 'ArrowLeft' && App.tour.i) { App.tour.i--; go(); }
+  }, true);
+  addEventListener('resize', () => App.tour && place());
+})();
+
+</script>
+<script>UI.start();</script>
+</body>
+</html>

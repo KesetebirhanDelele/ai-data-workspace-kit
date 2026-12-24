@@ -1,0 +1,48 @@
+/// Operational controls metadata loaded from ops_controls.csv via the shared DataFolder parameter.
+table ops_controls
+	lineageTag: ecf01ea3-a735-4567-aa79-3fd8425f8111
+
+	column control_id
+		dataType: string
+		lineageTag: 9eaa1c63-8b60-4e6d-bfd4-04e75107a4e1
+		sourceColumn: control_id
+
+	column control_name
+		dataType: string
+		lineageTag: 1e96dd19-5cdd-4130-8dc5-c656f303c0ea
+		sourceColumn: control_name
+
+	column frequency
+		dataType: string
+		lineageTag: 2107b646-808f-4eaa-9b6b-fb15fa6ae37e
+		sourceColumn: frequency
+
+	column status
+		dataType: string
+		lineageTag: 6613811b-2ed1-44a8-86f0-cdd017b18d9e
+		sourceColumn: status
+
+	column owner
+		dataType: string
+		lineageTag: 22f96005-d578-4d5b-9ddd-d48de2ec4025
+		sourceColumn: owner
+
+	column evidence
+		dataType: string
+		lineageTag: 3a57a608-7569-4f20-af08-8391a39eb0bf
+		sourceColumn: evidence
+
+	column rule_id
+		dataType: string
+		lineageTag: 5bebd97a-15ad-4dd5-8ca2-08a5c260091d
+		sourceColumn: rule_id
+
+	column last_executed
+		dataType: dateTime
+		lineageTag: 4eecca22-1031-42ec-bec6-e0d4cd308779
+		sourceColumn: last_executed
+
+	partition ops_controls = m
+		mode: import
+		source = let Source = LoadCsv("ops_controls.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"control_id", type text}, {"control_name", type text}, {"frequency", type text}, {"status", type text}, {"owner", type text}, {"evidence", type text}, {"rule_id", type text}, {"last_executed", type date}}) in Typed
+

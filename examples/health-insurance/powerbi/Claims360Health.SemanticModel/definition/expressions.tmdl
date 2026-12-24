@@ -1,0 +1,6 @@
+/// Placeholder: set to your own OneLake Files/data folder, or to the local powerbi/data folder, before refreshing.
+expression DataFolder = "https://<region>-onelake.dfs.fabric.microsoft.com/<YourWorkspace>/<YourLakehouse>.Lakehouse/Files/data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 095d93c7-372c-4909-ae56-a581f432eb4f
+
+/// Loads a named CSV from the OneLake data folder.
+expression LoadCsv = (fileName as text) as table => let Source = AzureStorage.DataLake(DataFolder, [HierarchicalNavigation = false]), Matches = Table.SelectRows(Source, each [Name] = fileName), FileContent = if Table.RowCount(Matches) = 1 then Matches{0}[Content] else error "Expected exactly one file: " & fileName, CsvRows = Csv.Document(FileContent, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]) in CsvRows
