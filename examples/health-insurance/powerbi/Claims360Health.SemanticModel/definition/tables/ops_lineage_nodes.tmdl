@@ -1,0 +1,48 @@
+/// Data lineage nodes loaded from ops_lineage_nodes.csv via the shared DataFolder parameter.
+table ops_lineage_nodes
+	lineageTag: 7e0280a0-259b-4b7c-b106-75e9e74f8d01
+
+	column node_id
+		dataType: string
+		lineageTag: 3564c2bb-453d-405a-99a1-df8fe12fc01b
+		sourceColumn: node_id
+
+	column label
+		dataType: string
+		lineageTag: cd48c5c1-6024-42ba-b8c1-55e455a1500a
+		sourceColumn: label
+
+	column layer
+		dataType: string
+		lineageTag: fc32a7bd-c9ef-4df3-9454-43806e01c1e4
+		sourceColumn: layer
+
+	column kind
+		dataType: string
+		lineageTag: f23c19ef-fec8-4ca4-bab4-b55d5b8d44c4
+		sourceColumn: kind
+
+	column owner
+		dataType: string
+		lineageTag: ea14ca13-7d74-4e30-9712-4fb23f898977
+		sourceColumn: owner
+
+	column rows
+		dataType: int64
+		lineageTag: fe2f1a22-66f8-4bb9-b0b6-c5342a1adce2
+		sourceColumn: rows
+
+	column status
+		dataType: string
+		lineageTag: 1b512142-8867-417a-b0f9-84a8de2de782
+		sourceColumn: status
+
+	column description
+		dataType: string
+		lineageTag: 16f0e95c-d162-4762-af53-a1c6be3f685c
+		sourceColumn: description
+
+	partition ops_lineage_nodes = m
+		mode: import
+		source = let Source = LoadCsv("ops_lineage_nodes.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"node_id", type text}, {"label", type text}, {"layer", type text}, {"kind", type text}, {"owner", type text}, {"rows", Int64.Type}, {"status", type text}, {"description", type text}}) in Typed
+

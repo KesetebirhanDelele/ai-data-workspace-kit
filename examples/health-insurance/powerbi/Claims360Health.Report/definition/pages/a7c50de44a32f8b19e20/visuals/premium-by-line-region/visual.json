@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "premium-by-line-region",
+  "position": {
+    "x": 24,
+    "y": 536,
+    "z": 5000,
+    "width": 1872,
+    "height": 448,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "matrix",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_lob"
+                    }
+                  },
+                  "Property": "lob_name"
+                }
+              },
+              "queryRef": "dim_lob.lob_name",
+              "nativeQueryRef": "lob_name"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_region"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "queryRef": "dim_region.region_name",
+              "nativeQueryRef": "region_name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_premium_monthly"
+                    }
+                  },
+                  "Property": "Gross Premium"
+                }
+              },
+              "queryRef": "fact_premium_monthly.Gross Premium",
+              "nativeQueryRef": "Gross Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_premium_monthly"
+                    }
+                  },
+                  "Property": "Adjusted Premium"
+                }
+              },
+              "queryRef": "fact_premium_monthly.Adjusted Premium",
+              "nativeQueryRef": "Adjusted Premium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claim"
+                    }
+                  },
+                  "Property": "MLR"
+                }
+              },
+              "queryRef": "fact_claim.MLR",
+              "nativeQueryRef": "MLR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gross Premium, Adjusted Premium and MLR by Line and Region'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading3'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

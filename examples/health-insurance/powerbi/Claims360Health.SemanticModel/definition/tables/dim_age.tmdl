@@ -1,0 +1,28 @@
+/// Age-band dimension loaded from dim_age.csv via the shared DataFolder parameter.
+table dim_age
+	lineageTag: 2b66a3b1-4640-442d-80da-2562702b909e
+
+	/// Age-band key.
+	column age_key
+		dataType: string
+		isHidden
+		lineageTag: 4684dbbb-3da3-4247-8cf9-c4237d553ad8
+		summarizeBy: none
+		sourceColumn: age_key
+
+	/// Age band.
+	column age_band
+		dataType: string
+		lineageTag: b6a9ec78-3cef-40c6-bdb0-60f9de911887
+		sourceColumn: age_band
+
+	/// Sort order for age bands.
+	column sort_order
+		dataType: int64
+		lineageTag: d180ab0d-1038-4c01-ade3-21cc6e8d6946
+		sourceColumn: sort_order
+
+	partition dim_age = m
+		mode: import
+		source = let Source = LoadCsv("dim_age.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"age_key", type text}, {"age_band", type text}, {"sort_order", Int64.Type}}) in Typed
+

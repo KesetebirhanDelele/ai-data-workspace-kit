@@ -1,0 +1,195 @@
+/// Claims fact loaded from fact_claim.csv via the shared DataFolder parameter; financial measures are to-date values as of 30 Sep 2026.
+table fact_claim
+	lineageTag: d4314a42-81a0-4da0-adfd-16dc0c3a5b8e
+
+	/// Sum of claim paid-to-date values for claims in the active received-date context.
+	measure Paid = SUM ( fact_claim[paid_to_date] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: 97664780-02ab-44cc-b80d-475aabd926cc
+
+	/// Sum of claim outstanding-to-date values for claims in the active received-date context.
+	measure Outstanding = SUM ( fact_claim[outstanding_to_date] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: c35badeb-70a8-4c1a-a520-e1e116b10276
+
+	/// Sum of claim incurred-to-date values for claims in the active received-date context.
+	measure Incurred = SUM ( fact_claim[incurred_to_date] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: 8846068b-396d-48b1-8d59-8d29aa44a628
+
+	/// Incurred claims divided by adjusted premium.
+	measure MLR = DIVIDE ( [Incurred], [Adjusted Premium] )
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Claims360 KPIs
+		lineageTag: 283356fa-51f7-4b0c-828c-cff66933d29f
+
+	measure 'Claim Count' = COUNTROWS ( fact_claim )
+		formatString: #,0
+		displayFolder: Claims360 KPIs
+		lineageTag: ce993808-90d8-4f6b-b088-235d3b0e324c
+
+	measure 'Denied Claims' = CALCULATE ( [Claim Count], fact_claim[claim_status] = "Denied" )
+		formatString: #,0
+		displayFolder: Claims360 KPIs
+		lineageTag: df0aee29-1d88-4d05-abd0-b5ad9f479c37
+
+	/// Claim identifier; one row per claim.
+	column claim_id
+		dataType: string
+		isHidden
+		lineageTag: 3129cb03-818c-4920-ba5e-9efcc18484ff
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	/// Member key.
+	column member_key
+		dataType: string
+		isHidden
+		lineageTag: 21cf5513-46ec-4edd-987b-280d97ae270a
+		summarizeBy: none
+		sourceColumn: member_key
+
+	/// Line-of-business key.
+	column lob_key
+		dataType: string
+		isHidden
+		lineageTag: 39e54cfd-4ee4-43c3-91f5-5c112cca2bb6
+		summarizeBy: none
+		sourceColumn: lob_key
+
+	/// Region key.
+	column region_key
+		dataType: string
+		isHidden
+		lineageTag: 1c720fc0-f17b-4cee-be76-d4b00e7f257a
+		summarizeBy: none
+		sourceColumn: region_key
+
+	/// Age-band key.
+	column age_key
+		dataType: string
+		isHidden
+		lineageTag: 05294ee9-d26c-4218-9c38-32ebdfac8fbe
+		summarizeBy: none
+		sourceColumn: age_key
+
+	/// Claim-category key.
+	column category_key
+		dataType: string
+		isHidden
+		lineageTag: e0d79992-67d4-463d-8802-209893a6dc75
+		summarizeBy: none
+		sourceColumn: category_key
+
+	/// Provider key.
+	column provider_key
+		dataType: string
+		isHidden
+		lineageTag: 16f52beb-3c8b-4916-9a4d-8d3e04ef757f
+		summarizeBy: none
+		sourceColumn: provider_key
+
+	/// Account key.
+	column account_key
+		dataType: string
+		isHidden
+		lineageTag: 4d82c231-263b-453a-8bd3-98ab30beddaa
+		summarizeBy: none
+		sourceColumn: account_key
+
+	/// Date of service.
+	column service_date
+		dataType: dateTime
+		lineageTag: 549c7086-c061-460f-b241-3fc6331b50d0
+		sourceColumn: service_date
+
+	/// Date the claim was received; paid and incurred period analysis uses received period.
+	column received_date
+		dataType: dateTime
+		lineageTag: ae866cd2-e03e-49fd-836e-3fc8445bba5b
+		sourceColumn: received_date
+
+	/// Date the claim reached final status.
+	column adjudicated_date
+		dataType: dateTime
+		lineageTag: b1c2dc6a-86a7-4b1b-804b-22fa4d0ad148
+		sourceColumn: adjudicated_date
+
+	/// Date of the first payment on the claim.
+	column first_payment_date
+		dataType: dateTime
+		lineageTag: 515a106c-6d23-430b-9f60-062ec2b61f25
+		sourceColumn: first_payment_date
+
+	/// Provider charge for the claim.
+	column billed_amount
+		dataType: decimal
+		lineageTag: d62c776a-49cd-452f-b92e-297ca9e33eed
+		sourceColumn: billed_amount
+
+	/// Contracted allowed amount for the claim.
+	column allowed_amount
+		dataType: decimal
+		lineageTag: 1ddcebfd-aebe-416e-a788-91855eb7a2f3
+		sourceColumn: allowed_amount
+
+	/// Member responsibility, such as deductible, copay, and coinsurance.
+	column member_share
+		dataType: decimal
+		lineageTag: d2c1bb8b-3557-40fa-9616-a52ea8e4d168
+		sourceColumn: member_share
+
+	column settled_plan_amount
+		dataType: decimal
+		lineageTag: b7c122f5-884f-4569-94ca-39d94eecd71d
+		sourceColumn: settled_plan_amount
+
+	column initial_reserve
+		dataType: decimal
+		lineageTag: 3c75a471-104e-4c42-97c4-10e336ecab3f
+		sourceColumn: initial_reserve
+
+	/// CARC denial reason code for denied claims.
+	column denial_code
+		dataType: string
+		isHidden
+		lineageTag: ca7ad41e-bbcd-47e7-a6f7-d18480d23121
+		summarizeBy: none
+		sourceColumn: denial_code
+
+	column claim_status
+		dataType: string
+		lineageTag: 1a41b14e-c4dd-49a1-b90c-191c5096b17d
+		sourceColumn: claim_status
+
+	/// Claim paid-to-date amount; used by Paid for claims received in the selected period.
+	column paid_to_date
+		dataType: decimal
+		lineageTag: 0b594ec0-2a2a-4be9-9e60-72d6b00546f1
+		sourceColumn: paid_to_date
+
+	/// Claim outstanding-to-date amount; used by Outstanding for claims received in the selected period.
+	column outstanding_to_date
+		dataType: decimal
+		lineageTag: 88311638-6985-4cef-a1dc-5a470b7308eb
+		sourceColumn: outstanding_to_date
+
+	/// Claim incurred-to-date amount; incurred equals paid plus outstanding for claims received in the selected period.
+	column incurred_to_date
+		dataType: decimal
+		lineageTag: 25bb4aae-b850-4a72-b797-d5e8c69767a7
+		sourceColumn: incurred_to_date
+
+	/// Indicates whether the claim was automatically adjudicated.
+	column auto_adjudicated
+		dataType: boolean
+		lineageTag: d9f68de6-0946-4b86-b576-38afff6e1723
+		sourceColumn: auto_adjudicated
+
+	partition fact_claim = m
+		mode: import
+		source = let Source = LoadCsv("fact_claim.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"claim_id", type text}, {"member_key", type text}, {"lob_key", type text}, {"region_key", type text}, {"age_key", type text}, {"category_key", type text}, {"provider_key", type text}, {"account_key", type text}, {"service_date", type date}, {"received_date", type date}, {"adjudicated_date", type date}, {"first_payment_date", type date}, {"billed_amount", type number}, {"allowed_amount", type number}, {"member_share", type number}, {"settled_plan_amount", type number}, {"initial_reserve", type number}, {"denial_code", type text}, {"claim_status", type text}, {"paid_to_date", type number}, {"outstanding_to_date", type number}, {"incurred_to_date", type number}}), AdjudicationFlag = Table.TransformColumns(Typed, {{"auto_adjudicated", each _ = "1", type logical}}) in AdjudicationFlag
+

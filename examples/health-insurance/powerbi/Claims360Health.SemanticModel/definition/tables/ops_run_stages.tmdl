@@ -1,0 +1,58 @@
+/// Pipeline run stages metadata loaded from ops_run_stages.csv via the shared DataFolder parameter.
+table ops_run_stages
+	lineageTag: 54fcb803-8142-405a-99e6-b43b5c505986
+
+	column run_id
+		dataType: string
+		lineageTag: 181cc91a-ba98-45b5-b1f3-5940a78781bf
+		sourceColumn: run_id
+
+	column stage_id
+		dataType: string
+		lineageTag: a253a95d-1c27-4357-8451-f530539333dc
+		sourceColumn: stage_id
+
+	column stage_name
+		dataType: string
+		lineageTag: 30f740f8-48e2-4007-bbb1-aafca17bee51
+		sourceColumn: stage_name
+
+	column stage_group
+		dataType: string
+		lineageTag: 4afe4033-c5c4-4f2f-9ccf-731e44d57b6a
+		sourceColumn: stage_group
+
+	column status
+		dataType: string
+		lineageTag: 94d7204b-9b67-41f2-9739-7f0292b48656
+		sourceColumn: status
+
+	column duration_sec
+		dataType: decimal
+		lineageTag: bd157e39-b5f4-432a-b485-48a53bd4a7a4
+		sourceColumn: duration_sec
+
+	column rows_in
+		dataType: int64
+		lineageTag: b7c8fae6-6ec3-4e2d-9b73-b28d5d91c69e
+		sourceColumn: rows_in
+
+	column rows_out
+		dataType: int64
+		lineageTag: f9194e9e-f516-4bba-90a5-3a7afdf87dc9
+		sourceColumn: rows_out
+
+	column rows_rejected
+		dataType: int64
+		lineageTag: 689a20dc-8cb1-4e3d-a12f-9cfb285dc820
+		sourceColumn: rows_rejected
+
+	column message
+		dataType: string
+		lineageTag: 2fabdb29-b50d-41d7-a0e3-be906e06cb8d
+		sourceColumn: message
+
+	partition ops_run_stages = m
+		mode: import
+		source = let Source = LoadCsv("ops_run_stages.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"run_id", type text}, {"stage_id", type text}, {"stage_name", type text}, {"stage_group", type text}, {"status", type text}, {"duration_sec", type number}, {"rows_in", Int64.Type}, {"rows_out", Int64.Type}, {"rows_rejected", Int64.Type}, {"message", type text}}) in Typed
+

@@ -1,0 +1,63 @@
+/// Data-quality rules metadata loaded from ops_rules.csv via the shared DataFolder parameter.
+table ops_rules
+	lineageTag: 754ae070-3649-471d-b072-8b6a2a85dd17
+
+	column rule_id
+		dataType: string
+		lineageTag: 4d8f47d5-0cba-46d7-99ed-c1d7d6581a49
+		sourceColumn: rule_id
+
+	column rule_name
+		dataType: string
+		lineageTag: 63fceb24-6115-410b-852b-bf9880d2a135
+		sourceColumn: rule_name
+
+	column entity
+		dataType: string
+		lineageTag: d70c9bbb-8239-4c92-a01d-6d76c8b86db2
+		sourceColumn: entity
+
+	column dimension
+		dataType: string
+		lineageTag: 05d65e84-7d57-4080-91f7-7ba974ddee51
+		sourceColumn: dimension
+
+	column severity
+		dataType: string
+		lineageTag: da73f03a-1a7b-4644-8ba5-2ede514bf573
+		sourceColumn: severity
+
+	column action
+		dataType: string
+		lineageTag: 9c8ea049-a4e7-4204-aa30-d468a6c30848
+		sourceColumn: action
+
+	column records_checked
+		dataType: int64
+		lineageTag: 636f6e7f-fbdc-4fbc-a339-1b30f901aead
+		sourceColumn: records_checked
+
+	column records_failed
+		dataType: int64
+		lineageTag: b4edb0dc-bbba-44ab-9e25-199f849755b0
+		sourceColumn: records_failed
+
+	column pass_rate
+		dataType: decimal
+		lineageTag: 5b23d1e6-0993-4b2c-94d3-bcd3a11fabd8
+		sourceColumn: pass_rate
+
+	column threshold
+		dataType: decimal
+		lineageTag: c2c93382-3ae7-41ec-8c5c-2a402c50c0d8
+		sourceColumn: threshold
+
+	column status
+		dataType: string
+		lineageTag: 8946b7b9-b732-4625-9b12-c8f584e4463b
+		sourceColumn: status
+
+	partition ops_rules = m
+		mode: import
+		source = let Source = LoadCsv("ops_rules.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"rule_id", type text}, {"rule_name", type text}, {"entity", type text}, {"dimension", type text}, {"severity", type text}, {"action", type text}, {"records_checked", Int64.Type}, {"records_failed", Int64.Type}, {"pass_rate", type number}, {"threshold", type number}, {"status", type text}}) in Typed
+

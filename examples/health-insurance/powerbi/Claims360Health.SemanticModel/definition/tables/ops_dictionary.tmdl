@@ -1,0 +1,43 @@
+/// Data dictionary metadata loaded from ops_dictionary.csv via the shared DataFolder parameter.
+table ops_dictionary
+	lineageTag: 60471458-ef9c-47ea-a6f4-40dd9a39f348
+
+	column table_name
+		dataType: string
+		lineageTag: 508b0504-f01b-42df-8c8c-a2fbacd1bc84
+		sourceColumn: table_name
+
+	column column_name
+		dataType: string
+		lineageTag: 318ef25c-f6f4-472b-99ae-0f392b78136f
+		sourceColumn: column_name
+
+	column data_type
+		dataType: string
+		lineageTag: cf24aeba-94d8-484f-839f-e40a3feb36c3
+		sourceColumn: data_type
+
+	column description
+		dataType: string
+		lineageTag: 4e33b157-d646-4e2a-a078-50140e2ad3af
+		sourceColumn: description
+
+	column source
+		dataType: string
+		lineageTag: e29b6ae3-ed65-408e-9b80-db762783a852
+		sourceColumn: source
+
+	column owner
+		dataType: string
+		lineageTag: e7def7e6-7935-40b6-b688-785a2e3e0b90
+		sourceColumn: owner
+
+	column rule
+		dataType: string
+		lineageTag: 87f5c846-3f4d-4223-95bb-2232f2ef46c6
+		sourceColumn: rule
+
+	partition ops_dictionary = m
+		mode: import
+		source = let Source = LoadCsv("ops_dictionary.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"table_name", type text}, {"column_name", type text}, {"data_type", type text}, {"description", type text}, {"source", type text}, {"owner", type text}, {"rule", type text}}) in Typed
+

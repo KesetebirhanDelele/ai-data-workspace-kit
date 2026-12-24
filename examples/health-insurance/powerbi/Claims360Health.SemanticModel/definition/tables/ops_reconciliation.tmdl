@@ -1,0 +1,63 @@
+/// Monthly reconciliation metadata loaded from ops_reconciliation.csv via the shared DataFolder parameter.
+table ops_reconciliation
+	lineageTag: abefcd73-4edb-423a-9a28-ef6b16c9a899
+
+	column month_start
+		dataType: dateTime
+		lineageTag: d9fe5cb8-a4b0-4069-82cd-8655667f33ef
+		sourceColumn: month_start
+
+	column warehouse_premium
+		dataType: decimal
+		lineageTag: ba5826f3-da5e-43a9-ba2d-1d2491762ff2
+		sourceColumn: warehouse_premium
+
+	column gl_premium
+		dataType: decimal
+		lineageTag: fbd67af7-8f8f-4346-856f-19cfb723998c
+		sourceColumn: gl_premium
+
+	column premium_variance
+		dataType: decimal
+		lineageTag: 0f6216ca-41ab-4d43-9ab6-ef90a4d89593
+		sourceColumn: premium_variance
+
+	column variance_pct
+		dataType: decimal
+		lineageTag: 352aa768-594a-494e-82c3-e95af51a0df6
+		sourceColumn: variance_pct
+
+	column tolerance_pct
+		dataType: decimal
+		lineageTag: 87519754-0853-4c46-a44d-fe2c2c9ede42
+		sourceColumn: tolerance_pct
+
+	column warehouse_paid
+		dataType: decimal
+		lineageTag: 1e755753-c1ca-4101-b7f6-c20c4dbad905
+		sourceColumn: warehouse_paid
+
+	column system_paid
+		dataType: decimal
+		lineageTag: eb53fe89-7a4b-42b4-b36b-e4dc14859f10
+		sourceColumn: system_paid
+
+	column paid_variance
+		dataType: decimal
+		lineageTag: ebc48fe0-b185-4438-888a-decddd10036b
+		sourceColumn: paid_variance
+
+	column status
+		dataType: string
+		lineageTag: 6ea003cc-8e49-4dc2-b41b-99b6e3bbd4d5
+		sourceColumn: status
+
+	column note
+		dataType: string
+		lineageTag: 1faa5f6c-e681-4394-ae97-01961cad0c28
+		sourceColumn: note
+
+	partition ops_reconciliation = m
+		mode: import
+		source = let Source = LoadCsv("ops_reconciliation.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"month_start", type date}, {"warehouse_premium", type number}, {"gl_premium", type number}, {"premium_variance", type number}, {"variance_pct", type number}, {"tolerance_pct", type number}, {"warehouse_paid", type number}, {"system_paid", type number}, {"paid_variance", type number}, {"status", type text}, {"note", type text}}) in Typed
+

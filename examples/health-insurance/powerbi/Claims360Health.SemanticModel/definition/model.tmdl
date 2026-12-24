@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table dim_date
+ref table dim_account
+ref table dim_age
+ref table dim_category
+ref table dim_denial
+ref table dim_lob
+ref table dim_member
+ref table dim_provider
+ref table dim_region
+ref table fact_claim
+ref table fact_payment
+ref table fact_premium_monthly
+ref table ops_controls
+ref table ops_definitions
+ref table ops_dictionary
+ref table ops_lineage_edges
+ref table ops_lineage_nodes
+ref table ops_reconciliation
+ref table ops_report_versions
+ref table ops_rules
+ref table ops_run_stages
+ref table ops_runs
+
+ref cultureInfo en-US
+

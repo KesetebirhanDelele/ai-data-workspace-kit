@@ -1,0 +1,45 @@
+/// Provider dimension loaded from dim_provider.csv via the shared DataFolder parameter.
+table dim_provider
+	lineageTag: 496d59e6-2015-48a3-9b7a-2e29862670a6
+
+	/// Provider key.
+	column provider_key
+		dataType: string
+		isHidden
+		lineageTag: 4d8fd7f3-a58a-4bd7-abbd-f902051fbff6
+		summarizeBy: none
+		sourceColumn: provider_key
+
+	/// Provider name.
+	column provider_name
+		dataType: string
+		lineageTag: efb2a58a-6a18-4757-b7ae-52d94e5a45b7
+		sourceColumn: provider_name
+
+	column provider_type
+		dataType: string
+		lineageTag: f3b226c3-bf17-4049-86ef-2e7efd069d35
+		sourceColumn: provider_type
+
+	/// Region key.
+	column region_key
+		dataType: string
+		lineageTag: 20260257-3e70-4c40-86e0-b9286b5c8acc
+		sourceColumn: region_key
+
+	/// Provider network status: in-network or out-of-network.
+	column network_status
+		dataType: string
+		lineageTag: f22b9c17-e0ba-4ebe-8008-b1e8d4bb79bb
+		sourceColumn: network_status
+
+	/// National Provider Identifier of the billing provider.
+	column npi
+		dataType: string
+		lineageTag: 95d01f33-784d-4563-bc8b-50ded38d9386
+		sourceColumn: npi
+
+	partition dim_provider = m
+		mode: import
+		source = let Source = LoadCsv("dim_provider.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"provider_key", type text}, {"provider_name", type text}, {"provider_type", type text}, {"region_key", type text}, {"network_status", type text}, {"npi", type text}}) in Typed
+

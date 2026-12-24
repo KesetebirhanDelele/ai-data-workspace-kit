@@ -1,0 +1,58 @@
+/// Pipeline run metadata loaded from ops_runs.csv via the shared DataFolder parameter.
+table ops_runs
+	lineageTag: 1a4d42f2-a526-4cd9-8240-08786e51fde5
+
+	column run_id
+		dataType: string
+		lineageTag: 6847f87b-d60e-4583-91b5-66ab4aba6f05
+		sourceColumn: run_id
+
+	column run_date
+		dataType: dateTime
+		lineageTag: 1501a947-dc14-4c33-8d2c-b8e2f7afbc3b
+		sourceColumn: run_date
+
+	column status
+		dataType: string
+		lineageTag: f79f5bf3-0b61-48ca-bdeb-5ed503268d74
+		sourceColumn: status
+
+	column trigger
+		dataType: string
+		lineageTag: 70c7acf6-c2cf-47a0-a031-b9daf2695897
+		sourceColumn: trigger
+
+	column attempt
+		dataType: int64
+		lineageTag: 5f2ea838-e9b3-43d1-88b4-598a02630472
+		sourceColumn: attempt
+
+	column duration_sec
+		dataType: decimal
+		lineageTag: e8c3ca92-eb73-4bed-bbe6-a27d6a0fef9f
+		sourceColumn: duration_sec
+
+	column rows_total
+		dataType: int64
+		lineageTag: 86c7b6b3-b5fb-4a77-9bce-dd028cc7b55c
+		sourceColumn: rows_total
+
+	column rows_rejected
+		dataType: int64
+		lineageTag: 81be77da-3b16-40f2-8a6d-c7fbd00bb729
+		sourceColumn: rows_rejected
+
+	column dq_score
+		dataType: decimal
+		lineageTag: fb72426c-eaf9-4909-af50-f6682e9a4166
+		sourceColumn: dq_score
+
+	column note
+		dataType: string
+		lineageTag: 4f68094f-d7d8-4645-bf55-4f902d40e042
+		sourceColumn: note
+
+	partition ops_runs = m
+		mode: import
+		source = let Source = LoadCsv("ops_runs.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"run_id", type text}, {"run_date", type date}, {"status", type text}, {"trigger", type text}, {"attempt", Int64.Type}, {"duration_sec", type number}, {"rows_total", Int64.Type}, {"rows_rejected", Int64.Type}, {"dq_score", type number}, {"note", type text}}) in Typed
+

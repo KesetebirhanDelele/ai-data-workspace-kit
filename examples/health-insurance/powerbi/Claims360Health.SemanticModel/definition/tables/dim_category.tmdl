@@ -1,0 +1,34 @@
+/// Claim category dimension loaded from dim_category.csv via the shared DataFolder parameter.
+table dim_category
+	lineageTag: 68e90af5-8395-4e6a-8090-867d2fc2936f
+
+	/// Claim-category key.
+	column category_key
+		dataType: string
+		isHidden
+		lineageTag: c913bcbe-631c-4bc8-8191-e5f1391e91aa
+		summarizeBy: none
+		sourceColumn: category_key
+
+	/// Claim category name.
+	column category_name
+		dataType: string
+		lineageTag: 1f5693ad-639a-4fda-862a-8c24d97115eb
+		sourceColumn: category_name
+
+	/// Short claim-category label.
+	column category_short
+		dataType: string
+		lineageTag: 7d8356b1-5cc8-4938-bc94-d576f51742f5
+		sourceColumn: category_short
+
+	/// Sort order for categories.
+	column sort_order
+		dataType: int64
+		lineageTag: 56fdba97-bda2-43ce-a852-2fbf723ff705
+		sourceColumn: sort_order
+
+	partition dim_category = m
+		mode: import
+		source = let Source = LoadCsv("dim_category.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"category_key", type text}, {"category_name", type text}, {"category_short", type text}, {"sort_order", Int64.Type}}) in Typed
+

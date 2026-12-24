@@ -1,0 +1,87 @@
+{
+  "source": "DuckDB local build (examples/retail-demo/local-build)",
+  "figures": [
+    {
+      "label": "Net sales",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 7041886.42
+    },
+    {
+      "label": "Net sales",
+      "period": "Sep 2026",
+      "filter": null,
+      "value": 540732.57
+    },
+    {
+      "label": "Refunds processed",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 654933.28
+    },
+    {
+      "label": "Net revenue",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 6386953.14
+    },
+    {
+      "label": "Gross margin",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 2802389.94
+    },
+    {
+      "label": "Gross margin %",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 0.4388
+    },
+    {
+      "label": "Orders",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 33789.0
+    },
+    {
+      "label": "Units sold",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 64267.0
+    },
+    {
+      "label": "Average order value",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 208.4077
+    },
+    {
+      "label": "Return rate (mature months)",
+      "period": "Oct 24 to Sep 25",
+      "filter": null,
+      "value": 0.0927
+    },
+    {
+      "label": "Active customers",
+      "period": "Oct 25 to Sep 26",
+      "filter": null,
+      "value": 12322.0
+    },
+    {
+      "label": "Net sales",
+      "period": "Oct 25 to Sep 26",
+      "filter": {
+        "channel": "Web"
+      },
+      "value": 3340521.04
+    },
+    {
+      "label": "Net sales",
+      "period": "Oct 25 to Sep 26",
+      "filter": {
+        "category": "Jackets"
+      },
+      "value": 2144745.42
+    }
+  ]
+}

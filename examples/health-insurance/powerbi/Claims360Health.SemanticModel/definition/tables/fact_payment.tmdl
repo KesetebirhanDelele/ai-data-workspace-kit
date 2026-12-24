@@ -1,0 +1,57 @@
+/// Payment register loaded from fact_payment.csv via the shared DataFolder parameter.
+table fact_payment
+	lineageTag: 017466ef-51c5-441c-9857-63f2035a05b0
+
+	/// Payment-register cash amounts by payment date. Do not slice by claim attributes until the measure definition is settled.
+	measure 'Cash Paid (payment date basis)' = SUM ( fact_payment[amount] )
+		formatString: $#,0.00;($#,0.00);$#,0.00
+		displayFolder: Claims360 KPIs
+		lineageTag: 9ceccffb-f5e0-4275-944b-dc28dc0ff96c
+
+	/// Payment identifier.
+	column payment_id
+		dataType: string
+		isHidden
+		lineageTag: f55f7fb3-20c0-4c4f-a255-d9ff602f1519
+		summarizeBy: none
+		sourceColumn: payment_id
+
+	/// Claim identifier associated with the payment.
+	column claim_id
+		dataType: string
+		isHidden
+		lineageTag: 47798249-ca09-413a-a289-f4f79224cdb1
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	/// EFT or check issue date; the payment register includes payments, recoupments, and supplemental payments through 30 Sep 2026.
+	column payment_date
+		dataType: dateTime
+		lineageTag: 667fa829-76dd-4efe-9246-57f9344d87d7
+		sourceColumn: payment_date
+
+	column service_date
+		dataType: dateTime
+		lineageTag: 306b393f-77b7-48a5-9def-16339bc62135
+		sourceColumn: service_date
+
+	column received_date
+		dataType: dateTime
+		lineageTag: 3af732af-332c-40d3-bdeb-baf9825fa953
+		sourceColumn: received_date
+
+	/// Payment-register amount; may include payments, recoupments, and supplemental payments.
+	column amount
+		dataType: decimal
+		lineageTag: 8f1fb907-f6ad-4e80-8b4e-7f9356b73ef9
+		sourceColumn: amount
+
+	column payment_type
+		dataType: string
+		lineageTag: ec9b479d-c0ef-4d0d-beb1-520f9cce704e
+		sourceColumn: payment_type
+
+	partition fact_payment = m
+		mode: import
+		source = let Source = LoadCsv("fact_payment.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"payment_id", type text}, {"claim_id", type text}, {"payment_date", type date}, {"service_date", type date}, {"received_date", type date}, {"amount", type number}, {"payment_type", type text}}) in Typed
+

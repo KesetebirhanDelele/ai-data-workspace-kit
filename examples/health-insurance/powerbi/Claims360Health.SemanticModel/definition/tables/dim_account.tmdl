@@ -1,0 +1,39 @@
+/// Account dimension loaded from dim_account.csv via the shared DataFolder parameter.
+table dim_account
+	lineageTag: 2b2f67f6-1446-4cb1-bbe7-11eb751c28e0
+
+	/// Account key.
+	column account_key
+		dataType: string
+		isHidden
+		lineageTag: 69a459a1-c75f-49f8-bf9c-844590f0c36d
+		summarizeBy: none
+		sourceColumn: account_key
+
+	/// Account name.
+	column account_name
+		dataType: string
+		lineageTag: d8f8090a-6946-4323-84a5-004d048c013d
+		sourceColumn: account_name
+
+	/// Line-of-business key.
+	column lob_key
+		dataType: string
+		lineageTag: 90871cfd-ff06-4f69-b592-86f30b64f5d0
+		sourceColumn: lob_key
+
+	/// Region key.
+	column region_key
+		dataType: string
+		lineageTag: 54f10222-7895-4945-b631-9fe00a144b5e
+		sourceColumn: region_key
+
+	column account_type
+		dataType: string
+		lineageTag: 64cd5c65-c7a4-485b-bd0b-6db42688196a
+		sourceColumn: account_type
+
+	partition dim_account = m
+		mode: import
+		source = let Source = LoadCsv("dim_account.csv"), PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]), Typed = Table.TransformColumnTypes(PromotedHeaders, {{"account_key", type text}, {"account_name", type text}, {"lob_key", type text}, {"region_key", type text}, {"account_type", type text}}) in Typed
+
