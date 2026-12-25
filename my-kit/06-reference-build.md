@@ -1,6 +1,6 @@
 # Reference build
 
-**Status:** database, findings memo, lead model, Excel check and Power BI model are built and pass. **The Power BI report pages are not built yet.**
+**Status:** database, findings memo, lead model, Excel check, Power BI model and three Power BI report pages are built and pass.
 
 **Route per layer:** everything runs on this computer, at no cost.
 
@@ -9,7 +9,7 @@
 | Database | DuckDB (a database in one file) and SQL | local |
 | Analysis and model | Python | local |
 | Check | Excel | local |
-| Dashboard | Power BI Desktop | local. Model done, **report pages still to do** |
+| Dashboard | Power BI Desktop | local |
 
 ## What was built
 
@@ -22,7 +22,7 @@
 | Second check of every figure | Excel | `excel_tieout.py` writes `tie-out.xlsx` | AI assistant |
 | One command to run it all, with a log | Python | `run_all.py` writes `run.log` | AI assistant |
 | Semantic model: 10 tables, 21 joins, 26 measures | Power BI | `make_powerbi.py` writes `powerbi/Larkfield.pbip` | AI assistant |
-| Report pages | Power BI | not built; one empty page | |
+| Three report pages, 29 visuals | Power BI | `make_report.py` writes the pages into `powerbi/` | AI assistant |
 
 ## Architecture
 
@@ -37,7 +37,7 @@ flowchart LR
   A --> H[Excel tie-out]
   G --> H
   D --> I[Power BI model]
-  I -.to do.-> J[Report pages]
+  I --> J[Report pages]
 ```
 
 The Excel check adds up the CSV files itself. It does not use the database, so a mistake in the SQL would show as a difference.
@@ -51,9 +51,16 @@ Run these from the repository folder, in PowerShell.
 3. Read `my-kit/build/findings-memo.md` and `my-kit/build/model-card.md`.
 4. Open `my-kit/build/tie-out.xlsx` in Excel. Cell A3 should say "15 of 15 figures agree".
 
-5. Open `my-kit/build/powerbi/Larkfield.pbip` in Power BI Desktop and click **Refresh**. If the project folder is missing, run `.venv\Scripts\python my-kit\build\make_powerbi.py` first.
+5. Open `my-kit/build/powerbi/Larkfield.pbip` in Power BI Desktop and click **Refresh**. It has three pages: Campaign performance, Audience and region, Return on investment.
 
-`make_powerbi.py` is not part of `run_all.py`, because it replaces the project. It refuses to do that unless you add `--force`, so your report pages are safe.
+If the project folder is missing, or you want to start it again, close Power BI Desktop and run both scripts in this order:
+
+```
+.venv\Scripts\python my-kit\build\make_powerbi.py --force
+.venv\Scripts\python my-kit\build\make_report.py --force
+```
+
+**`--force` deletes your own changes to the model and pages.** The two scripts are not part of `run_all.py` for that reason. Always run the second after the first, because the first one removes the pages.
 
 If a step fails, the run stops. The reason is in `my-kit/build/run.log`. If the message says the database file is in use, close any other program that has `warehouse.duckdb` open.
 
@@ -71,6 +78,9 @@ If a step fails, the run stops. The reason is in `my-kit/build/run.log`. If the 
 | Power BI | 15 answer-key figures, to 4 decimals | All match | PASS after one fix (see below) |
 | Power BI | Six measures for each paid channel, against DuckDB | All match | PASS |
 | Power BI | Filter by age band | Measures without ages go blank | PASS |
+| Report pages | Validator, then a picture of each page checked by eye | No errors, nothing cut off | PASS, 0 errors. 2 warnings: the newest file formats are not published yet, so those files were not fully checked |
+| Report pages | Every table and chart figure, against DuckDB | All match | PASS, compared by eye |
+| Report pages | Rebuild from nothing in another folder | Same pages and measures | PASS. The rebuilt copy was not opened in Power BI |
 | Model | Beats the simple rule on later leads | Yes | PASS, 0.744 against 0.658 |
 
 The model score is AUC (area under the curve): 0.5 is guessing and 1.0 is perfect.
@@ -114,6 +124,8 @@ PASS  Video completion rate · Oct 25 to Sep 26  expected 0.5418  got 0.5418
 - **Cost per 1,000 impressions was wrong at first in Power BI:** $15.90 instead of $15.89. Power BI rounded the division to 4 decimals and then multiplied by 1,000. The measure now multiplies first. `compare-totals.js` allows a gap of $1 here and would not have caught it.
 - **Measures go blank by age band** when their table has no ages, so nobody reads a total as if it were for one age group.
 - **The lead table in Power BI leaves out `sales_calls`,** the leaked column.
+- **Click-through rate shows two decimals on the report pages.** With one decimal, two of the three age bands looked the same.
+- **The report covers October 2025 to September 2026.** That is a report filter. Remove it to see all 24 months.
 - **The folder path** to the data is saved in the model as `DataFolder`. On another computer, change it under Transform data, Edit parameters.
 
 ## Cloud resources created
@@ -122,7 +134,9 @@ None.
 
 ## Untested or incomplete
 
-- **Power BI report pages: not built.** The project opens on one empty page.
+- **The filters on the report pages** were not clicked through by a person. The measures behind them were tested.
+- **Only three pages are in Power BI.** The preview has more, such as social posts and data checks.
+- **Fixed wording on the pages.** Notes such as "June 2026 is a little high" do not change if the data changes.
 - **Known limit in the model:** posts have no channel or campaign, and invoices have no campaign. Filtering by those does not change their totals. Keep such filters off pages that show posts or invoices.
 - **The step-by-step instructions were run on one computer only.** Installing from nothing on a second computer is untested.
 - **Memo recommendations** rest on invented data and general knowledge. Confirm with your manager how your team would act on them.

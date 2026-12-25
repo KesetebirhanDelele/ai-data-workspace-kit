@@ -136,7 +136,7 @@ put(model / "definition.pbism", {"version": "4.2", "settings": {}})
 
 # ---- An empty report page, so the project opens. Report pages are built on top of this later.
 base = "https://developer.microsoft.com/json-schemas/fabric/"
-put(report / "definition.pbir", {"version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}})
+put(report / "definition.pbir", {"$schema": base + "item/report/definitionProperties/2.0.0/schema.json", "version": "4.0", "datasetReference": {"byPath": {"path": f"../{NAME}.SemanticModel"}}})
 put(report / "definition/version.json", {"$schema": base + "item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
 put(report / "definition/report.json", {
     "$schema": base + "item/report/definition/report/3.3.0/schema.json",
@@ -153,6 +153,6 @@ shutil.copy(THEME, themes / THEME.name)
 for folder, kind in ((model, "SemanticModel"), (report, "Report")):
     put(folder / ".platform", {"$schema": base + "gitIntegration/platformProperties/2.0.0/schema.json", "metadata": {"type": kind, "displayName": NAME},
         "config": {"version": "2.0", "logicalId": str(uuid.uuid5(uuid.NAMESPACE_URL, f"larkfield-practice-kit/{kind}"))}})
-put(PBI / f"{NAME}.pbip", {"version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})
+put(PBI / f"{NAME}.pbip", {"$schema": base + "pbip/pbipProperties/1.0.0/schema.json", "version": "1.0", "artifacts": [{"report": {"path": f"{NAME}.Report"}}], "settings": {"enableAutoRecovery": True}})
 print(f"Wrote {NAME}.pbip: {len(COLUMNS)} tables, {len(sem['relationships'])} joins, {sum(map(len, measures.values()))} measures.")
 print("Open it in Power BI Desktop and click Refresh.")
