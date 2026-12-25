@@ -13,6 +13,7 @@ A student brings a job description for any data role, in a company, a government
 3. **The build file:** `BUILD-KIT.md` (8 stages, each with "what the student checks").
 4. **The mature example:** `examples/health-insurance/console-health/index.html` (51 pages, the project the kit was designed from).
 5. **For engineering roles:** `examples/data-engineer-demo/README.md`. A data platform engineer kit with all eight capability modules (access control, CI/CD and environments, layers, incremental loading, history, tuning, monitoring, source changes), each with a proof.
+6. **A finished student-style kit:** `examples/marketing-analyst-pilot/README.md`. The first full run of the build file on a real job posting (anonymised): a marketing and communications data analyst kit with a 19-page preview, a findings memo, a lead model, an Excel tie-out and a Power BI report.
 
 ## What is proven
 
@@ -20,7 +21,7 @@ A student brings a job description for any data role, in a company, a government
 - All 17 demo pages render without errors in an automated browser check; the interactive parts, including the full guided tour, worked in automated runs.
 - **The answer-key idea works.** A separate SQL warehouse, built only from the exported CSV files, reproduced all 13 answer-key figures exactly. This is what lets a student check their own build.
 - The Power BI and Fabric route worked on the health insurance example (November 2026).
-- **A full run on a new job description worked.** A marketing and communications data analyst kit went through all 8 stages: a 19-page preview, and 15 of 15 answer-key figures matched in the database, in Excel and in Power BI. Its checklist is waiting for the student's signature.
+- **A full run on a new job description worked.** A marketing and communications data analyst kit went through all 8 stages: a 19-page preview, and 15 of 15 answer-key figures matched in the database, in Excel and in Power BI. Its checklist is waiting for the student's signature. It is kept in `examples/marketing-analyst-pilot/` and still passes from there (rerun 24 December 2026).
 - **Engineering modules work on the local route.** The data platform engineer test kit passes 28 of 28 build checks with 20 of 20 figures matching; a deliberately wrong change is caught by the checks and refused for production.
 
 ## What is not proven yet

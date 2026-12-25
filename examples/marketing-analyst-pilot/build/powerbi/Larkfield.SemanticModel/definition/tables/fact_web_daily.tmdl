@@ -1,0 +1,148 @@
+/// Website visits and official conversions. Has no age band. One row per day, website, channel and campaign.
+table fact_web_daily
+	lineageTag: e1dfc4d7-54f8-4fdc-aa1d-4d53ba8b6d92
+
+	/// Actions the client asked for, completed on its website after a visit from a paid campaign.
+	measure 'Paid conversions' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  CALCULATE (
+			    SUM ( fact_web_daily[conversions] ),
+			    NOT ISBLANK ( fact_web_daily[campaign_id] )
+			  )
+			)
+		formatString: #,##0
+		displayFolder: Results
+		lineageTag: 3ae9e797-ee68-4954-8744-863974fbcffc
+
+	/// Conversions for every 100 website visits from paid campaigns.
+	measure 'Conversion rate' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  DIVIDE (
+			    [Paid conversions],
+			    CALCULATE ( SUM ( fact_web_daily[sessions] ), NOT ISBLANK ( fact_web_daily[campaign_id] ) )
+			  )
+			)
+		formatString: 0.0%
+		displayFolder: Results
+		lineageTag: 92acb0e5-1992-4880-97b9-6fb6333e2108
+
+	/// What the client paid in media for each wanted action.
+	measure 'Cost per conversion' =
+			CALCULATE (
+			  DIVIDE ( [Media spend], [Paid conversions] ),
+			  KEEPFILTERS ( dim_campaign[objective] = "Conversion" )
+			)
+		formatString: $#,##0.00
+		displayFolder: Results
+		lineageTag: 4e46a465-fbf9-40dd-bbee-3823ac27b956
+
+	/// Dollars of conversion value for each dollar of media. Commercial clients only.
+	measure 'Return on ad spend' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  CALCULATE (
+			    DIVIDE ( SUM ( fact_web_daily[conversion_value] ), [Media spend] ),
+			    KEEPFILTERS ( dim_campaign[objective] = "Conversion" ),
+			    KEEPFILTERS ( dim_client[client_type] = "Commercial" )
+			  )
+			)
+		formatString: 0.00
+		displayFolder: Results
+		lineageTag: eac67f6b-3c8b-4e54-b844-8f536de98775
+
+	/// Visits to client websites. One person can make several visits.
+	measure 'Website sessions' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  SUM ( fact_web_daily[sessions] )
+			)
+		formatString: #,##0
+		displayFolder: Website
+		lineageTag: 6a24eeab-23a1-4037-b8a0-23e4a3ca50e5
+
+	/// The share of visits where the person did something meaningful.
+	measure 'Website engagement rate' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  DIVIDE ( SUM ( fact_web_daily[engaged_sessions] ), [Website sessions] )
+			)
+		formatString: 0.0%
+		displayFolder: Website
+		lineageTag: b68ac943-4649-4baa-8cdf-fae8950c5dfa
+
+	/// Day
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8cf683dd-7f9d-4070-9f2d-4fc1a73998ac
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: da8cb03b-4cf7-477c-8bd3-097e220da2cd
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Where the visit came from
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: fa56af65-515b-416f-acd5-4ffaae42426a
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Campaign, for paid visits only
+	column campaign_id
+		dataType: string
+		isHidden
+		lineageTag: af727001-83ac-4f00-a3dc-6b5466a7e98a
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	/// Visits
+	column sessions
+		dataType: int64
+		isHidden
+		lineageTag: 99e0728a-1cb1-499d-8497-97a35275aaf3
+		summarizeBy: none
+		sourceColumn: sessions
+
+	/// Visits with meaningful activity
+	column engaged_sessions
+		dataType: int64
+		isHidden
+		lineageTag: 80d0a0cb-7b44-4191-90e5-57198ea5d8ef
+		summarizeBy: none
+		sourceColumn: engaged_sessions
+
+	/// GA4 conversions (the official count)
+	column conversions
+		dataType: int64
+		isHidden
+		lineageTag: 082b13a0-9270-4967-b867-ab364430c3bf
+		summarizeBy: none
+		sourceColumn: conversions
+
+	/// Dollar value; commercial clients only
+	column conversion_value
+		dataType: decimal
+		isHidden
+		lineageTag: 737e32c9-edd4-4daa-b13c-92baf7da0bd1
+		summarizeBy: none
+		sourceColumn: conversion_value
+
+	partition fact_web_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_web_daily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"client_id", type text}, {"channel", type text}, {"campaign_id", type text}, {"sessions", Int64.Type}, {"engaged_sessions", Int64.Type}, {"conversions", Int64.Type}, {"conversion_value", Currency.Type}})
+				in
+				    Typed
+

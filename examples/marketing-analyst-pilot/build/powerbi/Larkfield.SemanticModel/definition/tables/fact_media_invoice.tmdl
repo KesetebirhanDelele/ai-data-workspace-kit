@@ -1,0 +1,62 @@
+/// What was billed. Used to check spend. One row per month, client and paid channel.
+table fact_media_invoice
+	lineageTag: b6d73c92-dd85-491c-9148-926b270d1d31
+
+	/// What the ad platforms billed. Compare it with media spend.
+	measure 'Invoiced amount' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  SUM ( fact_media_invoice[invoiced_amount] )
+			)
+		formatString: $#,##0
+		displayFolder: Checking
+		lineageTag: b758cc5f-8b57-4443-bd38-d2c85f49021d
+
+	/// Invoice number
+	column invoice_id
+		dataType: string
+		lineageTag: c13abd5e-e836-4fda-b1b2-9f03eaceed08
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ac030dcd-9fd3-4d15-b434-ef53c36a8b96
+		summarizeBy: none
+		sourceColumn: month_start
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: e17ad85d-552a-460e-8c90-691c960cb540
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Paid channel
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: fb44055c-51b5-41b8-94a7-bd17734cf348
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Amount billed
+	column invoiced_amount
+		dataType: decimal
+		isHidden
+		lineageTag: 39117360-dc19-4eb3-8601-60cf0a737dc1
+		summarizeBy: none
+		sourceColumn: invoiced_amount
+
+	partition fact_media_invoice = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_media_invoice.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"invoice_id", type text}, {"month_start", type date}, {"client_id", type text}, {"channel", type text}, {"invoiced_amount", Currency.Type}})
+				in
+				    Typed
+

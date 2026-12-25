@@ -1,0 +1,167 @@
+/// What the ads cost and what people did with them. One row per day, campaign, paid channel and age band.
+table fact_ad_daily
+	lineageTag: f9d2cb50-2726-40e5-b122-4fbabb44e43b
+
+	/// Money spent on ad space for clients, without agency fees or the cost of making ads.
+	measure 'Media spend' = SUM ( fact_ad_daily[spend] )
+		formatString: $#,##0
+		displayFolder: Media
+		lineageTag: 01410f89-8fe6-4649-945b-f1e8e4341182
+
+	/// Spend compared with what the plan says should be spent by now. 100% means on plan.
+	measure 'Budget pacing' = DIVIDE ( [Media spend], [Planned spend] )
+		formatString: 0.0%
+		displayFolder: Media
+		lineageTag: e7e68995-a720-4cc3-9262-8123051c4943
+
+	/// The number of times ads were shown.
+	measure 'Ad impressions' = SUM ( fact_ad_daily[impressions] )
+		formatString: #,##0
+		displayFolder: Media
+		lineageTag: 59b9ae4e-8ca2-4716-ad24-cf66ad2e99a8
+
+	/// Times people clicked an ad's link to the client's website.
+	measure 'Ad clicks' = SUM ( fact_ad_daily[clicks] )
+		formatString: #,##0
+		displayFolder: Media
+		lineageTag: 1214988d-6c37-429c-804a-f49291af2b63
+
+	/// What it costs to show ads 1,000 times.
+	measure 'Cost per 1,000 impressions' = DIVIDE ( [Media spend] * 1000, [Ad impressions] )
+		formatString: $#,##0.00
+		displayFolder: Media
+		lineageTag: c8439f2d-7136-4f56-b9f6-110e5a2023cd
+
+	/// The share of ad showings that led to a click.
+	measure 'Click-through rate' = DIVIDE ( [Ad clicks], [Ad impressions] )
+		formatString: 0.0%
+		displayFolder: Media
+		lineageTag: d7f0917f-9946-4778-a6f6-9f0ca0929ff4
+
+	/// The average price paid for one click.
+	measure 'Cost per click' = DIVIDE ( [Media spend], [Ad clicks] )
+		formatString: $#,##0.00
+		displayFolder: Media
+		lineageTag: 86bd22be-8d17-4074-ad89-76a4ed2c5b69
+
+	/// The share of paid video ads that played to the end after they started.
+	measure 'Video completion rate' = DIVIDE ( SUM ( fact_ad_daily[video_completions] ), SUM ( fact_ad_daily[video_starts] ) )
+		formatString: 0.0%
+		displayFolder: Media
+		lineageTag: a28f1c78-6843-488f-a05b-9c8966f9a4a8
+
+	/// Conversions the ad platforms claim, added together. Not the official count.
+	measure 'Platform-reported conversions' = SUM ( fact_ad_daily[platform_conversions] )
+		formatString: #,##0
+		displayFolder: Checking
+		lineageTag: a8b1800b-978c-4ee8-a602-9931cfc694f3
+
+	/// Includes awareness campaigns, so it is higher than the official cost per conversion.
+	measure 'All spend ÷ all conversions' = DIVIDE ( [Media spend], [Paid conversions] )
+		formatString: $#,##0.00
+		displayFolder: Checking
+		lineageTag: dd8e4be4-50ac-4629-b146-5f8c8d4628cc
+
+	/// Day the ad ran
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: b079136e-06bb-491c-8b3b-5cc20f6a52dc
+		summarizeBy: none
+		sourceColumn: date
+
+	/// Campaign
+	column campaign_id
+		dataType: string
+		isHidden
+		lineageTag: 8815f8ed-8334-4bd4-baf1-9862dee50998
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: e109350f-4b65-4490-a656-3a18ce1e1091
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Paid channel
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: ec305b84-1d8f-4d92-85a9-790a6bb3813d
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Age group
+	column age_band
+		dataType: string
+		lineageTag: efe23dbf-ddef-4c2b-b0b2-6063b2833bbd
+		summarizeBy: none
+		sourceColumn: age_band
+
+	/// Media cost without agency fees
+	column spend
+		dataType: decimal
+		isHidden
+		lineageTag: b67cffb7-bb5e-47d1-9dc1-0896bd788e22
+		summarizeBy: none
+		sourceColumn: spend
+
+	/// Times shown
+	column impressions
+		dataType: int64
+		isHidden
+		lineageTag: 7575ce94-603c-4a2b-9bda-5b5daf1415fc
+		summarizeBy: none
+		sourceColumn: impressions
+
+	/// Link clicks
+	column clicks
+		dataType: int64
+		isHidden
+		lineageTag: 080dfb8d-877d-482e-b6c7-ced1d949baff
+		summarizeBy: none
+		sourceColumn: clicks
+
+	/// Video ads started
+	column video_starts
+		dataType: int64
+		isHidden
+		lineageTag: 8f32ada8-1efa-47c7-8698-7b1eb34342b7
+		summarizeBy: none
+		sourceColumn: video_starts
+
+	/// Video ads played to the end
+	column video_completions
+		dataType: int64
+		isHidden
+		lineageTag: b51d1504-f33e-42ef-8a47-1004f33fe903
+		summarizeBy: none
+		sourceColumn: video_completions
+
+	/// Conversions the platform claims; not the official count
+	column platform_conversions
+		dataType: int64
+		isHidden
+		lineageTag: 4db565d3-4bbd-4d04-957a-e44479d0697c
+		summarizeBy: none
+		sourceColumn: platform_conversions
+
+	column after_end_date
+		dataType: boolean
+		lineageTag: a0b9e74c-7023-4ae2-9d65-0db4402d8512
+		summarizeBy: none
+		sourceColumn: after_end_date
+
+	partition fact_ad_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_ad_daily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"campaign_id", type text}, {"client_id", type text}, {"channel", type text}, {"age_band", type text}, {"spend", Currency.Type}, {"impressions", Int64.Type}, {"clicks", Int64.Type}, {"video_starts", Int64.Type}, {"video_completions", Int64.Type}, {"platform_conversions", Int64.Type}, {"after_end_date", type logical}})
+				in
+				    Typed
+

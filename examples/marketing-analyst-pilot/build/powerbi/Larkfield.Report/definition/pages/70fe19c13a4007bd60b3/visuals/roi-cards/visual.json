@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "roi-cards",
+  "position": {
+    "x": 24,
+    "y": 112,
+    "z": 4000,
+    "width": 1872,
+    "height": 120,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_lead"
+                    }
+                  },
+                  "Property": "Commercial conversion spend"
+                }
+              },
+              "queryRef": "fact_lead.Commercial conversion spend",
+              "nativeQueryRef": "Commercial conversion spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_lead"
+                    }
+                  },
+                  "Property": "Paid conversion value"
+                }
+              },
+              "queryRef": "fact_lead.Paid conversion value",
+              "nativeQueryRef": "Paid conversion value"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_web_daily"
+                    }
+                  },
+                  "Property": "Return on ad spend"
+                }
+              },
+              "queryRef": "fact_web_daily.Return on ad spend",
+              "nativeQueryRef": "Return on ad spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_lead"
+                    }
+                  },
+                  "Property": "Qualified share of leads"
+                }
+              },
+              "queryRef": "fact_lead.Qualified share of leads",
+              "nativeQueryRef": "Qualified share of leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_lead"
+                    }
+                  },
+                  "Property": "Cost per qualified lead"
+                }
+              },
+              "queryRef": "fact_lead.Cost per qualified lead",
+              "nativeQueryRef": "Cost per qualified lead"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_lead.Commercial conversion spend"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_lead.Paid conversion value"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Five headline figures: commercial conversion spend, paid conversion value, return on ad spend, qualified share of leads and cost per qualified lead.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

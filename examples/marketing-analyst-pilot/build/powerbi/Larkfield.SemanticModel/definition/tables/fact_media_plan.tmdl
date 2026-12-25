@@ -1,0 +1,63 @@
+/// The agreed budget. Joined to the calendar on the first day of the month. One row per month, campaign and paid channel.
+table fact_media_plan
+	lineageTag: c324a675-0a96-411d-afa0-1ca178caaf2e
+
+	/// The agreed media budget for the period.
+	measure 'Planned spend' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  SUM ( fact_media_plan[planned_spend] )
+			)
+		formatString: $#,##0
+		displayFolder: Media
+		lineageTag: dbe43e40-29c1-4098-aaad-78a75cb909bd
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8020583e-2535-4da9-b9cc-9f970b319b12
+		summarizeBy: none
+		sourceColumn: month_start
+
+	/// Campaign
+	column campaign_id
+		dataType: string
+		isHidden
+		lineageTag: 13fa346a-af4f-4368-a1ef-c8b0a0c3ca05
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: cf7ffff8-1fce-425f-b0f7-d610e30e58d3
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Paid channel
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: ccb476ec-e6a4-440b-92ea-84bcdacd3396
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Agreed budget
+	column planned_spend
+		dataType: decimal
+		isHidden
+		lineageTag: 744c297d-d059-4432-ad08-11523cf07811
+		summarizeBy: none
+		sourceColumn: planned_spend
+
+	partition fact_media_plan = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_media_plan.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"month_start", type date}, {"campaign_id", type text}, {"client_id", type text}, {"channel", type text}, {"planned_spend", Currency.Type}})
+				in
+				    Typed
+
