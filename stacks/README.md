@@ -18,7 +18,7 @@ One guide per tool. The build file (stage 2) picks the guides that match the job
 | CI/CD | GitHub Actions | [github-actions.md](github-actions.md) | Commands tested Dec 2026; not yet run on GitHub | Free for public repositories; monthly minutes for private |
 | Data science | Python notebooks | [python-notebooks.md](python-notebooks.md) | Untested in this kit | Free |
 
-**No guide yet** (the assistant writes one into `my-kit/stacks/` from official documentation and marks it untested): Databricks, Amazon Redshift, Azure Synapse, SQL Server and SSIS, Airflow, Dagster, Fivetran, Airbyte, Looker, Qlik, Dataform, Terraform. Add good ones back to this folder for the next student.
+**No guide yet** (the assistant writes one into `my-kit/stacks/` from official documentation and marks it untested; see "When the job asks for something the kit does not cover" in `BUILD-KIT.md`): Databricks, Amazon Redshift, Azure Synapse, SQL Server and SSIS, Airflow, Dagster, Fivetran, Airbyte, Looker, Qlik, Dataform, Terraform. Add good ones back to this folder for the next student.
 
 ## Choosing the route for each layer
 
