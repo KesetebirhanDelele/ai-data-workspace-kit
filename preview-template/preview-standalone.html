@@ -1029,7 +1029,7 @@ button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } bu
 <script>
 /* js/engine/pages.js */
 /* Preview engine page types. A kit's pages (js/kit/kit.js, KIT.pages) pick one of these types by name.
- * Types: overview, dashboard, pipeline, quality, lineage, model, explorer, metrics, checks, learn, glossary, quiz.
+ * Types: overview, dashboard, pipeline, quality, lineage, model, explorer, metrics, checks, semantic, feeds, access, release, tuning, learn, glossary, quiz.
  * Do not edit per kit; add a new type here only if no existing type fits, and document it in preview-template/README.md. */
 (function () {
   const E = globalThis.ENGINE, U = globalThis.UI, App = U.App, esc = U.esc;
@@ -1370,6 +1370,76 @@ button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } bu
     return `<h2 class="mono">${esc(name)}</h2><p class="muted">${t.role === 'fact' ? 'Fact table' : 'Dimension table'} · ${E.fmt.num(rows.length)} rows</p><div class="prose"><p>${esc(t.desc || meta.desc || '')}</p></div><dl class="kv"><dt>Grain</dt><dd>${esc(t.grain || meta.grain || '')}</dd><dt>Key</dt><dd class="mono">${esc(t.key || '')}</dd><dt>Relationships</dt><dd>${rels.map((r) => esc(`${r.from}.${r.fromCol} → ${r.to}.${r.toCol} (${r.card}${r.active === false ? ', inactive' : ''})`)).join('<br>') || '–'}</dd></dl><h3 style="margin:14px 0 6px">Columns</h3><div class="tw"><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead><tbody>${cols.map((c) => `<tr><td class="mono">${esc(c)}</td><td>${esc((meta.columns || {})[c] || '')}</td></tr>`).join('')}</tbody></table></div>${exp ? `<p style="margin-top:12px"><a href="${esc(App.hash(exp.id, name))}">Browse the rows in the data explorer ›</a></p>` : ''}`;
   };
 
+  // ---------- platform engineering pages (capability modules, see modules/README.md) ----------
+  const kpiBox = (l, v, color) => `<div class="card kpi"><div class="l">${esc(l)}</div><div class="v"${color ? ` style="color:var(--${color})"` : ''}>${v}</div></div>`;
+  const codeBlock = (title, code) => (code ? `<div class="card" style="margin-top:16px"><h3>${esc(title)}</h3><pre class="sql">${esc(code)}</pre></div>` : '');
+
+  /* feeds: incoming files, incremental loads, monitoring and schema drift. Page option feed: '<id in ops.feeds>'.
+     ops.feeds[id] = { name, table, key, watermark, desc, layers: [{ layer, table, rows, note }],
+       batches: [{ id, file, arrived, period, rows, expected: [lo, hi], duplicates, drift: 'from → to' | null, status, note }] } */
+  T.feeds = {
+    render(page, ctx) {
+      const F = (E.load().ops.feeds || {})[page.feed || Object.keys(E.load().ops.feeds || {})[0]];
+      if (!F) return head(page) + '<div class="card">No data feed in this kit (ops.feeds).</div>';
+      const B = F.batches, alerts = B.filter((b) => b.status !== 'success').length;
+      const kp = `<div class="grid g4">${kpiBox('Files received', B.length)}${kpiBox('Rows received', E.fmt.num(E.sum(B, 'rows')))}${kpiBox('Alerts raised', alerts, alerts ? 'warn-ink' : 'good-ink')}${kpiBox('Watermark', `<span style="font-size:18px">${esc(F.watermark || '–')}</span>`)}</div>`;
+      const lay = F.layers && F.layers.length ? `<div class="card" style="margin-top:16px"><h3>Rows by layer</h3><div class="sub">What each layer keeps, and what it removes on the way</div><div class="stagebar">${F.layers.map((l) => `<div class="stg success" title="${esc(l.note || '')}"><b>${esc(l.layer)}</b><span class="mono">${esc(l.table || '')}</span><br><span class="muted">${E.fmt.num(l.rows)} rows</span>${l.note ? `<br><span class="muted" style="font-size:11.5px">${esc(l.note)}</span>` : ''}</div>`).join('')}</div></div>` : '';
+      const cols = [{ k: 'file', label: 'File', fmt: (r) => `<span class="mono">${esc(r.file)}</span>` }, { k: 'arrived', label: 'Arrived' }, { k: 'period', label: 'Covers' }, { k: 'rows', label: 'Rows', num: true, fmt: (r) => E.fmt.num(r.rows) }, { k: 'expected', label: 'Expected range', fmt: (r) => (r.expected ? `${E.fmt.num(r.expected[0])} to ${E.fmt.num(r.expected[1])}` : '–') }, { k: 'duplicates', label: 'Duplicates', num: true, fmt: (r) => E.fmt.num(r.duplicates || 0) }, { k: 'drift', label: 'Schema change', fmt: (r) => (r.drift ? `<span class="mono">${esc(r.drift)}</span>` : '–') }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status) }];
+      const tbl = `<div class="card" style="margin-top:16px"><h3>Files received</h3><div class="sub">${esc(F.desc || '')} Click a file for what happened.</div>${U.table(cols, B, { id: 'feed-' + (page.feed || ''), pageSize: 15, go: (r) => App.withQ(ctx, { d: 'batch:' + r.id }) })}</div>`;
+      return head(page) + kp + lay + tbl + (page.notes ? `<div class="card prose" style="margin-top:16px">${live(page.notes)}</div>` : '') + codeBlock(page.codeTitle || 'Load logic', page.code);
+    },
+  };
+  App.drawers.batch = (id) => {
+    let b = null; for (const F of Object.values(E.load().ops.feeds || {})) { b = F.batches.find((x) => x.id === id) || b; }
+    if (!b) return '<p>File not found.</p>';
+    return `<h2 class="mono">${esc(b.file)}</h2><p>${U.badge(b.status)}</p><dl class="kv"><dt>Arrived</dt><dd>${esc(b.arrived)}</dd><dt>Covers</dt><dd>${esc(b.period)}</dd><dt>Rows</dt><dd>${E.fmt.num(b.rows)}</dd><dt>Expected</dt><dd>${b.expected ? E.fmt.num(b.expected[0]) + ' to ' + E.fmt.num(b.expected[1]) : '–'}</dd><dt>Duplicates</dt><dd>${E.fmt.num(b.duplicates || 0)}</dd><dt>Schema change</dt><dd>${esc(b.drift || 'none')}</dd></dl><div class="prose"><p>${live(b.note || 'Loaded normally.')}</p></div>`;
+  };
+
+  /* access: who can see what, and the tests that prove it. KIT.access = { tool, desc, code,
+       roles: [{ role, who, scope }], tests: [{ user, role, expect, metric, period?, filter, status: 'pass'|'fail', note }] } */
+  T.access = {
+    render(page) {
+      const A = K().access; if (!A) return head(page) + '<div class="card">No access model in this kit (KIT.access).</div>';
+      const pass = A.tests.filter((t) => t.status === 'pass').length;
+      const kp = `<div class="grid g3">${kpiBox('Roles', A.roles.length)}${kpiBox('Access tests passing', `${pass} of ${A.tests.length}`, pass === A.tests.length ? 'good-ink' : 'warn-ink')}${kpiBox('Enforced in', `<span style="font-size:18px">${esc(A.tool || '–')}</span>`)}</div>`;
+      const rc = [{ k: 'role', label: 'Role', fmt: (r) => `<span class="mono">${esc(r.role)}</span>` }, { k: 'who', label: 'Who has it' }, { k: 'scope', label: 'What it can see or do' }];
+      const tc = [{ k: 'user', label: 'Test user', fmt: (r) => `<span class="mono">${esc(r.user)}</span>` }, { k: 'expect', label: 'Should see' }, { k: 'v', label: 'Actually sees', num: true, fmt: (r) => (r.metric ? E.metricFmt(r.metric, r.v) : '–') }, { k: 'status', label: 'Result', fmt: (r) => U.badge(r.status) }, { k: 'note', label: 'Why', fmt: (r) => live(r.note || '') }];
+      const tests = A.tests.map((t) => Object.assign({}, t, { v: t.metric ? E.metric(t.metric, Object.assign({ months: E.periodMonths(t.period || 'L12') }, t.filter || {})) : null }));
+      return head(page) + (A.desc ? `<div class="card prose"><p>${live(A.desc)}</p></div>` : '') + `<div style="margin-top:16px">${kp}</div><div class="card" style="margin-top:16px"><h3>Roles</h3><div class="sub">Defined in code, reviewed in pull requests</div>${U.table(rc, A.roles, { id: 'roles', pageSize: 20 })}</div><div class="card" style="margin-top:16px"><h3>Access tests</h3><div class="sub">Each test signs in as a user and checks what they can see, using the same figures as the answer key</div>${U.table(tc, tests, { id: 'acctests', pageSize: 20 })}</div>` + codeBlock('Policy code', A.code);
+    },
+  };
+
+  /* release: CI checks on every change and promotion through environments.
+     ops.releases = { environments: [{ id, name, version, updated, note }], changes: [{ id, title, author, opened, status: 'merged'|'blocked'|'open',
+       checks: [{ name, status, detail }], promoted: { test, prod } }] }, page option workflow: '<CI file text>' */
+  T.release = {
+    render(page, ctx) {
+      const R = E.load().ops.releases; if (!R) return head(page) + '<div class="card">No release history in this kit (ops.releases).</div>';
+      const env = `<div class="grid g${Math.min(4, R.environments.length)}">${R.environments.map((e) => `<div class="card kpi"><div class="l">${esc(e.name)}</div><div class="v" style="font-size:20px">${esc(e.version)}</div><div class="d"><span>${esc(e.updated || '')}${e.note ? ' · ' + esc(e.note) : ''}</span></div></div>`).join('')}</div>`;
+      const st = (c) => (c.checks.some((x) => x.status === 'fail') ? 'fail' : 'pass');
+      const cols = [{ k: 'id', label: 'Change', fmt: (r) => `<span class="mono">${esc(r.id)}</span>` }, { k: 'title', label: 'What it changes' }, { k: 'author', label: 'Author' }, { k: 'opened', label: 'Opened' }, { k: 'checks', label: 'Checks', fmt: (r) => U.badge(st(r), `${r.checks.filter((x) => x.status === 'pass').length} of ${r.checks.length} pass`) }, { k: 'status', label: 'Status', fmt: (r) => U.badge(r.status === 'merged' ? 'success' : r.status === 'blocked' ? 'failed' : 'info', r.status) }, { k: 'promoted', label: 'In production', fmt: (r) => esc((r.promoted && r.promoted.prod) || '–') }];
+      return head(page) + env + `<div class="card" style="margin-top:16px"><h3>Changes</h3><div class="sub">Every change runs the same checks before it can merge. Click one for the check results.</div>${U.table(cols, R.changes, { id: 'changes', pageSize: 15, go: (r) => App.withQ(ctx, { d: 'change:' + r.id }) })}</div>` + (page.notes ? `<div class="card prose" style="margin-top:16px">${live(page.notes)}</div>` : '') + codeBlock(page.workflowTitle || 'CI workflow', page.workflow);
+    },
+  };
+  App.drawers.change = (id) => {
+    const c = ((E.load().ops.releases || {}).changes || []).find((x) => x.id === id); if (!c) return '<p>Change not found.</p>';
+    return `<h2>${esc(c.id)}: ${esc(c.title)}</h2><p class="muted">${esc(c.author)} · opened ${esc(c.opened)} · ${esc(c.status)}</p><div class="stack" style="margin-top:12px">${c.checks.map((x) => `<div class="alert ${x.status === 'fail' ? 'crit' : 'ok'}"><div class="ic">${x.status === 'fail' ? '✕' : '✓'}</div><div><b>${esc(x.name)}</b><span>${live(x.detail || '')}</span></div></div>`).join('')}</div><dl class="kv" style="margin-top:14px"><dt>In test</dt><dd>${esc((c.promoted && c.promoted.test) || '–')}</dd><dt>In production</dt><dd>${esc((c.promoted && c.promoted.prod) || '–')}</dd></dl>`;
+  };
+
+  /* tuning: before-and-after query performance. KIT.tuning = [{ id, title, problem, lesson, unit,
+       before: { label, sql, scanned: n | (D) => n, note }, after: { ... } }]   scanned = rows read (or bytes, set unit) */
+  T.tuning = {
+    render(page) {
+      const TU = K().tuning || []; if (!TU.length) return head(page) + '<div class="card">No tuning cases in this kit (KIT.tuning).</div>';
+      const D = E.load(), val = (x) => (typeof x === 'function' ? x(D, E) : x);
+      return head(page) + `<div class="stack" style="gap:16px">${TU.map((t) => {
+        const b = val(t.before.scanned), a = val(t.after.scanned), unit = t.unit || 'rows read';
+        const bars = U.hbars([{ label: t.before.label || 'Before', value: b, color: 'var(--warn)', text: E.fmt.num(b) }, { label: t.after.label || 'After', value: a, color: 'var(--s1)', text: E.fmt.num(a) }], { fmt: E.fmt.num });
+        return `<div class="card"><h3>${esc(t.title)} <span class="sp"></span><span class="pill">${b && a ? (b / a).toFixed(b / a >= 10 ? 0 : 1) + '× fewer ' + esc(unit) : ''}</span></h3><div class="prose"><p>${live(t.problem)}</p></div>${bars}<div class="grid g2" style="margin-top:12px"><div><b>${esc(t.before.label || 'Before')}</b><pre class="sql">${esc(t.before.sql)}</pre>${t.before.note ? `<p class="muted">${esc(t.before.note)}</p>` : ''}</div><div><b>${esc(t.after.label || 'After')}</b><pre class="sql">${esc(t.after.sql)}</pre>${t.after.note ? `<p class="muted">${esc(t.after.note)}</p>` : ''}</div></div>${t.lesson ? `<div class="prose"><p><b>Lesson:</b> ${live(t.lesson)}</p></div>` : ''}</div>`;
+      }).join('')}</div>`;
+    },
+  };
+
   // ---------- learn, glossary, quiz ----------
   T.learn = {
     render(page) {
@@ -1422,6 +1492,10 @@ button.alert.ok .ic { background: var(--good-wash); color: var(--good-ink); } bu
     lineage: 'Where every table and report gets its data. Click a box to trace it upstream and downstream.',
     semantic: 'The model behind the dashboards: tables, relationships and every measure with its formula.',
     model: 'A predictive model built on the same data, with how well it performs.',
+    feeds: 'The files that arrive each day: how many rows, whether they look normal, and what each layer kept or removed.',
+    access: 'Who can see what, written as code, and the tests that sign in as each user to prove it.',
+    release: 'How a change reaches production: the checks every change must pass, and what is running in each environment.',
+    tuning: 'Slow queries made fast: what each version reads, side by side.',
     explorer: 'The tables themselves, with a column dictionary. This is the data your real build loads.',
     metrics: 'Every number defined once: formula, basis and the trap to avoid.',
     checks: 'The checks that prove the data hangs together, and the answer key your real build must match.',

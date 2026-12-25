@@ -8,6 +8,9 @@
  * Writes, next to the preview folder:
  *   data/<table>.csv            one file per generated table (what the reference build loads)
  *   data/ops_*.csv              pipeline runs, data quality results, lineage
+ *   data/<dir>/<file>.csv       incoming batch files, if the generator returns `feeds` (capability modules:
+ *                               incremental loading, monitoring, schema drift). Written exactly as the generator
+ *                               made them, planted problems included.
  *   expected-totals.json        the answer key: figures the reference build must reproduce
  * Then re-reads every CSV and checks it against the generator. Exit code 1 if any check fails.
  * The export never invents numbers: it only loads js/engine/core.js and the kit's own files. */
@@ -45,9 +48,9 @@ const cell = (v) => {
   const s = String(v);
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
-function writeCsv(name, rows) {
+function writeCsv(name, rows, cols) {
   if (!rows.length) return 0;
-  const cols = Object.keys(rows[0]);
+  cols = cols || Object.keys(rows[0]);
   const lines = [cols.join(',')];
   for (const r of rows) lines.push(cols.map((c) => cell(r[c])).join(','));
   fs.writeFileSync(path.join(DATA, name + '.csv'), lines.join('\n') + '\n', 'utf8');
@@ -84,7 +87,12 @@ if (!noCsv) {
     writeCsv('ops_lineage_nodes', O.lineage.nodes.map((n) => ({ node_id: n.id, name: n.name, layer: n.layer, kind: n.kind || '', table: n.table || '' })));
     writeCsv('ops_lineage_edges', O.lineage.edges.map(([a, b]) => ({ source_node: a, target_node: b })));
   }
-  console.log('  ops_*.csv                    pipeline runs, quality results, lineage\n');
+  console.log('  ops_*.csv                    pipeline runs, quality results, lineage');
+  for (const fd of D.feeds || []) {
+    fs.mkdirSync(path.join(DATA, fd.dir), { recursive: true });
+    for (const f of fd.files) console.log(`  ${(fd.dir + '/' + f.name + '.csv').padEnd(28)} ${E.fmt.num(writeCsv(path.join(fd.dir, f.name), f.rows, f.columns)).padStart(9)} rows`);
+  }
+  console.log('');
 }
 
 // ---------- answer key ----------

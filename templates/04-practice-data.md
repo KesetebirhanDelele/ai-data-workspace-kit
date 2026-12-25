@@ -33,6 +33,14 @@
 | Issue | Where | Expected count | What the student should learn |
 |---|---|---|---|
 
+## Capability module problems
+
+<!-- Only if modules are on. One row per module: the planted problem and its exact size, and the check that proves it is there.
+     M3, M4, M7 and M8 share the incoming-files feed: list each file, what it covers, and what is planted in it. -->
+
+| Module | Planted problem | Exact size | Check |
+|---|---|---|---|
+
 ## Realism ranges
 
 <!-- Ranges a knowledgeable person would expect. These become checks in kit.js; the export fails if the data falls outside them. -->

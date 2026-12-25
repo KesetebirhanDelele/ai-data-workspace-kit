@@ -29,6 +29,13 @@
 
 <!-- Paste the output of: node tools/compare-totals.js -->
 
+## Capability modules
+
+<!-- Only if modules are on. One row per module, from my-kit/build/checks.json. Say whether it ran in the cloud stack or the local route. -->
+
+| Module | What was built | Proof | Expected | Actual | Pass | Route |
+|---|---|---|---|---|---|---|
+
 ## Decisions and differences from the preview
 
 <!-- Anything built differently from how the preview shows it, and why. -->

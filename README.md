@@ -48,6 +48,8 @@ You can work through it with Claude Code (recommended) or another AI assistant t
 | [tools/](tools/) | Scripts: `check-workspace.js` (is my workspace ready), `export-kit.js` (practice data, checks, answer key), `check-preview.js` (every preview page renders), `bundle-preview.js` (one-file preview), `compare-totals.js` (does my build match the answer key) |
 | [examples/health-insurance/](examples/health-insurance/) | A complete worked example (a fictional health plan): a 51-page preview console, Power BI model and report |
 | [examples/retail-demo/](examples/retail-demo/) | The local reference build for the demo preview: SQL warehouse in DuckDB that reproduces the answer key |
+| [modules/](modules/) | Capability modules for engineering roles (access control, CI/CD and environments, bronze/silver/gold layers, incremental loading, history tracking, query tuning, monitoring, source changes). Switched on by the job description |
+| [examples/data-engineer-demo/](examples/data-engineer-demo/) | A complete test kit for a data platform engineer with all eight modules: preview, warehouse build, CI workflow, and a proof for each module |
 | [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Rules the AI assistant follows in this workspace |
 | [docs/](docs/) | Design decisions and the handover note for course owners |
 
