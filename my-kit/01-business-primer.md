@@ -18,7 +18,7 @@ It has 90 staff and 14 active clients: 6 government, 4 non-profit and 4 commerci
 | Media management fee | Clients that buy advertising through Larkfield, often a percentage of media spend | As the ads run |
 | Media budgets | Clients give Larkfield money to spend on ads for them | Usually **not** Larkfield's income: most of it passes through to the ad platforms |
 
-The last row matters most to you. Media spend last year was [figure after stage 4]. That is the clients' money, not Larkfield's sales. Never add it to fees and call the total "revenue".
+The last row matters most to you. Media spend was $11.79M from October 2025 to September 2026. That is the clients' money, not Larkfield's sales. Never add it to fees and call the total "revenue".
 
 ## Where the money goes
 

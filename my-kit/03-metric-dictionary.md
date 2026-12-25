@@ -8,6 +8,8 @@ Fifteen metrics for Larkfield Communications Group (an invented agency). Each id
 2. **State the period, the source and the population.** A number without them is not finished.
 3. **Remove duplicate rows first.** A file loaded twice inflates every total.
 
+Figures come from the kit's data generator. Most are also in the answer key, `expected-totals.json`. The three that are not (cost per click, and the all-channel cost per 1,000 impressions and conversion rate) were also recounted in the database.
+
 GA4 means Google Analytics 4, the tool that measures website visits.
 
 ## Summary
@@ -37,7 +39,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date the ad ran, not the invoice date. All paid campaigns, after duplicates are removed.
 - **Grain it is valid at:** Can be added across days, campaigns, channels and clients.
 - **Owner:** Media director, with finance
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $11.79M, October 2025 to September 2026
 - **Trap:** Finance may report by invoice date, so its monthly total can differ from yours. Fees mixed into spend also raise the total.
 - **How to check it:** Spend by channel must add up to the total. The total must match the ad platforms, with any later credits listed.
 
@@ -48,7 +50,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Both sides must stop at the same date. In a part-finished month, count only the share of the plan for the days that have passed.
 - **Grain it is valid at:** Campaign, client or channel. Add both sides first, then divide.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 98.3%, October 2025 to September 2026
 - **Trap:** Comparing spend to date with the **full** budget makes every active campaign look underspent. A total near 100% can also hide one campaign far over and another far under.
 - **How to check it:** List every campaign below 90% or above 110%. These limits are starting points; confirm them with your manager.
 
@@ -59,7 +61,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date the ad was shown. Paid ads only. Counts ads served, whether or not a person noticed them.
 - **Grain it is valid at:** Can be added across days, campaigns and channels.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 966,573,755, October 2025 to September 2026
 - **Trap:** Impressions are not people. "1 million impressions" may be far fewer people who saw the ad several times each.
 - **How to check it:** Never lower than clicks for the same campaign and day.
 
@@ -70,7 +72,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Same dates and campaigns on both sides. Paid only.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not add or average.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $12.20 for all channels; $15.89 for online video, October 2025 to September 2026
 - **Trap:** A low cost is not always good. Cheap ads may reach the wrong people. Video normally costs more than display, so a change in channel mix moves the total even when no price has changed.
 - **How to check it:** Compare within one channel, against the same month last year.
 
@@ -81,7 +83,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date of the click. Paid only. Link clicks only.
 - **Grain it is valid at:** Can be added across days, campaigns and channels.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 7,134,519, October 2025 to September 2026
 - **Trap:** Some platforms also report "all clicks", which includes likes, comments and profile clicks. Using it inflates the number.
 - **How to check it:** Compare with GA4 sessions from the same campaign. Sessions are usually a little lower. A large gap may mean a slow page, accidental clicks or missing link tags.
 
@@ -92,7 +94,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Same dates and campaigns on both sides. Paid only.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not average.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 0.74%, October 2025 to September 2026
 - **Trap:** Search ads get far higher rates than display ads, because the person is already looking. The total can fall just because more money moved to display or video.
 - **How to check it:** Compare within a channel. The result must be between 0% and 100%.
 
@@ -103,7 +105,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Same dates and campaigns on both sides. Paid only.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not average.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $1.65, October 2025 to September 2026
 - **Trap:** Awareness and video campaigns are not bought for clicks. Judging them on cost per click makes good campaigns look bad.
 - **How to check it:** `cpc` must equal `cpm` / (1000 × `ctr`) for the same campaigns and dates.
 
@@ -114,7 +116,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date of the action. GA4 is the official source for all channels. Credit goes to the campaign that brought that visit. Only actions on the client's approved list count.
 - **Grain it is valid at:** Can be added across days, campaigns and channels.
 - **Owner:** Director of analytics
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 79,533, October 2025 to September 2026. The ad platforms claimed 103,284; see the trap.
 - **Trap:** Each ad platform also reports conversions, using its own rules. Two platforms can both claim the same sign-up, so **adding platform numbers together double counts**. Some platforms also count people who saw an ad and never clicked. Visits with missing link tags cause the opposite problem: GA4 cannot credit the campaign.
 - **How to check it:** Compare GA4 with platform-reported conversions by channel each month. Expect a gap; investigate when its size changes suddenly.
 
@@ -125,7 +127,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** GA4 on both sides. Paid traffic only.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not average.
 - **Owner:** Director of analytics
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 1.6% for all paid campaigns; 5.2% for paid search, October 2025 to September 2026
 - **Trap:** Ad platforms usually divide by **clicks**, not visits. The two rates differ even when both are correct. Dividing paid conversions by **all** website visits is a real error and makes the rate too low.
 - **How to check it:** The bottom number must be smaller than `web_sessions`, which counts all traffic.
 
@@ -136,7 +138,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Only campaigns whose goal is a conversion. Awareness campaigns are left out of **both** sides.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not average.
 - **Owner:** Director of analytics
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $94.89, October 2025 to September 2026. Dividing all spend by all conversions would give $148.27; see the trap.
 - **Trap:** Dividing **all** media spend by **all** conversions gives a different, higher number, because it includes awareness campaigns that were never meant to convert. Also, a newsletter sign-up and a sales lead are not worth the same, so do not rank clients by this number.
 - **How to check it:** Spend used here must be lower than total `media_spend`. State which campaigns are included.
 
@@ -147,7 +149,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** Commercial clients only, because only they give conversions a dollar value. GA4 value, by date of the action.
 - **Grain it is valid at:** Any level inside commercial clients, if you divide the totals.
 - **Owner:** Director of analytics
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 3.87, October 2025 to September 2026, commercial clients only
 - **Trap:** Including government or non-profit spend adds cost with no value, so the result looks far worse. Also, this is not profit: it ignores product costs and agency fees. The value of a sales lead is often an estimate from the client.
 - **How to check it:** Filter to one government client. The answer should be blank, not zero.
 
@@ -158,7 +160,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date of the visit. GA4. All traffic: paid, organic, email and direct.
 - **Grain it is valid at:** Can be added across days, sites and traffic sources.
 - **Owner:** Web lead
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 11,483,084, October 2025 to September 2026
 - **Trap:** Sessions are not people. Never add up daily **users** to get monthly users, because the same person is counted again each day. Visitors who refuse tracking may be missing, so GA4 can count too few.
 - **How to check it:** Sessions by traffic source must add up to the total. Watch the share with no known source; a jump often means broken link tags.
 
@@ -169,7 +171,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** GA4, all traffic, by date of the visit. By default GA4 counts a visit as engaged if it lasts longer than 10 seconds, has a key event, or has at least two page views.
 - **Grain it is valid at:** Any level, if you divide the totals. Do not average.
 - **Owner:** Web lead
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 56.9%, October 2025 to September 2026
 - **Trap:** The 10-second limit can be changed in the settings, so two client sites may not be comparable. This is also not the same as social engagement rate.
 - **How to check it:** Engaged sessions can never exceed sessions. Engagement rate plus bounce rate equals 100% in GA4.
 
@@ -180,7 +182,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date the post was **published**, with all its activity counted up to the data's as-of date. Organic social posts and YouTube videos only; paid ads are left out.
 - **Grain it is valid at:** Any level, if you divide the totals. Compare platforms with care.
 - **Owner:** Social media manager
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 3.2%, October 2025 to September 2026
 - **Trap:** Many tools divide by **followers** or **reach** instead of impressions, which gives a very different rate. Platforms also use different names and rules for "impressions" and "views". Posts from the last few days are still collecting activity.
 - **How to check it:** State the bottom number every time. Leave out posts less than 7 days old when you compare posts with each other.
 
@@ -191,7 +193,7 @@ GA4 means Google Analytics 4, the tool that measures website visits.
 - **Basis:** The date the ad ran. Paid video ads only, including ads on YouTube.
 - **Grain it is valid at:** Any level, if you divide the totals. Compare ads of similar length.
 - **Owner:** Media director
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 54.2%, October 2025 to September 2026
 - **Trap:** Shorter videos and videos that cannot be skipped almost always score higher. That does not make them better. A "view" is also not a completion: platforms count a view after different lengths of time.
 - **How to check it:** Completions can never exceed starts. Split the results by video length and by skippable or not, where the data allows.
 

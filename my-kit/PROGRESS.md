@@ -6,7 +6,8 @@
 | 3 Primer, playbook, metric dictionary | done | 2026-12-24 | 15 metrics defined. Figures stay as placeholders until stage 7. |
 | 4 Practice data | done | 2026-12-24 | Nine tables exported. All checks pass; planted issues at exact counts; 15 of 15 figures matched in DuckDB. |
 | 5 Interactive preview | done (waves 1 and 2) | 2026-12-24 | 19 pages, 19-step tour. All pages and data checks pass. Not published. |
-| 6 Reference build | done, waiting for review | 2026-12-24 | Database, five-question memo, lead model and Excel check pass; 15 of 15 figures match. Power BI model matches too, with three report pages. Not published. |
+| 6 Reference build | done | 2026-12-24 | Database, five-question memo, lead model and Excel check pass; 15 of 15 figures match. Power BI model matches too, with three report pages. Not published. |
+| 7 Verification checklist | ready for the student to tick and sign | 2026-12-24 | Evidence filled in; figures added to parts 1 and 3. 15 of 15 match in the database, Excel and Power BI. |
 
 ## Decisions
 - 2026-12-24: student accepted all four defaults: lead as data analyst; Power BI for the dashboard; DuckDB on this computer; client mix of 6 government, 4 non-profit, 4 commercial.
@@ -15,4 +16,5 @@
 
 ## Open items
 - Workspace check: no FAIL. Node.js 20 works for the kit, but some tool connections (for example Tableau) need 22 or later. Python 3.14 works for the kit; dbt may need 3.12.
-- Stage 7 next: verification checklist, and fill the figure placeholders in the metric dictionary.
+- Student: tick and sign `07-verification-checklist.md`.
+- Before sharing on GitHub: replace the folder path in the Power BI `DataFolder` setting, and decide whether the pasted job posting should be public.

@@ -47,7 +47,7 @@ The Excel check adds up the CSV files itself. It does not use the database, so a
 Run these from the repository folder, in PowerShell.
 
 1. Create the practice data: `node tools/export-kit.js`
-2. Run everything: `.venv\Scripts\python my-kit\build\run_all.py` (about 15 seconds)
+2. Close `tie-out.xlsx` if it is open in Excel; the run cannot replace an open file. Then run everything: `.venv\Scripts\python my-kit\build\run_all.py` (about 25 seconds)
 3. Read `my-kit/build/findings-memo.md` and `my-kit/build/model-card.md`.
 4. Open `my-kit/build/tie-out.xlsx` in Excel. Cell A3 should say "15 of 15 figures agree".
 
