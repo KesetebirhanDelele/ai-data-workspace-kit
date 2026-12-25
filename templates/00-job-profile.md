@@ -31,16 +31,18 @@
 
 ## Stack
 
-| Layer | Tool | Named or inferred | Local fallback |
-|---|---|---|---|
-| Ingestion | | | CSV export from the generator |
-| Warehouse or storage | | | DuckDB |
-| Transformation | | | dbt-duckdb or plain SQL |
-| Orchestration | | | Python script run in order |
-| Dashboards | | | The interactive preview |
-| Data science | | | Python notebook |
-| Cloud platform | | | none |
-| Version control | | | Git and GitHub |
+| Layer | Tool | Named or inferred | Kit guide | Local fallback |
+|---|---|---|---|---|
+| Ingestion | | | | CSV export from the generator |
+| Warehouse or storage | | | | DuckDB |
+| Transformation | | | | dbt-duckdb or plain SQL |
+| Orchestration | | | | Python script run in order |
+| Dashboards | | | | The interactive preview |
+| Data science | | | | Python notebook |
+| Cloud platform | | | | none |
+| Version control | | | | Git and GitHub |
+
+<!-- Kit guide: "yes" if stacks/ has a guide for this tool. Otherwise "no: new untested guide", and follow "When the job asks for something the kit does not cover" in BUILD-KIT.md. -->
 
 <!-- "Named" = the job description says it. "Inferred" = you chose it because the job description implies it; say why in one line below. -->
 

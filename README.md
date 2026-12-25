@@ -53,6 +53,23 @@ You can work through it with Claude Code (recommended) or another AI assistant t
 | [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Rules the AI assistant follows in this workspace |
 | [docs/](docs/) | Design decisions and the handover note for course owners |
 
+## When a job asks for something the kit does not cover
+
+No kit can list every tool or duty, so gaps are expected. When a job description asks for a real tool or task that the kit
+has no guide or page for, the assistant does not drop it and does not pretend it was tested. It:
+
+1. shows the gap to the student at the first stage;
+2. uses the nearest thing the kit already has: the right layer's guide pattern and free local fallback for a tool, or the
+   closest page type or capability module for a duty;
+3. writes a new tool guide from the vendor's official documentation, marked **untested**;
+4. keeps the role's normal build. A data scientist whose data lives in Amazon Redshift still builds a notebook and a model;
+   only where the data comes from changes, and it can run on the free local database until there is an AWS account;
+5. lists anything that cannot be practised safely or for free (for example a paid production deployment) as out of scope,
+   with the reason.
+
+The full rule, with the Redshift example worked through, is in [BUILD-KIT.md](BUILD-KIT.md) under "When the job asks for
+something the kit does not cover".
+
 ## Ground rules
 
 - **Synthetic data only.** Never put real organisation data, real people or customer, patient or resident records into this workspace.

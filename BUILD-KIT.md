@@ -16,6 +16,7 @@
 6. **Secrets.** Never ask for, print or store passwords, keys or tokens. Sign-ins happen in the tool's own browser window or CLI. Credentials live only in a local `.env` (already ignored by Git) or the tool's own config.
 7. **Two ways in, one build.** The kit starts from a job description (`job-description/JOB_DESCRIPTION.md`, written to `my-kit/00-job-profile.md`) or from a short prompt (`job-description/PROJECT_PROMPT.md`, written to `my-kit/00-project-brief.md`). From stage 2 on, "the profile" means whichever of the two files stage 1 wrote, and a project brief's features count as duties `D1`, `D2`, ...
 8. **Resuming.** If `my-kit/PROGRESS.md` exists, read it first and continue from the first stage not marked done. Do not redo finished stages unless the student asks.
+9. **Gaps are normal.** No kit can list every tool or duty. When the job asks for something real that the kit has no guide, page type or module for, follow "When the job asks for something the kit does not cover" below. Never drop it silently, and never present it as tested.
 
 `my-kit/PROGRESS.md` format:
 
@@ -30,6 +31,44 @@
 ## Open items
 - ...
 ```
+
+## When the job asks for something the kit does not cover
+
+Job descriptions name tools and duties this kit has never seen, and unusual pairings of the two. A gap is not a reason to drop
+a requirement or to stop. Handle it the same way every time:
+
+1. **Name the gap in stage 1.** In the profile's stack table write the tool with "named, no kit guide" (or the duty with
+   "no page type or module"). The student must see every gap before saying "continue".
+2. **Sort it by kind, and use the nearest thing the kit already has:**
+
+   | Kind of gap | Example | What to do |
+   |---|---|---|
+   | A tool with no guide | Amazon Redshift, Databricks, Looker, SSIS | Find its layer (warehouse, transformation, orchestration, dashboards, data science). Write `my-kit/stacks/<tool>.md` from the vendor's official documentation with `stacks/_TEMPLATE.md`, marked **untested**. Offer the cloud route if the student has an account; otherwise use that layer's local fallback (`stacks/README.md`). |
+   | A duty with no page type or module | "Build a feature store", "Run A/B test readouts", "Manage a data catalogue" | Use the closest existing page type (`dashboard`, `explorer`, `lineage`, `model`, `checks`, `learn`) and, if a capability module is close, its pattern. If nothing fits, cover the duty in the playbook and the reference build only, and say so in the preview plan. Do not change `preview-template/`; note the missing page type under Open items in `PROGRESS.md` for the course owner. |
+   | An unusual pairing | A data scientist whose data lives in Redshift | The role family decides **what** is built; the tool only decides **where the data lives and how it is reached**. Keep the role family's normal build and change only the affected layer. |
+   | Something that cannot be practised safely or for free | Production deployment on a paid service, real customer data, an on-premises system | Build everything up to that point on the local route, write the remaining steps as an untested runbook, and list the item under **Out of scope** with the reason and what to ask the employer. |
+
+3. **Keep it portable.** Write code so the missing tool can be swapped in later with the fewest changes: plain SQL in one
+   folder, the connection in one place, no vendor-only features unless the job asks for them. List the dialect or feature
+   differences in `06-reference-build.md` under "Decisions and differences".
+4. **Label it everywhere.** The guide, the build steps and the checklist line say **untested** until a step has actually run
+   in this session. The answer key still has to match on whichever route was used.
+5. **Leave it better for the next student.** If a new guide worked, tell the student it can be copied into `stacks/` for
+   the course (`stacks/README.md` lists the tools still without a guide).
+
+**Worked example: a data scientist role that needs Amazon Redshift.** The job says "build churn models on customer data in
+Amazon Redshift and deploy them with SageMaker".
+
+- **Role family:** `data-scientist`, as normal: notebook, `model` preview page, model card, and the answer key for the
+  features and scores.
+- **Redshift (no guide):** layer = warehouse. Write `my-kit/stacks/redshift.md` from AWS's documentation, marked untested,
+  including the connection test. Check the current free trial terms on AWS's own pages, and let the student create the
+  account and sign in. Without an account, use the local route: the same tables in DuckDB. The notebook reads its data with
+  SQL through one connection setting, so moving to Redshift later changes only that setting. Note any SQL that differs.
+- **SageMaker deployment (no guide, no module):** closest family is `ml-engineer`. The reference build saves the trained
+  model and a scoring script that runs locally. The deployment steps go in an untested runbook. The playbook explains who
+  deploys and how models are monitored. Deployment itself is listed under Out of scope unless the student has an account.
+- **The profile** shows both gaps, the route chosen for each, and what is tested and what is not.
 
 ---
 
@@ -48,7 +87,7 @@
    - **Seniority** and what it implies (junior: executes and checks; senior: designs, owns, mentors).
    - **Sector** (commercial, public or non-profit), **industry or service area and operating model**, and the fictional organisation (name, size, what it sells or delivers, to whom, how success is judged).
    - **Duties**: every responsibility in the job description as a numbered line `D1`, `D2`, ... These numbers drive the preview pages and the reference build.
-   - **Stack table**, one row per layer: ingestion, storage or warehouse, transformation, orchestration, dashboards, data science, cloud platform, version control. For each: the tool, whether it was **named** in the job description or **inferred**, and the local fallback (see `stacks/README.md`).
+   - **Stack table**, one row per layer: ingestion, storage or warehouse, transformation, orchestration, dashboards, data science, cloud platform, version control. For each: the tool, whether it was **named** in the job description or **inferred**, whether `stacks/` has a guide for it (if not, see "When the job asks for something the kit does not cover"), and the local fallback (see `stacks/README.md`).
    - **Business entities** (orders, claims, shipments, patients, ...) and **candidate metrics** (8 to 15).
    - **Out of scope**: duties the kit will not cover, and why.
    - **Capability modules** (`modules/README.md`): for each of M1 to M8, switch it on if the job description or prompt uses one of its trigger words, and record the words that triggered it. A data-engineer or analytics-engineer kit with "production" in the job usually needs M2, M3 and M7 even if they are not named; say so as an assumption. List the modules in the profile's "Capability modules" table; the student can add or remove any.

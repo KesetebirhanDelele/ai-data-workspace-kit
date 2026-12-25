@@ -52,16 +52,18 @@
 
 ## Stack
 
-| Layer | Tool | Asked or assumed | Local fallback |
-|---|---|---|---|
-| Ingestion | | | CSV export from the generator |
-| Warehouse or storage | | | DuckDB |
-| Transformation | | | dbt-duckdb or plain SQL |
-| Orchestration | | | Python script run in order |
-| Dashboards | | | The interactive preview |
-| Data science | | | Python notebook |
-| Cloud platform | | | none |
-| Version control | | | Git and GitHub |
+| Layer | Tool | Asked or assumed | Kit guide | Local fallback |
+|---|---|---|---|---|
+| Ingestion | | | | CSV export from the generator |
+| Warehouse or storage | | | | DuckDB |
+| Transformation | | | | dbt-duckdb or plain SQL |
+| Orchestration | | | | Python script run in order |
+| Dashboards | | | | The interactive preview |
+| Data science | | | | Python notebook |
+| Cloud platform | | | | none |
+| Version control | | | | Git and GitHub |
+
+<!-- Kit guide: "yes" if stacks/ has a guide for this tool. Otherwise "no: new untested guide", and follow "When the job asks for something the kit does not cover" in BUILD-KIT.md. -->
 
 **Why assumed tools were chosen:** <!-- one line each; prefer the tool's usual companions (Power BI with Fabric or SQL
      Server; Tableau with Snowflake; Looker with BigQuery) and the free local route when nothing points elsewhere -->
