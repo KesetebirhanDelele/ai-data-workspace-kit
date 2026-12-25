@@ -51,6 +51,7 @@
    - **Stack table**, one row per layer: ingestion, storage or warehouse, transformation, orchestration, dashboards, data science, cloud platform, version control. For each: the tool, whether it was **named** in the job description or **inferred**, and the local fallback (see `stacks/README.md`).
    - **Business entities** (orders, claims, shipments, patients, ...) and **candidate metrics** (8 to 15).
    - **Out of scope**: duties the kit will not cover, and why.
+   - **Capability modules** (`modules/README.md`): for each of M1 to M8, switch it on if the job description or prompt uses one of its trigger words, and record the words that triggered it. A data-engineer or analytics-engineer kit with "production" in the job usually needs M2, M3 and M7 even if they are not named; say so as an assumption. List the modules in the profile's "Capability modules" table; the student can add or remove any.
 
 4. **Prompt mode: draft first.** Read `job-description/PROJECT_PROMPT.md` (the prompt, "Must have" and "My notes"). Do **not** interview the student first. Fill `templates/00-project-brief.md` into `my-kit/00-project-brief.md` straight away, complete, marked `DRAFT v1`:
    - Wherever the prompt is silent, pick the most common professional answer and record it in **What I assumed**. Mark every feature, tool and metric as **asked** or **assumed**.
@@ -85,6 +86,7 @@
 - `templates/03-metric-dictionary.md` → `my-kit/03-metric-dictionary.md`
 
 Rules:
+- For every capability module switched on in stage 1, add its playbook entry (see "In the playbook" in each `modules/M*.md`).
 - Write for this role family and seniority. An engineer's playbook covers failed loads, on-call and cost; an analyst's covers stakeholder questions and month-end reporting; a data scientist's covers model monitoring and experiment reviews.
 - Each metric gets an **id** in `snake_case` (for example `net_revenue`). The same id is used in the generator, the preview and the reference build. Every metric has a definition, formula, **basis** (which date, which population) and at least one **trap** where one exists.
 - Leave figures out for now (write "see the preview" or `[figure after stage 4]`). They are added in stage 7 from the answer key.
@@ -104,6 +106,7 @@ Rules:
    - Every fact row has `month` (`YYYY-MM`). Dimension columns shared across facts use the same names so filters work.
    - Keep volumes browser-friendly: up to about 250,000 rows in the largest table.
    - Checks must include: identities (parts add to totals), referential integrity, date logic, and the realism ranges.
+   - **Capability modules:** plant each module's problem (see "Planted problem" in `modules/M*.md`) and add a check that proves it is there with its exact size. M3, M4, M7 and M8 share one feed of incoming files: return them from `KIT.build()` as `feeds` so `tools/export-kit.js` writes them to `my-kit/data/incoming/`, and describe them in `ops.feeds` for the preview. Add answer-key figures that only a working module reproduces (for example a total that is wrong if late rows are missed, a figure "as was" and "as is" for M5, what a restricted user sees for M1).
 4. Run `node tools/export-kit.js`. Every check must PASS and the planted issues must show exactly their expected counts. If not, fix the generator (not the checks) and run again.
 
 **Student:** Open `my-kit/data/` and look at a few rows of each CSV file. Do they look like the business? Are the key figures in `my-kit/expected-totals.json` believable for an organisation of this size?
@@ -116,6 +119,7 @@ Rules:
 1. Plan the pages in `my-kit/05-preview-plan.md` using `templates/05-preview-plan.md`:
    - **Always:** overview, metric dictionary, data explorer, verification, learning pages (how the organisation works, role, "when numbers disagree"), glossary, quiz.
    - **Semantic model page** whenever the kit has a warehouse, marts or a dashboard: the tables (facts and dimensions), relationships and every measure with its formula in the stack's language (DAX for Power BI and Fabric, SQL or dbt metrics for Snowflake, BigQuery and DuckDB, LookML for Looker, calculated fields for Tableau), each with a plain description. Fill `KIT.semantic`.
+   - **Capability modules:** one page or section per module switched on: `access` (M1), `release` (M2), `feeds` (M3, M4, M7, M8), `tuning` (M6), and a note or learn section for M5. Name the lineage layers Bronze, Silver and Gold when M3 is on.
    - **Guided tour:** fill `KIT.tour` with 10 to 20 steps that walk through the system once, in the order a new hire would meet it, and end at the reading pages and quiz.
    - **By role family** (see the table in `templates/05-preview-plan.md`): for example pipeline monitor, data quality and lineage for engineers; dashboards for analysts and BI; model pages for data scientists.
    - **One page or page group per duty** `D1`, `D2`, ... that the preview can show. Map every duty to a page or mark it "not in the preview" with the reason.
@@ -134,6 +138,18 @@ Rules:
 
 **Do:** Build the real thing in the student's stack (or the local route), so it reproduces the answer key. Write code under `my-kit/build/` and document it in `my-kit/06-reference-build.md` using `templates/06-reference-build.md`.
 
+**Before writing any code, make sure Git will save `my-kit/build/`.** The repository's `.gitignore` has a general `build/` rule (meant for Python packaging), which hides this folder. Run `git check-ignore -v my-kit/build/build.py`; if it prints a rule, ask the student, then add these lines to the end of `.gitignore` so the code is saved but what a run produces is not:
+
+```
+!my-kit/build/
+my-kit/build/out/
+my-kit/build/warehouse/
+my-kit/build/*.xlsx
+my-kit/build/*.log
+```
+
+Run the same check again: it must print nothing. Record the change in `my-kit/PROGRESS.md` under Decisions.
+
 What to build, by role family (build the primary family's column; add the secondary family's core item if there is one):
 
 | Role family | Must build | Proves |
@@ -144,6 +160,8 @@ What to build, by role family (build the primary family's column; add the second
 | bi-developer | A semantic model (tables, relationships, measures) and the report pages from the preview, in the dashboard tool | Every measure reproduces the answer key |
 | data-scientist | A notebook: load, explore, features, a baseline model, evaluation on a properly held-out set; a model card | The data checks pass; the model beats a simple baseline; the evaluation avoids leakage |
 | ml-engineer | The data scientist's model as a scheduled scoring job with input checks, saved model versions and monitoring | Scores are reproducible and monitored |
+
+**Capability modules:** for every module switched on, also build its "Build requirement" and record its "Proof" (see `modules/M*.md`), in the student's stack where the guide is tested and on the local route otherwise. Write every proof to `my-kit/build/checks.json` (`[{ "module": "M4", "check": "...", "expected": ..., "actual": ..., "pass": true }]`) and summarise it in `my-kit/06-reference-build.md`. A complete worked example with all eight modules is `examples/data-engineer-demo/build/`.
 
 Rules:
 - Load the CSV files from `my-kit/data/`. Do not regenerate data in the warehouse.
@@ -161,6 +179,7 @@ Rules:
 - The answer-key comparison (paste the `compare-totals.js` result).
 - Tie-outs: totals that must agree between layers or reports, and the result of each.
 - The planted issues: how each was found in the build, and what should be done about it.
+- One line per capability module: its proof from `my-kit/build/checks.json`, and what the student checked by hand.
 - The "before anyone else sees this" checklist, specific to this role and stack.
 - Then go back to parts 1 to 3 and replace every `[figure after stage 4]` with the value from `my-kit/expected-totals.json`.
 

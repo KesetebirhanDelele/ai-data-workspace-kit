@@ -31,7 +31,7 @@ meta: { product, company, brandLetter, industry, role, roleFamily, stack: { Laye
 
 ### `KIT.build()` (generator.js)
 
-Returns `{ tables, ops }`.
+Returns `{ tables, ops, feeds? }`.
 
 - `tables`: `{ table_name: [ {column: value, ...}, ... ] }`. Fact rows must have `month` (`'YYYY-MM'`): the period filter uses it. A column used as a filter (`channel`, `region`, ...) must have the same name in every table that has it.
 - Randomness only from `ENGINE.rng(KIT.meta.seed)` (`r()`, `r.int(a, b)`, `r.pick(list)`, `r.chance(p)`, `r.weighted([[value, weight], ...])`, `r.normal()`). Never `Math.random()` or the current date. Same seed, same data.
@@ -40,6 +40,9 @@ Returns `{ tables, ops }`.
   - `stages: [{ id, name, tool, desc, quality? }]` and `runs: [{ id, start: 'YYYY-MM-DDTHH:MM:SS', trigger, status: 'success'|'warning'|'failed', durationSec, rows, stages: [{ id, status, sec, rows, msg }], log: [[time, 'INFO'|'WARN'|'ERROR', message]] }]` (newest first), `schedule`: for the `pipeline` page.
   - `lineage: { nodes: [{ id, name, layer, kind, desc, table?, sql?, owner? }], edges: [[fromId, toId], ...] }`: for the `lineage` page.
   - `models: { id: { name, target, desc, threshold, features: [{ name, importance, note? }], scores: [{ p, y }], notes? } }`: for the `model` page. `scores` is a held-out test set: `p` the predicted probability, `y` 1 or 0.
+  - `feeds: { id: { name, table, key, watermark, desc, layers: [{ layer, table, rows, note }], batches: [{ id, file, arrived, period, rows, expected: [lo, hi], duplicates, drift: 'from → to' | null, status: 'success'|'warning'|'failed', note }] } }`: for the `feeds` page and its file panel (capability modules M3, M4, M7, M8).
+  - `releases: { environments: [{ id, name, version, updated, note }], changes: [{ id, title, author, opened, status: 'merged'|'blocked'|'open', checks: [{ name, status: 'pass'|'fail', detail }], promoted: { test, prod } }] }`: for the `release` page and its change panel (M2). `detail` may hold live placeholders.
+- `feeds` (optional, top level of the return value): `[{ dir: 'incoming', files: [{ name, rows, columns? }] }]`. `tools/export-kit.js` writes each file to `data/<dir>/<name>.csv`, in `columns` order if given. Use it for raw source files the build must load one by one (M4, M8).
 
 ### `KIT.dims`
 
@@ -87,6 +90,10 @@ metric_id: { label, fmt: 'money'|'usd'|'usd2'|'pct'|'num'|'dec', good: 'up'|'dow
 | `metrics` | `metrics?: [ids]` | Metric dictionary; click for definition, basis, trap and monthly history |
 | `checks` | none | Integrity checks and the answer key |
 | `semantic` | none (reads `KIT.semantic`) | The model behind the warehouse or dashboard: star diagram, measures with formulas and descriptions, tables, relationships |
+| `feeds` | `feed: '<id in ops.feeds>'`, `notes?`, `code?`, `codeTitle?` | Files received with arrival, rows, expected range, duplicates, schema changes and status; rows by layer; click a file for its story |
+| `access` | none (reads `KIT.access`) | Roles, and access tests per test user: what they should see, what they actually see (a live metric), pass or fail |
+| `release` | `workflow?` (the CI file text), `workflowTitle?`, `notes?` | Environments and their versions; every change with its checks; click a change for each check's result |
+| `tuning` | none (reads `KIT.tuning`) | Before-and-after cases: rows read, the two queries, and the lesson |
 | `learn` | `sections: [ids in learn.sections]` | Reading pages |
 | `glossary` | none | Searchable glossary |
 | `quiz` | none | Interactive quiz with explanations |
@@ -105,6 +112,26 @@ semantic: {
 ```
 
 Each measure points at a metric, so its description, basis, trap and live value come from `KIT.metrics`; only the formula is written here, in the stack's language (DAX, SQL, dbt metric YAML, LookML, Tableau calculated field). Required whenever the kit has a warehouse, marts or a dashboard.
+
+### `KIT.access` (for the `access` page, capability module M1)
+
+```
+access: { tool, desc, code?,
+  roles: [{ role, who, scope }],
+  tests: [{ user, role, expect, metric?, period?, filter?, status: 'pass'|'fail', note }] }
+```
+
+A test with `metric` shows the live value that user would see (`filter` applied). Keep one failing test for the rejected
+policy, so the page shows why it was rejected.
+
+### `KIT.tuning` (for the `tuning` page, capability module M6)
+
+```
+tuning: [{ id, title, problem, lesson, unit?: 'rows read',
+  before: { label, sql, scanned: <number> | (D, E) => number, note? }, after: { ...same } }]
+```
+
+`scanned` is calculated from the practice data where possible, so the build can measure the same number with its profiler.
 
 ### `KIT.tour` (guided tour, optional)
 

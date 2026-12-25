@@ -15,6 +15,7 @@ One guide per tool. The build file (stage 2) picks the guides that match the job
 | Transformation | dbt | [dbt.md](dbt.md) | Untested in this kit | dbt Core is free |
 | Dashboards | Power BI | [power-bi.md](power-bi.md) | Tested Nov 2026 (model built through the MCP server) | Power BI Desktop is free (Windows) |
 | Dashboards | Tableau | [tableau.md](tableau.md) | Untested | Tableau Public (free, publishes publicly) |
+| CI/CD | GitHub Actions | [github-actions.md](github-actions.md) | Commands tested Dec 2026; not yet run on GitHub | Free for public repositories; monthly minutes for private |
 | Data science | Python notebooks | [python-notebooks.md](python-notebooks.md) | Untested in this kit | Free |
 
 **No guide yet** (the assistant writes one into `my-kit/stacks/` from official documentation and marks it untested): Databricks, Amazon Redshift, Azure Synapse, SQL Server and SSIS, Airflow, Dagster, Fivetran, Airbyte, Looker, Qlik, Dataform, Terraform. Add good ones back to this folder for the next student.

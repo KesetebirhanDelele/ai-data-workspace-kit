@@ -1,0 +1,34 @@
+# CI for the data platform (M2). Copy to .github/workflows/kit-checks.yml in your repository to switch it on.
+# Runs on every pull request and on every push to main: exports the practice data, builds the TEST environment,
+# runs the data tests, module proofs, access tests and the answer-key comparison. Any failure fails the check,
+# and branch protection on main then blocks the merge. No secrets are needed for the local route.
+name: kit-checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install DuckDB
+        run: pip install duckdb
+      - name: Export the practice data and check it
+        run: node tools/export-kit.js examples/data-engineer-demo/preview
+      - name: Build the test environment and run every check
+        run: python examples/data-engineer-demo/build/build.py --env test
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-build-results
+          path: examples/data-engineer-demo/build/out/test/

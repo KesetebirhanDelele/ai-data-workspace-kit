@@ -11,6 +11,8 @@ Also required:
 - **Semantic model** (`semantic` page) whenever the kit has a warehouse, marts or a dashboard: tables, relationships and every measure with its formula in the stack's language (DAX for Power BI and Fabric, SQL or dbt metrics for Snowflake, BigQuery and DuckDB, LookML for Looker, calculated fields for Tableau) and a plain description.
 - **Guided tour** (`KIT.tour`): 10 to 20 steps that walk through the system once, in the order a new hire would meet it, ending at the reading pages and the quiz. If it is left out, the engine builds a simple one-stop-per-page tour.
 
+Capability modules (when on): `access` (M1), `release` (M2), `feeds` (M3, M4, M7, M8), `tuning` (M6), a note or learn section (M5). With M3 on, name the lineage layers Bronze, Silver and Gold.
+
 ## Pages by role family
 
 | Role family | Core pages (page type) |

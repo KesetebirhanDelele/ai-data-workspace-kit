@@ -1,0 +1,26 @@
+{
+  "feed": "wms_returns",
+  "description": "Returns files from the warehouse management system (WMS): one file per month, sent at 23:00 on the last day of the month.",
+  "owner": "Warehouse systems team",
+  "key": "return_id",
+  "columns": {
+    "return_id": "VARCHAR",
+    "line_id": "VARCHAR",
+    "order_id": "VARCHAR",
+    "return_date": "DATE",
+    "qty": "INTEGER",
+    "refund_amount": "DECIMAL(12,2)",
+    "reason": "VARCHAR"
+  },
+  "approved_renames": [
+    {
+      "from": "refund_amt",
+      "to": "refund_amount",
+      "approved_on": "2026-09-01",
+      "change": "PR-48",
+      "note": "WMS release 7.2 renamed the column. Confirmed with the warehouse systems team; same meaning, same units."
+    }
+  ],
+  "volume": { "lookback_months": 3, "min_ratio": 0.6, "max_ratio": 1.4 },
+  "freshness": { "due": "23:00 on the last day of the month", "grace_hours": 2 }
+}

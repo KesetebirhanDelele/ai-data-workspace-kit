@@ -12,6 +12,7 @@ A student brings a job description for any data role, in a company, a government
 2. **The student journey:** `README.md`, then `setup/SETUP.md` (10 steps, each with a check).
 3. **The build file:** `BUILD-KIT.md` (8 stages, each with "what the student checks").
 4. **The mature example:** `examples/health-insurance/console-health/index.html` (51 pages, the project the kit was designed from).
+5. **For engineering roles:** `examples/data-engineer-demo/README.md`. A data platform engineer kit with all eight capability modules (access control, CI/CD and environments, layers, incremental loading, history, tuning, monitoring, source changes), each with a proof.
 
 ## What is proven
 
@@ -19,10 +20,13 @@ A student brings a job description for any data role, in a company, a government
 - All 17 demo pages render without errors in an automated browser check; the interactive parts, including the full guided tour, worked in automated runs.
 - **The answer-key idea works.** A separate SQL warehouse, built only from the exported CSV files, reproduced all 13 answer-key figures exactly. This is what lets a student check their own build.
 - The Power BI and Fabric route worked on the health insurance example (November 2026).
+- **A full run on a new job description worked.** A marketing and communications data analyst kit went through all 8 stages: a 19-page preview, and 15 of 15 answer-key figures matched in the database, in Excel and in Power BI. Its checklist is waiting for the student's signature.
+- **Engineering modules work on the local route.** The data platform engineer test kit passes 28 of 28 build checks with 20 of 20 figures matching; a deliberately wrong change is caught by the checks and refused for production.
 
 ## What is not proven yet
 
-- **Nobody has yet run the build file from start to finish on a new job description.** This is the next test and the main risk: the AI may need clearer instructions at some stages.
+- **Only the kit's author has run the build file from start to finish** (the marketing pilot). A run by a student or instructor who did not write it is the next test.
+- The CI workflow has not run on GitHub itself, and no module has been run on a cloud stack (Snowflake, Fabric, BigQuery).
 - **Prompt mode** (starting from a short prompt instead of a job description) is written but has not been run by a student yet.
 - The Snowflake, BigQuery, Tableau, dbt and notebook guides follow vendor documentation but are marked **untested**.
 - Not tried on macOS or with GitHub Copilot.

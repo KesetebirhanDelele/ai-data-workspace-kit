@@ -30,6 +30,12 @@
 | Issue | How the build caught it | What should happen next | Owner |
 |---|---|---|---|
 
+## 4b. Capability modules
+
+<!-- One line per module that is on: the proof, the result, and what you checked by hand. -->
+
+- [ ] 
+
 ## 5. Before anyone else sees this
 
 <!-- Specific to the role and stack. Examples below; replace them with the right ones. -->

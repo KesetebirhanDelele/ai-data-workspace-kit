@@ -245,3 +245,10 @@ service-account*.json
 # Local warehouses built by reference builds
 *.duckdb
 *.duckdb.wal
+
+# Worked-example builds live in build/ folders. The Python "build/" rule above is for
+# packaging output, so keep these code folders and ignore only what a run produces.
+!examples/*/build/
+examples/*/build/out/
+examples/*/build/warehouse/
+examples/data-engineer-demo/data/

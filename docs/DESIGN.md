@@ -26,6 +26,7 @@ An addendum to a data analytics course (SQL, Power BI or Tableau, SSIS or Fabric
 | 11 | **Fictional organisation (company, agency or non-profit), real sector, synthetic data only, no secrets in chat** | Privacy and safety; also avoids claiming knowledge of a real employer's figures |
 | 12 | **Tool guides are labelled tested or untested** | Tools change every few months; students must know which steps were proven |
 | 13 | **Two ways in: a job description (default) or a short prompt.** Prompt mode drafts a complete brief first, lists every assumption, and asks only 3 to 5 questions that change the build; both feed the same stages | A job description ties the kit to a real job; a prompt suits a student or instructor who wants one deliverable quickly. Students react better to a draft than to a blank questionnaire, and the assumptions table keeps the AI's guesses visible |
+| 14 | **Engineering skills come as eight optional capability modules** (`modules/M1` to `M8`), switched on by words in the job description. Each module has a planted problem in the practice data, a preview page, a build requirement per tool, and a proof written to `build/checks.json` | Platform work (access control, CI/CD, layers, incremental loads, history, tuning, monitoring, schema changes) is what engineering jobs ask for, but it only shows when something goes wrong. Planting the problem makes the build prove it handles it; optional modules keep analyst kits small |
 
 ## What was tested for version 1
 
@@ -37,10 +38,13 @@ An addendum to a data analytics course (SQL, Power BI or Tableau, SSIS or Fabric
 | Local reference build | `examples/retail-demo/local-build/build.py` (DuckDB 2.0.1) + `compare-totals.js` | 13 of 13 figures match |
 | Health insurance example | `node powerbi/export-csv.js` in the kit | 13 checks pass |
 | Workspace check | `node tools/check-workspace.js` | Runs; see handover note |
+| Full student-style run (marketing analyst pilot) | All 8 stages of `BUILD-KIT.md` on a new job description (December 2026) | 19-page preview; 15 of 15 figures match in DuckDB, Excel and Power BI; checklist waiting for the student's signature |
+| Capability modules M1 to M8 | `examples/data-engineer-demo` (DuckDB 2.0.1): export, build, promote, page check, tour | 14 of 14 data checks; 28 of 28 build checks; 20 of 20 figures; a bad change blocked; 20 pages and 15 tour steps pass |
 
 ## Not yet tested
 
-- A full student run of `BUILD-KIT.md` on a new job description (the most important next test).
+- A full run of `BUILD-KIT.md` by a student other than the kit's author, and a run in prompt mode.
+- The CI workflow on GitHub itself (its commands were run locally), and every module on a cloud stack.
 - Snowflake, BigQuery, Tableau, dbt and notebook guides (no accounts used).
 - macOS.
 - GitHub Copilot following `AGENTS.md` (Claude Code reads it through `CLAUDE.md`).

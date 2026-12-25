@@ -1,0 +1,224 @@
+{
+  "kit": {
+    "company": "Brightline Outfitters",
+    "role": "Data Platform Engineer",
+    "seed": 20260930,
+    "asOf": "2026-09-30",
+    "generatedBy": "tools/export-kit.js"
+  },
+  "note": "Figures the reference build must reproduce. Compare to \"value\"; \"shown\" is the rounded display.",
+  "rowCounts": {
+    "dim_product": 240,
+    "dim_store": 6,
+    "dim_store_history": 7,
+    "dim_customer": 14000,
+    "fact_order_line": 102204,
+    "fact_return": 8577
+  },
+  "figures": [
+    {
+      "label": "Net sales",
+      "metric": "net_sales",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 7041886.42,
+      "shown": "$7.04M"
+    },
+    {
+      "label": "Net sales",
+      "metric": "net_sales",
+      "period": "Sep 2026",
+      "firstMonth": "2026-09",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 540732.57,
+      "shown": "$541K"
+    },
+    {
+      "label": "Refunds processed",
+      "metric": "refunds_processed",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 654933.28,
+      "shown": "$655K"
+    },
+    {
+      "label": "Net revenue",
+      "metric": "net_revenue",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 6386953.14,
+      "shown": "$6.39M"
+    },
+    {
+      "label": "Gross margin",
+      "metric": "gross_margin",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 2802389.94,
+      "shown": "$2.80M"
+    },
+    {
+      "label": "Gross margin %",
+      "metric": "gm_pct",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.4388,
+      "shown": "43.9%"
+    },
+    {
+      "label": "Orders",
+      "metric": "orders",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 33789,
+      "shown": "33,789"
+    },
+    {
+      "label": "Units sold",
+      "metric": "units",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 64267,
+      "shown": "64,267"
+    },
+    {
+      "label": "Average order value",
+      "metric": "aov",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 208.4077,
+      "shown": "$208.41"
+    },
+    {
+      "label": "Return rate (mature months)",
+      "metric": "return_rate",
+      "period": "Oct 24 to Sep 25",
+      "firstMonth": "2024-10",
+      "lastMonth": "2025-09",
+      "filter": null,
+      "value": 0.0927,
+      "shown": "9.3%"
+    },
+    {
+      "label": "Active customers",
+      "metric": "customers",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 12322,
+      "shown": "12,322"
+    },
+    {
+      "label": "Net sales",
+      "metric": "net_sales",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": {
+        "channel": "Web"
+      },
+      "value": 3340521.04,
+      "shown": "$3.34M"
+    },
+    {
+      "label": "Net sales",
+      "metric": "net_sales",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": {
+        "category": "Jackets"
+      },
+      "value": 2144745.42,
+      "shown": "$2.14M"
+    },
+    {
+      "label": "Refunds processed (latest file)",
+      "metric": "refunds_processed",
+      "period": "Sep 2026",
+      "firstMonth": "2026-09",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 47155.55,
+      "shown": "$47K"
+    },
+    {
+      "label": "Refunds processed, June (short file + late file)",
+      "metric": "refunds_processed",
+      "period": "Jun 2026",
+      "firstMonth": "2026-06",
+      "lastMonth": "2026-06",
+      "filter": null,
+      "value": 55161.02,
+      "shown": "$55K"
+    },
+    {
+      "label": "Refunds processed, August (renamed column)",
+      "metric": "refunds_processed",
+      "period": "Aug 2026",
+      "firstMonth": "2026-08",
+      "lastMonth": "2026-08",
+      "filter": null,
+      "value": 53591.8,
+      "shown": "$54K"
+    },
+    {
+      "label": "Mountain store sales (as was)",
+      "metric": "store_sales_mountain_as_was",
+      "period": "Oct 24 to Sep 25",
+      "firstMonth": "2024-10",
+      "lastMonth": "2025-09",
+      "filter": null,
+      "value": 1369920.83,
+      "shown": "$1.37M"
+    },
+    {
+      "label": "Mountain store sales (as is)",
+      "metric": "store_sales_mountain_as_is",
+      "period": "Oct 24 to Sep 25",
+      "firstMonth": "2024-10",
+      "lastMonth": "2025-09",
+      "filter": null,
+      "value": 1628531.19,
+      "shown": "$1.63M"
+    },
+    {
+      "label": "What the Mountain store manager sees",
+      "metric": "store_sales_mountain_as_is",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 1772513.53,
+      "shown": "$1.77M"
+    },
+    {
+      "label": "Refunds a naive incremental load would miss",
+      "metric": "refunds_missed_naive",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 112443.33,
+      "shown": "$112K"
+    }
+  ]
+}

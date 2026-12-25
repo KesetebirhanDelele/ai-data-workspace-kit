@@ -75,6 +75,22 @@
 | Id | Metric | Why it matters | Asked or assumed |
 |---|---|---|---|
 
+## Capability modules
+
+<!-- See modules/README.md. One row per module M1 to M8. "On" only if the job (or prompt) calls for it; quote the words that
+     triggered it, or write "assumed" with the reason. -->
+
+| Module | On or off | Triggered by |
+|---|---|---|
+| M1 Access control | | |
+| M2 CI/CD and environments | | |
+| M3 Medallion architecture | | |
+| M4 Incremental loading and refresh | | |
+| M5 History tracking (SCD type 2) | | |
+| M6 Query tuning | | |
+| M7 Monitoring and alerts | | |
+| M8 Source changes (schema drift) | | |
+
 ## What I assumed
 
 <!-- Every decision the prompt did not settle, in one table, most important first. The student reads this first. -->
