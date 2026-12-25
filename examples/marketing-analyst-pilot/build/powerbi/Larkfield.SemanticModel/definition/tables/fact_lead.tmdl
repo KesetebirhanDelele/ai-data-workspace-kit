@@ -1,0 +1,146 @@
+/// Sales leads for commercial clients. One row per lead.
+table fact_lead
+	lineageTag: a55633d0-f6b0-49b8-b52f-3db085ea1f5b
+
+	/// Media spend on commercial clients' campaigns with a conversion goal. The bottom number in return on ad spend.
+	measure 'Commercial conversion spend' =
+			CALCULATE (
+			  [Media spend],
+			  KEEPFILTERS ( dim_campaign[objective] = "Conversion" ),
+			  KEEPFILTERS ( dim_client[client_type] = "Commercial" )
+			)
+		formatString: $#,##0
+		displayFolder: Commercial
+		lineageTag: 763ad3db-e3c8-42b1-90d8-9462b869739f
+
+	/// Dollar value of conversions from commercial clients' campaigns with a conversion goal. The top number in return on ad spend.
+	measure 'Paid conversion value' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  CALCULATE (
+			    SUM ( fact_web_daily[conversion_value] ),
+			    KEEPFILTERS ( dim_campaign[objective] = "Conversion" ),
+			    KEEPFILTERS ( dim_client[client_type] = "Commercial" )
+			  )
+			)
+		formatString: $#,##0
+		displayFolder: Commercial
+		lineageTag: 7f4f97b8-05d0-46ea-94e3-dd36ba71bcd0
+
+	/// Leads recorded in the CRM (customer relationship management system) for commercial clients.
+	measure 'Sales leads' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  COUNTROWS ( fact_lead )
+			)
+		formatString: #,##0
+		displayFolder: Commercial
+		lineageTag: 60c6a1e3-3cce-4002-bc66-13f3b6dfa59c
+
+	/// Of the leads with a final answer, the share that sales accepted.
+	measure 'Qualified share of leads' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_lead ), KEEPFILTERS ( fact_lead[qualified] = "Yes" ) ),
+			    CALCULATE ( COUNTROWS ( fact_lead ), KEEPFILTERS ( fact_lead[qualified] <> "Pending" ) )
+			  )
+			)
+		formatString: 0.0%
+		displayFolder: Commercial
+		lineageTag: d893b8b8-3bc3-40b9-adb5-ea77e0d19eca
+
+	/// Media spend for each lead that sales accepted. Commercial campaigns with a conversion goal, on both sides, up to July 2026.
+	measure 'Cost per qualified lead' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  CALCULATE (
+			    DIVIDE (
+			      CALCULATE ( [Media spend], KEEPFILTERS ( dim_client[client_type] = "Commercial" ) ),
+			      CALCULATE ( COUNTROWS ( fact_lead ), KEEPFILTERS ( fact_lead[qualified] = "Yes" ) )
+			    ),
+			    KEEPFILTERS ( dim_campaign[objective] = "Conversion" ),
+			    KEEPFILTERS ( dim_date[date] <= DATE ( 2026, 7, 31 ) )
+			  )
+			)
+		formatString: $#,##0.00
+		displayFolder: Commercial
+		lineageTag: bf4201a0-151b-436e-889e-596d3091c77e
+
+	/// Day the lead arrived
+	column created_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f325494f-d134-4b8d-877b-463b077668b3
+		summarizeBy: none
+		sourceColumn: created_date
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: beaffe21-7870-47d1-897b-ff62b9c98c72
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Campaign
+	column campaign_id
+		dataType: string
+		isHidden
+		lineageTag: ab5acab1-dec6-428c-bfb1-5d973e2c65ef
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	/// Paid channel
+	column channel
+		dataType: string
+		isHidden
+		lineageTag: a07657c2-1bcb-432a-bead-e33864448cf7
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Small, Medium or Large
+	column company_size
+		dataType: string
+		lineageTag: 5892e8b2-7333-4c42-a647-8a4700f1c3f7
+		summarizeBy: none
+		sourceColumn: company_size
+
+	/// Form the person filled in
+	column form_type
+		dataType: string
+		lineageTag: b56ae591-5785-460f-a5b9-37bd21e85a38
+		summarizeBy: none
+		sourceColumn: form_type
+
+	/// Pages seen before the form
+	column pages_viewed
+		dataType: int64
+		lineageTag: 8b425d54-5cf0-4caf-88ae-79f871079ad2
+		summarizeBy: none
+		sourceColumn: pages_viewed
+
+	/// Yes or No
+	column returning_visitor
+		dataType: string
+		lineageTag: b8e88a76-5109-4fcc-9ce6-cbc6332d458a
+		summarizeBy: none
+		sourceColumn: returning_visitor
+
+	/// Yes, No or Pending (first 60 days)
+	column qualified
+		dataType: string
+		lineageTag: ef2caa85-9376-40a8-aa6d-7c17af6a08ad
+		summarizeBy: none
+		sourceColumn: qualified
+
+	partition fact_lead = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_lead.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"created_date", type date}, {"client_id", type text}, {"campaign_id", type text}, {"channel", type text}, {"company_size", type text}, {"form_type", type text}, {"pages_viewed", Int64.Type}, {"returning_visitor", type text}, {"qualified", type text}})
+				in
+				    Typed
+

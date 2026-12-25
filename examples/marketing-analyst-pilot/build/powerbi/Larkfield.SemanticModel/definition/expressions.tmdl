@@ -1,0 +1,6 @@
+/// Folder with the exported tables. make_powerbi.py fills in this computer's path; or set it in Power BI under Transform data, Edit parameters.
+expression DataFolder = "<YOUR-REPOSITORY-FOLDER>\examples\marketing-analyst-pilot\data\marts" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d5e5b7d4-f699-4cd1-8f59-d5e8ae34caf4
+
+	annotation PBI_ResultType = Text
+

@@ -38,7 +38,7 @@ An addendum to a data analytics course (SQL, Power BI or Tableau, SSIS or Fabric
 | Local reference build | `examples/retail-demo/local-build/build.py` (DuckDB 2.0.1) + `compare-totals.js` | 13 of 13 figures match |
 | Health insurance example | `node powerbi/export-csv.js` in the kit | 13 checks pass |
 | Workspace check | `node tools/check-workspace.js` | Runs; see handover note |
-| Full student-style run (marketing analyst pilot) | All 8 stages of `BUILD-KIT.md` on a new job description (December 2026) | 19-page preview; 15 of 15 figures match in DuckDB, Excel and Power BI; checklist waiting for the student's signature |
+| Full student-style run (marketing analyst pilot, `examples/marketing-analyst-pilot/`) | All 8 stages of `BUILD-KIT.md` on a new job description (December 2026) | 19-page preview; 15 of 15 figures match in DuckDB, Excel and Power BI; checklist waiting for the student's signature |
 | Capability modules M1 to M8 | `examples/data-engineer-demo` (DuckDB 2.0.1): export, build, promote, page check, tour | 14 of 14 data checks; 28 of 28 build checks; 20 of 20 figures; a bad change blocked; 20 pages and 15 tour steps pass |
 
 ## Not yet tested

@@ -1,0 +1,84 @@
+relationship fact_ad_daily_client_id
+	fromColumn: fact_ad_daily.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_web_daily_client_id
+	fromColumn: fact_web_daily.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_media_plan_client_id
+	fromColumn: fact_media_plan.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_media_invoice_client_id
+	fromColumn: fact_media_invoice.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_social_post_client_id
+	fromColumn: fact_social_post.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_lead_client_id
+	fromColumn: fact_lead.client_id
+	toColumn: dim_client.client_id
+
+relationship fact_ad_daily_date
+	fromColumn: fact_ad_daily.date
+	toColumn: dim_date.date
+
+relationship fact_web_daily_date
+	fromColumn: fact_web_daily.date
+	toColumn: dim_date.date
+
+relationship fact_media_plan_month_start
+	fromColumn: fact_media_plan.month_start
+	toColumn: dim_date.date
+
+relationship fact_media_invoice_month_start
+	fromColumn: fact_media_invoice.month_start
+	toColumn: dim_date.date
+
+relationship fact_social_post_publish_date
+	fromColumn: fact_social_post.publish_date
+	toColumn: dim_date.date
+
+relationship fact_lead_created_date
+	fromColumn: fact_lead.created_date
+	toColumn: dim_date.date
+
+relationship fact_ad_daily_campaign_id
+	fromColumn: fact_ad_daily.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship fact_web_daily_campaign_id
+	fromColumn: fact_web_daily.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship fact_media_plan_campaign_id
+	fromColumn: fact_media_plan.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship fact_lead_campaign_id
+	fromColumn: fact_lead.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship fact_ad_daily_channel
+	fromColumn: fact_ad_daily.channel
+	toColumn: dim_channel.channel
+
+relationship fact_web_daily_channel
+	fromColumn: fact_web_daily.channel
+	toColumn: dim_channel.channel
+
+relationship fact_media_plan_channel
+	fromColumn: fact_media_plan.channel
+	toColumn: dim_channel.channel
+
+relationship fact_media_invoice_channel
+	fromColumn: fact_media_invoice.channel
+	toColumn: dim_channel.channel
+
+relationship fact_lead_channel
+	fromColumn: fact_lead.channel
+	toColumn: dim_channel.channel
+

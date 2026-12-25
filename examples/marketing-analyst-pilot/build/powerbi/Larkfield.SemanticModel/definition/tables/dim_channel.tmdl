@@ -1,0 +1,28 @@
+/// One channel list shared by ads and website visits. One row per channel.
+table dim_channel
+	lineageTag: b876f4e9-98aa-4d1d-af97-081d97ee3498
+
+	/// Channel name
+	column channel
+		dataType: string
+		isKey
+		lineageTag: bcdee65d-2380-41e4-bde9-5a9bc4131800
+		summarizeBy: none
+		sourceColumn: channel
+
+	/// Paid, Not paid or Unknown
+	column channel_type
+		dataType: string
+		lineageTag: 716b9a13-2968-437a-8560-5febd644e487
+		summarizeBy: none
+		sourceColumn: channel_type
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_channel.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"channel", type text}, {"channel_type", type text}})
+				in
+				    Typed
+

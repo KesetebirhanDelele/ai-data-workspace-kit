@@ -1,0 +1,220 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "audience-ages",
+  "position": {
+    "x": 24,
+    "y": 248,
+    "z": 7000,
+    "width": 1100,
+    "height": 264,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "age_band"
+                }
+              },
+              "queryRef": "fact_ad_daily.age_band",
+              "nativeQueryRef": "age_band",
+              "displayName": "Age band"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Media spend"
+                }
+              },
+              "queryRef": "fact_ad_daily.Media spend",
+              "nativeQueryRef": "Media spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Ad impressions"
+                }
+              },
+              "queryRef": "fact_ad_daily.Ad impressions",
+              "nativeQueryRef": "Ad impressions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Cost per 1,000 impressions"
+                }
+              },
+              "queryRef": "fact_ad_daily.Cost per 1,000 impressions",
+              "nativeQueryRef": "Cost per 1,000 impressions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Click-through rate"
+                }
+              },
+              "queryRef": "fact_ad_daily.Click-through rate",
+              "nativeQueryRef": "Click-through rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Cost per click"
+                }
+              },
+              "queryRef": "fact_ad_daily.Cost per click",
+              "nativeQueryRef": "Cost per click"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Video completion rate"
+                }
+              },
+              "queryRef": "fact_ad_daily.Video completion rate",
+              "nativeQueryRef": "Video completion rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ad_daily.Click-through rate"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Age bands compared'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Heading3'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table comparing three age bands on six measures.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

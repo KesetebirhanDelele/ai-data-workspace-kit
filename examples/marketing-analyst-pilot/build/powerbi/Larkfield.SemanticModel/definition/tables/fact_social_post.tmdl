@@ -1,0 +1,128 @@
+/// Unpaid posts and YouTube videos. One row per post.
+table fact_social_post
+	lineageTag: a548ea7d-001f-4d7c-83b0-9948a1f866ac
+
+	/// Reactions, comments, shares and saves, added together.
+	measure 'Social engagements' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  SUMX (
+			    fact_social_post,
+			    fact_social_post[reactions] + fact_social_post[comments]
+			      + fact_social_post[shares] + fact_social_post[saves]
+			  )
+			)
+		formatString: #,##0
+		displayFolder: Social
+		lineageTag: 011a1c44-5d73-4b74-b4a5-44d7722ae5a1
+
+	/// Times unpaid posts and videos were shown.
+	measure 'Organic impressions' =
+			IF (
+			  NOT ISFILTERED ( fact_ad_daily[age_band] ),
+			  SUM ( fact_social_post[impressions] )
+			)
+		formatString: #,##0
+		displayFolder: Social
+		lineageTag: fcf1e406-2a5d-40fb-8679-ad9ef77a45bf
+
+	/// How often people reacted to unpaid posts and videos, compared with how often these were shown.
+	measure 'Social engagement rate' = DIVIDE ( [Social engagements], [Organic impressions] )
+		formatString: 0.0%
+		displayFolder: Social
+		lineageTag: 041c7851-b798-4680-8459-32ba7b5e10d5
+
+	/// Post number
+	column post_id
+		dataType: string
+		lineageTag: 10805b27-2952-4879-a5bd-fb755cc0ad44
+		summarizeBy: none
+		sourceColumn: post_id
+
+	/// Day published
+	column publish_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 5bcb90dd-521c-46af-93fb-53a07eaedbec
+		summarizeBy: none
+		sourceColumn: publish_date
+
+	/// Client
+	column client_id
+		dataType: string
+		isHidden
+		lineageTag: 18adbff0-6cdb-48c6-aa4d-96139fe9de2f
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Social platform
+	column platform
+		dataType: string
+		lineageTag: 28fa9ecf-7a5b-4db4-b03a-570c216b4ed4
+		summarizeBy: none
+		sourceColumn: platform
+
+	/// Image, Video, Link or Text
+	column format
+		dataType: string
+		lineageTag: b5759b5f-cc07-4d23-b4c4-cb9562f3f5ec
+		summarizeBy: none
+		sourceColumn: format
+
+	/// What the post is about
+	column topic
+		dataType: string
+		lineageTag: e3c2d3d7-9914-45de-b965-3227e399aa49
+		summarizeBy: none
+		sourceColumn: topic
+
+	/// Times shown
+	column impressions
+		dataType: int64
+		isHidden
+		lineageTag: f94f7d21-bb25-499a-9165-fc4b42f6bd4a
+		summarizeBy: none
+		sourceColumn: impressions
+
+	/// Likes and similar
+	column reactions
+		dataType: int64
+		isHidden
+		lineageTag: bbed5361-0ba4-40f0-ab2a-63e32d7a96c8
+		summarizeBy: none
+		sourceColumn: reactions
+
+	/// Comments
+	column comments
+		dataType: int64
+		isHidden
+		lineageTag: 5f412d9a-c018-44ec-ab75-279f0b9d90a8
+		summarizeBy: none
+		sourceColumn: comments
+
+	/// Shares
+	column shares
+		dataType: int64
+		isHidden
+		lineageTag: fe46889b-0515-43d1-aef1-fb73b445432a
+		summarizeBy: none
+		sourceColumn: shares
+
+	/// Saves
+	column saves
+		dataType: int64
+		isHidden
+		lineageTag: 3684198f-7f26-470e-86ca-cbb86f5ef886
+		summarizeBy: none
+		sourceColumn: saves
+
+	partition fact_social_post = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_social_post.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"post_id", type text}, {"publish_date", type date}, {"client_id", type text}, {"platform", type text}, {"format", type text}, {"topic", type text}, {"impressions", Int64.Type}, {"reactions", Int64.Type}, {"comments", Int64.Type}, {"shares", Int64.Type}, {"saves", Int64.Type}})
+				in
+				    Typed
+

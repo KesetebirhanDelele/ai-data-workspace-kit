@@ -252,3 +252,6 @@ service-account*.json
 examples/*/build/out/
 examples/*/build/warehouse/
 examples/data-engineer-demo/data/
+examples/marketing-analyst-pilot/data/
+examples/marketing-analyst-pilot/build/*.log
+examples/marketing-analyst-pilot/build/~$*

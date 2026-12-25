@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "audience-cards",
+  "position": {
+    "x": 24,
+    "y": 112,
+    "z": 6000,
+    "width": 1872,
+    "height": 120,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Media spend"
+                }
+              },
+              "queryRef": "fact_ad_daily.Media spend",
+              "nativeQueryRef": "Media spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Ad impressions"
+                }
+              },
+              "queryRef": "fact_ad_daily.Ad impressions",
+              "nativeQueryRef": "Ad impressions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Click-through rate"
+                }
+              },
+              "queryRef": "fact_ad_daily.Click-through rate",
+              "nativeQueryRef": "Click-through rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Cost per click"
+                }
+              },
+              "queryRef": "fact_ad_daily.Cost per click",
+              "nativeQueryRef": "Cost per click"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_ad_daily"
+                    }
+                  },
+                  "Property": "Video completion rate"
+                }
+              },
+              "queryRef": "fact_ad_daily.Video completion rate",
+              "nativeQueryRef": "Video completion rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ad_daily.Media spend"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_ad_daily.Click-through rate"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Five headline figures: media spend, ad impressions, click-through rate, cost per click and video completion rate.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

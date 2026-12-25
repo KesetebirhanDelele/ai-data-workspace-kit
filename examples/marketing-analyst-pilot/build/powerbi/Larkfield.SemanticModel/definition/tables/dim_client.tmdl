@@ -1,0 +1,50 @@
+/// The 14 clients. One row per client.
+table dim_client
+	lineageTag: 3024b630-9990-4b7a-bf27-e8b412cc760c
+
+	/// Client number
+	column client_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 9970927c-494b-43ea-98f0-711c48a4ea07
+		summarizeBy: none
+		sourceColumn: client_id
+
+	/// Invented name
+	column client_name
+		dataType: string
+		lineageTag: e4cc07aa-5cc6-490d-b00c-b909c64fd922
+		summarizeBy: none
+		sourceColumn: client_name
+
+	/// Government, Non-profit or Commercial
+	column client_type
+		dataType: string
+		lineageTag: c72051cb-bac2-4007-a3a2-e78e9954f83c
+		summarizeBy: none
+		sourceColumn: client_type
+
+	/// Subject area
+	column service_area
+		dataType: string
+		lineageTag: 1145ce1d-6929-4b40-ade5-daadfe61ef2f
+		summarizeBy: none
+		sourceColumn: service_area
+
+	/// Last month of the client's fiscal year
+	column fiscal_year_end
+		dataType: string
+		lineageTag: 3a57a8e3-caa1-4ba1-b6a1-7603896d35ea
+		summarizeBy: none
+		sourceColumn: fiscal_year_end
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_client.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"client_id", type text}, {"client_name", type text}, {"client_type", type text}, {"service_area", type text}, {"fiscal_year_end", type text}})
+				in
+				    Typed
+
