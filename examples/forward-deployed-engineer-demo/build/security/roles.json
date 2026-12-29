@@ -1,0 +1,17 @@
+{
+  "returns_assistant_read": {
+    "order_view": "select * from assistant.order_view",
+    "refund_history": "select * from assistant.refund_history",
+    "policy_lookup": "select * from assistant.policy_lookup",
+    "clean_message": "select * from assistant.clean_message"
+  },
+  "fde_support": {
+    "request": "select request_id, request_date, month, channel, category, version, assistant_decision, suggestion, why_person, final_decision, agreed_answer from mart.request",
+    "agent_run": "select * from clean.agent_run",
+    "agent_step": "select * from clean.agent_step"
+  },
+  "finance_read": {
+    "refund": "select * from mart.refund",
+    "refund_attempt": "select * from raw.fact_refund_attempt"
+  }
+}

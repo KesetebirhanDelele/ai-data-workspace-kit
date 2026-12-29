@@ -9,8 +9,8 @@ Everything in this example runs on the **local route**: free, on your own comput
 | Customer systems | Shopify, point of sale, warehouse system, help desk | Files from the data generator | Local tested; real untested ([guide](stacks/customer-systems.md)) |
 | Warehouse | Snowflake | DuckDB, a database in one file | Local tested; Snowflake untested ([guide](../../stacks/snowflake.md)) |
 | Transformation | SQL | SQL files run in order | Local tested |
-| Orchestration (running steps in order) | Python | A Python script | Python runs; the script comes in stage 6 |
-| AI model | A hosted large language model | Fixed rules and simulated answers | Built in stages 4 to 6; real untested ([guide](stacks/hosted-llm.md)) |
+| Orchestration (running steps in order) | Python | A Python script | Local tested ([build](06-reference-build.md)) |
+| AI model | A hosted large language model | Fixed rules and simulated answers | Local tested; real untested ([guide](stacks/hosted-llm.md)) |
 | Step records | OpenTelemetry | The same field names in a plain file | Local tested; real untested ([guide](stacks/opentelemetry.md)) |
 | Automatic checks | GitHub Actions | The same checks run by hand | Not run on GitHub ([guide](../../stacks/github-actions.md)) |
 | Dashboards | None named | The interactive preview | Browser tested |
@@ -43,4 +43,4 @@ Expected: `9 of 9 passed.` It uses a temporary folder, no network and no account
 | Browser can render pages | The preview can be checked |
 | Original examples unchanged | This example is a separate copy |
 
-These prove the tools work. They do not prove the assistant works: it has not been built yet.
+These prove the tools work. For proof of the assistant itself, see [06-reference-build.md](06-reference-build.md).

@@ -1,0 +1,15 @@
+{
+  "note": "Assumptions agreed in 04-practice-data.md. The console holds the same values in preview/js/kit/kit.js. If you change one, change both. A different version setting or staff cost makes the build's checks fail.",
+  "refund_limit": 100,
+  "staff_cost_per_minute": 0.55,
+  "pass_marks": { "accuracy_min": 0.85, "wrong_approval_max": 0.03, "wrong_rejection_max": 0.03 },
+  "full_use_months": ["2026-08", "2026-09"],
+  "versions": {
+    "v1.0": { "limit": 100, "min_confidence": 0.70, "duplicate_check": false, "missing_order_to_person": false, "policy_on_purchase_date": false, "sim_worn_missed": 0.45, "sim_defect_missed": 0.50, "sim_slip": 0.05 },
+    "v1.1": { "limit": 100, "min_confidence": 0.70, "duplicate_check": true, "missing_order_to_person": false, "policy_on_purchase_date": false, "sim_worn_missed": 0.35, "sim_defect_missed": 0.40, "sim_slip": 0.04 },
+    "v1.2": { "limit": 100, "min_confidence": 0.62, "duplicate_check": true, "missing_order_to_person": true, "policy_on_purchase_date": false, "sim_worn_missed": 0.12, "sim_defect_missed": 0.10, "sim_slip": 0.01 },
+    "v1.3": { "limit": 100, "min_confidence": 0.62, "duplicate_check": true, "missing_order_to_person": true, "policy_on_purchase_date": true, "sim_worn_missed": 0.12, "sim_defect_missed": 0.10, "sim_slip": 0.01 },
+    "v1.4": { "limit": 100, "min_confidence": 0.60, "duplicate_check": true, "missing_order_to_person": true, "policy_on_purchase_date": true, "sim_worn_missed": 0.05, "sim_defect_missed": 0.04, "sim_slip": 0.005 },
+    "v1.5": { "limit": 250, "min_confidence": 0.45, "duplicate_check": true, "missing_order_to_person": true, "policy_on_purchase_date": true, "sim_worn_missed": 0.05, "sim_defect_missed": 0.04, "sim_slip": 0.005 }
+  }
+}

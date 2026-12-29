@@ -7,7 +7,8 @@
 | 3 Primer, playbook, metric dictionary | done | 2026-12-29 | 13 metrics. Figures are added in stage 7. |
 | 4 Practice data | done | 2026-12-29 | 19 of 19 checks pass. 17 of 17 figures match a separate calculation. |
 | 5 Interactive preview | done | 2026-12-29 | 23 pages. All render. Needs a click-through by a person. |
-| 6 to 8 | not started | | |
+| 6 Reference build | done | 2026-12-29 | 46 of 46 checks pass. 17 of 17 figures match. Local route; no real AI model. |
+| 7 and 8 | not started | | |
 
 ## Decisions
 
@@ -20,6 +21,7 @@
 - 2026-12-29: work is on the branch `feature/fde-example`. The original examples stay unchanged, and `build/check_stack.py` tests that.
 - 2026-12-29: stages 4 and 5 were built in one go, at the reviewer's request, with one review at the end.
 - 2026-12-29: refund limit $100; pass marks 85%, 3% and 3%; staff cost $0.55 a minute; three policy versions. All are assumptions.
+- 2026-12-29: the console's Releases page now shows the real checks file from the build.
 
 ## Open items
 

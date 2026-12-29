@@ -1,0 +1,11 @@
+{
+  "feed": "orders",
+  "owner": "Brightline e-commerce team",
+  "key": "line_id",
+  "columns": ["line_id", "order_id", "order_date", "channel", "sku", "qty", "net_sales"],
+  "approved_renames": [
+    { "from": "ordered_at", "to": "order_date", "approved_on": "2026-09-09", "note": "The supplier confirmed the rename. Reviewed by Data & Analytics." }
+  ],
+  "due": "By 06:00 on the day after the orders",
+  "expected_rows": "40% to 180% of the average of the last 14 days"
+}
