@@ -4,8 +4,10 @@
 |---|---|---|---|
 | 1 Starting point | done | 2026-12-29 | Mode: job description (sample). Role: Forward Deployed Engineer. Modules M1, M2, M4, M5, M7 and M8 on. |
 | 2 Set up the stack | done | 2026-12-29 | Local route for every layer. 9 of 9 tests pass. Snowflake, a hosted model, OpenTelemetry and customer systems not connected. |
-| 3 Primer, playbook, metric dictionary | waiting for review | 2026-12-29 | 13 metrics. Figures are added in stage 7. |
-| 4 to 8 | not started | | |
+| 3 Primer, playbook, metric dictionary | done | 2026-12-29 | 13 metrics. Figures are added in stage 7. |
+| 4 Practice data | done | 2026-12-29 | 19 of 19 checks pass. 17 of 17 figures match a separate calculation. |
+| 5 Interactive preview | done | 2026-12-29 | 23 pages. All render. Needs a click-through by a person. |
+| 6 to 8 | not started | | |
 
 ## Decisions
 
@@ -16,10 +18,15 @@
 - 2026-12-29: the assistant pays only small, clear refunds. A person approves the rest.
 - 2026-12-29: new page types are allowed in this example's own copy of the preview only.
 - 2026-12-29: work is on the branch `feature/fde-example`. The original examples stay unchanged, and `build/check_stack.py` tests that.
+- 2026-12-29: stages 4 and 5 were built in one go, at the reviewer's request, with one review at the end.
+- 2026-12-29: refund limit $100; pass marks 85%, 3% and 3%; staff cost $0.55 a minute; three policy versions. All are assumptions.
 
 ## Open items
 
-- Set the refund limit, policy versions, pass marks and staff cost per minute in stage 4.
+- Confirm the settings above.
+- Figures in documents 01 and 03 are still placeholders. They are filled in stage 7.
+- For the course owner: decide whether the five new page types should move into the shared preview.
+- The example is not yet listed in the repository's shared README.
 - The three guides in `stacks/` are untested against real accounts.
 
 ## Postings read in full (2026-12-29)

@@ -1,0 +1,202 @@
+{
+  "kit": {
+    "company": "Tallgrove AI at Brightline Outfitters",
+    "role": "Forward Deployed Engineer",
+    "seed": 20260930,
+    "asOf": "2026-09-30",
+    "generatedBy": "tools/export-kit.js"
+  },
+  "note": "Figures the reference build must reproduce. Compare to \"value\"; \"shown\" is the rounded display.",
+  "rowCounts": {
+    "fact_return_request": 8337,
+    "fact_agent_run": 1520,
+    "fact_agent_step": 9104,
+    "fact_refund_attempt": 172,
+    "test_case": 240,
+    "test_result": 1440,
+    "dim_policy": 3,
+    "fact_return": 8577,
+    "fact_order_line": 102204,
+    "dim_product": 240,
+    "dim_store": 6,
+    "dim_customer": 14000
+  },
+  "figures": [
+    {
+      "label": "Return requests",
+      "metric": "return_requests",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 4451,
+      "shown": "4,451"
+    },
+    {
+      "label": "Return requests",
+      "metric": "return_requests",
+      "period": "Sep 2026",
+      "firstMonth": "2026-09",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 273,
+      "shown": "273"
+    },
+    {
+      "label": "Resolved without a person",
+      "metric": "auto_resolution_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.2937,
+      "shown": "29.4%"
+    },
+    {
+      "label": "Passed to a person",
+      "metric": "escalation_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.7063,
+      "shown": "70.6%"
+    },
+    {
+      "label": "Override rate",
+      "metric": "override_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.0524,
+      "shown": "5.2%"
+    },
+    {
+      "label": "Refunds overpaid",
+      "metric": "refund_overpaid",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 803.15,
+      "shown": "$803"
+    },
+    {
+      "label": "Staff minutes per request",
+      "metric": "handling_minutes",
+      "period": "Sep 2026",
+      "firstMonth": "2026-09",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 5.0233,
+      "shown": "5.02"
+    },
+    {
+      "label": "Staff minutes per request, a year earlier",
+      "metric": "handling_minutes",
+      "period": "Sep 2025",
+      "firstMonth": "2025-09",
+      "lastMonth": "2025-09",
+      "filter": null,
+      "value": 11.7957,
+      "shown": "11.80"
+    },
+    {
+      "label": "Running cost per request",
+      "metric": "cost_per_request",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.0411,
+      "shown": "$0.04"
+    },
+    {
+      "label": "Response time, 95th percentile",
+      "metric": "p95_latency",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 18.7,
+      "shown": "18.7 s"
+    },
+    {
+      "label": "System lookup failure rate",
+      "metric": "tool_failure_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 0.0288,
+      "shown": "2.9%"
+    },
+    {
+      "label": "Decision accuracy, v1.4",
+      "metric": "decision_accuracy",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": {
+        "version": "v1.4"
+      },
+      "value": 0.9,
+      "shown": "90.0%"
+    },
+    {
+      "label": "Wrong approval rate, v1.4",
+      "metric": "wrong_approval_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": {
+        "version": "v1.4"
+      },
+      "value": 0.0091,
+      "shown": "0.9%"
+    },
+    {
+      "label": "Wrong rejection rate, v1.4",
+      "metric": "wrong_rejection_rate",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": {
+        "version": "v1.4"
+      },
+      "value": 0.0077,
+      "shown": "0.8%"
+    },
+    {
+      "label": "Net benefit (estimate)",
+      "metric": "net_benefit",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 2314.6019,
+      "shown": "$2,315"
+    },
+    {
+      "label": "Net sales",
+      "metric": "net_sales",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 7041886.42,
+      "shown": "$7.04M"
+    },
+    {
+      "label": "Refunds processed",
+      "metric": "refunds_processed",
+      "period": "Oct 25 to Sep 26",
+      "firstMonth": "2025-10",
+      "lastMonth": "2026-09",
+      "filter": null,
+      "value": 654933.28,
+      "shown": "$655K"
+    }
+  ]
+}
