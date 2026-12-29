@@ -3,8 +3,9 @@
 | Stage | Status | Date | Notes |
 |---|---|---|---|
 | 1 Starting point | done | 2026-12-29 | Mode: job description (sample). Role: Forward Deployed Engineer. Modules M1, M2, M4, M5, M7 and M8 on. |
-| 2 Set up the stack | waiting for review | 2026-12-29 | Local route for every layer. 9 of 9 tests pass. Snowflake, a hosted model, OpenTelemetry and customer systems not connected. |
-| 3 to 8 | not started | | |
+| 2 Set up the stack | done | 2026-12-29 | Local route for every layer. 9 of 9 tests pass. Snowflake, a hosted model, OpenTelemetry and customer systems not connected. |
+| 3 Primer, playbook, metric dictionary | waiting for review | 2026-12-29 | 13 metrics. Figures are added in stage 7. |
+| 4 to 8 | not started | | |
 
 ## Decisions
 
@@ -18,7 +19,7 @@
 
 ## Open items
 
-- Set the refund limit in stage 4.
+- Set the refund limit, policy versions, pass marks and staff cost per minute in stage 4.
 - The three guides in `stacks/` are untested against real accounts.
 
 ## Postings read in full (2026-12-29)
