@@ -33,7 +33,7 @@ Three groups must not be mixed:
 - **Basis:** Month the request was made. All channels in scope, whether or not the assistant handled it.
 - **Grain it is valid at:** Can be added across months, channels and categories.
 - **Owner:** Customer service
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 4,451 requests, October 2025 to September 2026. September 2026: 273.
 - **Trap:** Counting runs instead of requests. A retry is a second run, so the workload looks larger than it is.
 - **How to check it:** Requests handled by the assistant plus requests handled only by staff must equal the total.
 
@@ -44,7 +44,7 @@ Three groups must not be mixed:
 - **Basis:** Month of the request. Pilot and full use only. Silent testing is left out, because nobody acted on those answers.
 - **Grain it is valid at:** Any period or group, but recalculate it each time. Do not average monthly rates.
 - **Owner:** Customer service
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 29.4% (June to September 2026; there were no live requests before that)
 - **Trap:** It says nothing about being right. An assistant that approves everything scores 100%. Always show it beside the wrong approval and wrong rejection rates.
 - **How to check it:** This rate plus the escalation rate must equal 100%.
 
@@ -55,7 +55,7 @@ Three groups must not be mixed:
 - **Basis:** One assistant version on one fixed set of test cases. It does not depend on a month.
 - **Grain it is valid at:** One version and one test set. Scores from different test sets cannot be compared.
 - **Owner:** Customer service and finance, jointly
-- **Current version:** [figure after stage 4]
+- **Current version:** 90.0%, v1.4 on all 240 test cases. Pass mark: at least 85%.
 - **Trap:** A high score can hide a serious weakness if the test set is mostly easy cases. Read it by type of case too.
 - **How to check it:** Matches plus mismatches must equal the number of test cases.
 
@@ -66,7 +66,7 @@ Three groups must not be mixed:
 - **Basis:** One version on one fixed test set.
 - **Grain it is valid at:** One version and one test set.
 - **Owner:** Finance
-- **Current version:** [figure after stage 4]
+- **Current version:** 0.9%, v1.4: 1 of 110 cases. Pass mark: at most 3%.
 - **Trap:** Dividing by all test cases makes the rate look much smaller. Also, a rate of zero on a small set does not prove it never happens.
 - **How to check it:** Every wrong approval must be listed by case ID and read by a person.
 
@@ -77,7 +77,7 @@ Three groups must not be mixed:
 - **Basis:** One version on one fixed test set. A case passed to a person is not a wrong rejection.
 - **Grain it is valid at:** One version and one test set.
 - **Owner:** Customer service
-- **Current version:** [figure after stage 4]
+- **Current version:** 0.8%, v1.4: 1 of 130 cases. Pass mark: at most 3%.
 - **Trap:** It is easy to miss. Finance notices money going out, but nobody may report a fair request that was refused.
 - **How to check it:** Every wrong rejection must be listed by case ID and read by a person.
 
@@ -88,7 +88,7 @@ Three groups must not be mixed:
 - **Basis:** Month of the request. Pilot and full use only.
 - **Grain it is valid at:** Any period or group, recalculated each time.
 - **Owner:** Customer service
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 70.6% (June to September 2026; there were no live requests before that)
 - **Trap:** Lower is not always better. A fall may mean the assistant has become overconfident. Split it by reason: over the limit, unclear, or a system failure.
 - **How to check it:** This rate plus the share resolved without a person must equal 100%.
 
@@ -99,7 +99,7 @@ Three groups must not be mixed:
 - **Basis:** Month of the review.
 - **Grain it is valid at:** Any period, recalculated each time.
 - **Owner:** Customer service
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 5.2% (June to September 2026; there were no live requests before that)
 - **Trap:** It is not the assistant's overall error rate. People review the harder cases. A rate near zero may also mean staff are approving without reading.
 - **How to check it:** Compare with a sample checked by a second person.
 
@@ -110,7 +110,7 @@ Three groups must not be mixed:
 - **Basis:** Month the refund was **processed**, which is how finance books it.
 - **Grain it is valid at:** Can be added across months and categories.
 - **Owner:** Finance
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $803, October 2025 to September 2026. Includes refunds decided by staff.
 - **Trap:** Taking underpaid refunds away from overpaid ones. Two mistakes then look like none. Refunds that include shipping also look overpaid unless shipping is kept separate.
 - **How to check it:** The total refunds used must match refunds processed in the finance report.
 
@@ -121,7 +121,7 @@ Three groups must not be mixed:
 - **Basis:** Month the request was completed.
 - **Grain it is valid at:** Any period, recalculated from the totals.
 - **Owner:** Customer service
-- **Last 12 months:** [figure after stage 4]
+- **Latest month:** 5.0 minutes, September 2026. A year earlier: 11.8 minutes. Do not use a 12-month average: it mixes before and after launch.
 - **Trap:** Three common mistakes: averaging only the cases staff touched; confusing working time with waiting time; comparing a quiet month with a peak month.
 - **How to check it:** Total minutes should be believable for the size of the team.
 
@@ -132,7 +132,7 @@ Three groups must not be mixed:
 - **Basis:** Month of the request. Silent testing is reported separately.
 - **Grain it is valid at:** Any period, recalculated from the totals.
 - **Owner:** Tallgrove deployment team
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $0.04 (June to September 2026; there were no live requests before that)
 - **Trap:** Dividing by runs hides the cost of retries. This figure also leaves out staff time, set-up work and the subscription.
 - **How to check it:** Total cost should match the supplier's bill for the same dates.
 
@@ -143,7 +143,7 @@ Three groups must not be mixed:
 - **Basis:** Month the run started. Measures the assistant only, not the wait for a person.
 - **Grain it is valid at:** Must be recalculated from the individual runs. Percentiles cannot be added or averaged.
 - **Owner:** Tallgrove deployment team
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 18.7 seconds, April to September 2026, including silent testing
 - **Trap:** Quoting the average instead, which hides slow cases. Waiting for a person can take far longer and is not included.
 - **How to check it:** It must be at least as high as the median (the middle value).
 
@@ -154,7 +154,7 @@ Three groups must not be mixed:
 - **Basis:** Month of the call. View it by system.
 - **Grain it is valid at:** Any period or system, recalculated each time.
 - **Owner:** Brightline Data & Analytics, with Tallgrove
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** 2.9% of calls, April to September 2026, including silent testing
 - **Trap:** A lookup that works but returns nothing is not counted as a failure. A late file therefore shows up as "order not found", not as an error. Track empty results too.
 - **How to check it:** Failures by system must add up to the total.
 
@@ -165,7 +165,7 @@ Three groups must not be mixed:
 - **Basis:** Months in full use, against the position before launch.
 - **Grain it is valid at:** Can be added across months if the assumptions stay the same.
 - **Owner:** Brightline sponsor and finance
-- **Last 12 months:** [figure after stage 4]
+- **Last 12 months:** $2,315 (estimate), August and September 2026, the months in full use
 - **Trap:** It is an estimate, not cash. Time saved is only money if the time is used for something else. It leaves out set-up cost, the subscription and refunds overpaid, so show those beside it.
 - **How to check it:** Recalculate with a lower staff cost. If the answer changes from yes to no, say so.
 

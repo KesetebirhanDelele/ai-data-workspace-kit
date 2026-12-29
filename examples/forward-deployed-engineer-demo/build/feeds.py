@@ -38,7 +38,10 @@ def load(db, folder, contract):
         if name in done:
             continue
         columns, rows = read(folder / name)
-        order = match_columns(columns, contract)
+        try:
+            order = match_columns(columns, contract)
+        except ContractError as e:
+            raise ContractError(f"STOPPED at {name}. {e}. Nothing from this file was loaded. See runbook.md, Changed column.") from None
         count = lambda: db.execute("select count(*) from raw.orders").fetchone()[0]
         db.execute("begin")
         before = count()

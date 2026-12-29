@@ -21,14 +21,14 @@ You work for one company and sit inside another. This primer is mostly about Bri
 
 Brightline counts a sale in the month of the order. It counts a refund in the month it is **processed**, which can be a later month.
 
-Net sales, last 12 months: [figure after stage 4]. Net revenue after refunds: [figure after stage 4].
+Net sales, October 2025 to September 2026: $7.04M. Net revenue after refunds, same period: $6.39M. Both include stores.
 
 ## Where the money goes
 
 Brightline's costs that matter to this project:
 
 1. **Cost of goods:** what Brightline paid suppliers. Returned items go back into stock unless defective.
-2. **Refunds:** money handed back. Last 12 months: [figure after stage 4].
+2. **Refunds:** money handed back. October 2025 to September 2026: $655K, including store returns.
 3. **Staff time:** people reading requests, looking up orders and replying.
 4. **Wrong refunds:** paying too much, paying twice, or paying when the policy says no.
 5. **The assistant's running cost:** a small charge for each request it handles.
