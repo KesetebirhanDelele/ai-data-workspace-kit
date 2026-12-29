@@ -1,0 +1,4 @@
+# Files a run creates; rebuild them with the export and build scripts
+data/
+build/out/
+build/warehouse/
