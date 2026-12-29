@@ -1,0 +1,17 @@
+# Not switched on, and not run on GitHub. To use it, copy it to .github/workflows/ (ask first).
+name: assistant-checks
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install duckdb
+      - run: node tools/export-kit.js examples/forward-deployed-engineer-demo/preview
+      - run: python examples/forward-deployed-engineer-demo/build/build.py --env test --candidate v1.4
+      - run: node tools/compare-totals.js examples/forward-deployed-engineer-demo/expected-totals.json examples/forward-deployed-engineer-demo/build/out/test/actuals.json
+      - run: python examples/forward-deployed-engineer-demo/build/release.py promote
