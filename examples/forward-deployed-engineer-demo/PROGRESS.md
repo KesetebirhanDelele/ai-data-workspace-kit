@@ -19,16 +19,18 @@
 - 2026-12-29: AI engineering leads; integration work gets equal weight. A "Does this need AI?" exercise is included.
 - 2026-12-29: the assistant pays only small, clear refunds. A person approves the rest.
 - 2026-12-29: new page types are allowed in this example's own copy of the preview only.
-- 2026-12-29: work is on the branch `feature/fde-example`. The original examples stay unchanged, and `build/check_stack.py` tests that.
+- 2026-12-29: built on the branch `feature/fde-example`, merged to main in pull request 6. The branch is deleted. The original examples stay unchanged, and `build/check_stack.py` tests that.
 - 2026-12-29: stages 4 and 5 were built in one go, at the reviewer's request, with one review at the end.
 - 2026-12-29: refund limit $100; pass marks 85%, 3% and 3%; staff cost $0.55 a minute; three policy versions. All are assumptions.
 - 2026-12-29: the console's Releases page now shows the real checks file from the build.
+- 2026-12-29: this console is the sample for a planned feature: a student uploads a job description and gets a practice console for that job.
 
 ## Open items
 
 - Confirm the settings above.
 - The checklist in document 07 is not signed. Nobody has reported a click-through of the console.
 - For the course owner: decide whether the five new page types should move into the shared preview.
+- The planned feature is not built: the upload, the automatic build, and a quality check before a student sees the result.
 - The three guides in `stacks/` are untested against real accounts.
 
 ## Postings read in full (2026-12-29)
