@@ -51,6 +51,7 @@ You can work through it with Claude Code (recommended) or another AI assistant t
 | [modules/](modules/) | Capability modules for engineering roles (access control, CI/CD and environments, bronze/silver/gold layers, incremental loading, history tracking, query tuning, monitoring, source changes). Switched on by the job description |
 | [examples/marketing-analyst-pilot/](examples/marketing-analyst-pilot/) | The first full student-style run: a marketing and communications data analyst kit, all 8 stages, with a Power BI report and an Excel tie-out |
 | [examples/data-engineer-demo/](examples/data-engineer-demo/) | A complete test kit for a data platform engineer with all eight modules: preview, warehouse build, CI workflow, and a proof for each module |
+| [examples/forward-deployed-engineer-demo/](examples/forward-deployed-engineer-demo/) | A complete kit for a Forward Deployed Engineer who puts a returns assistant to work at a fictional retailer: a 23-page console, a local build, release practice and customer questions. The AI is simulated |
 | [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Rules the AI assistant follows in this workspace |
 | [docs/](docs/) | Design decisions and the handover note for course owners |
 

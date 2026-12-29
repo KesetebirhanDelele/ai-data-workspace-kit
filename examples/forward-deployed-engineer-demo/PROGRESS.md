@@ -29,7 +29,6 @@
 - Confirm the settings above.
 - The checklist in document 07 is not signed. Nobody has reported a click-through of the console.
 - For the course owner: decide whether the five new page types should move into the shared preview.
-- The example is not yet listed in the repository's shared README.
 - The three guides in `stacks/` are untested against real accounts.
 
 ## Postings read in full (2026-12-29)
