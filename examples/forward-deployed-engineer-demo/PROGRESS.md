@@ -9,7 +9,7 @@
 | 5 Interactive preview | done | 2026-12-29 | 23 pages. All render. Needs a click-through by a person. |
 | 6 Reference build | done | 2026-12-29 | 46 of 46 checks pass. 17 of 17 figures match. Local route; no real AI model. |
 | 7 Verification checklist | prepared | 2026-12-29 | Evidence is ready. A person still has to tick and sign it. |
-| 8 Wrap up | not started | | |
+| 8 Wrap up | done | 2026-12-29 | README and 10 practice questions. |
 
 ## Decisions
 
